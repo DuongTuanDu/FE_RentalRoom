@@ -1,5 +1,6 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { Sparkles } from "lucide-react";
+import { Moon, Sparkles, Sun } from "lucide-react";
+import { useManageTheme } from "@/hooks/useManageTheme";
 import { Button } from "@/components/ui/button";
 import {
   SidebarProvider,
@@ -11,6 +12,7 @@ import NotificationDropdown from "./NotificationDropdown";
 
 export default function LayoutLandlord() {
   const navigate = useNavigate();
+  const { isDark, toggle } = useManageTheme();
 
   const handlePackageServiceClick = () => {
     navigate("/landlord/package-services");
@@ -22,16 +24,25 @@ export default function LayoutLandlord() {
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1">
           {/* Header */}
-          <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-4 border-b bg-background px-4">
+          <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-4 border-b bg-background/70 px-4 backdrop-blur-md">
             <SidebarTrigger className="-ml-1" />
             <div className="flex-1 flex items-center gap-4"></div>
 
             {/* Package Service Button */}
             <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggle}
+                aria-label={isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+                title={isDark ? "Giao diện sáng" : "Giao diện tối"}
+              >
+                {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </Button>
               <NotificationDropdown />
               <Button
                 onClick={handlePackageServiceClick}
-                className="mr-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                className="mr-3 bg-gradient-to-r from-[hsl(var(--peach))] to-[hsl(var(--peach-deep))] hover:brightness-95 text-[#1F2A44] shadow-md shadow-[hsl(var(--peach-deep)/0.35)] hover:shadow-lg transition-all duration-300 transform hover:scale-105"
                 size="sm"
               >
                 <Sparkles className="h-3 w-3 mr-1" />

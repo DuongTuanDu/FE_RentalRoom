@@ -1,0 +1,204 @@
+/* =====================================================================
+   Theme "manage": bảng màu xanh dương + lavender + cam hoàng hôn.
+   Chỉ áp cho layout admin / landlord / staff: hook useManageTheme gắn class
+   lên <html> nên các portal Radix (dialog, dropdown, popover...) cũng ăn màu.
+   Layout resident không gắn class này nên không bị ảnh hưởng.
+   ===================================================================== */
+html.theme-manage {
+  --background: 249 53% 97.5%;
+  --foreground: 222 37% 19%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 37% 19%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 37% 19%;
+  --primary: 215 49% 48%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 244 53% 94%;
+  --secondary-foreground: 222 37% 19%;
+  --muted: 245 50% 95%;
+  --muted-foreground: 225 17% 43%;
+  --accent: 244 53% 94%;
+  --accent-foreground: 222 37% 19%;
+  --destructive: 4 62% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 243 45% 91.6%;
+  --input: 243 40% 87%;
+  --ring: 213 77% 75%;
+  --chart-1: 215 49% 48%;
+  --chart-2: 213 77% 75%;
+  --chart-3: 14 80% 68%;
+  --chart-4: 244 40% 70%;
+  --chart-5: 222 37% 30%;
+
+  --sidebar: 244 53% 94%;
+  --sidebar-foreground: 222 37% 19%;
+  --sidebar-primary: 215 49% 40%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 245 50% 90.6%;
+  --sidebar-accent-foreground: 222 37% 19%;
+  --sidebar-border: 243 40% 87%;
+  --sidebar-ring: 213 77% 75%;
+
+  --peach: 17 81% 79%;
+  --peach-deep: 12 82% 72%;
+}
+
+html.theme-manage.dark {
+  color-scheme: dark;
+  --background: 226 32% 9%;
+  --foreground: 244 40% 95%;
+  --card: 226 28% 13%;
+  --card-foreground: 244 40% 95%;
+  --popover: 226 28% 14%;
+  --popover-foreground: 244 40% 95%;
+  --primary: 213 77% 75%;
+  --primary-foreground: 222 37% 14%;
+  --secondary: 226 22% 19%;
+  --secondary-foreground: 244 40% 95%;
+  --muted: 226 22% 17%;
+  --muted-foreground: 225 15% 68%;
+  --accent: 226 22% 19%;
+  --accent-foreground: 244 40% 95%;
+  --destructive: 0 63% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 226 20% 22%;
+  --input: 226 20% 25%;
+  --ring: 213 77% 75%;
+  --chart-1: 213 77% 75%;
+  --chart-2: 215 49% 55%;
+  --chart-3: 17 81% 79%;
+  --chart-4: 244 55% 78%;
+  --chart-5: 225 15% 68%;
+
+  --sidebar: 226 33% 11%;
+  --sidebar-foreground: 244 40% 92%;
+  --sidebar-primary: 213 77% 75%;
+  --sidebar-primary-foreground: 222 37% 14%;
+  --sidebar-accent: 226 22% 19%;
+  --sidebar-accent-foreground: 244 40% 95%;
+  --sidebar-border: 226 20% 20%;
+  --sidebar-ring: 213 77% 75%;
+}
+
+/* Nền sidebar: lavender + hai vệt sáng xanh/cam để hiệu ứng kính có thứ để "trong suốt" */
+html.theme-manage [data-sidebar="sidebar"] {
+  background-image:
+    radial-gradient(140% 45% at 0% 0%, rgba(141, 185, 240, 0.38), transparent 70%),
+    radial-gradient(90% 30% at 100% 55%, rgba(245, 182, 158, 0.25), transparent 70%);
+}
+html.theme-manage.dark [data-sidebar="sidebar"] {
+  background-image:
+    radial-gradient(140% 45% at 0% 0%, rgba(141, 185, 240, 0.18), transparent 70%),
+    radial-gradient(90% 30% at 100% 55%, rgba(245, 182, 158, 0.09), transparent 70%);
+}
+
+/* Vùng logo trên cùng: trong suốt, đường kẻ dưới mờ đi để không tạo dải sáng tách khỏi phần còn lại */
+html.theme-manage [data-slot="sidebar-header"] {
+  background: transparent;
+  border-bottom-color: hsl(var(--sidebar-border) / 0.5);
+}
+
+/* Kích thước ô menu: to và thoáng hơn (mặc định shadcn là 32px / 28px).
+   Không dùng !important nên chế độ sidebar thu gọn (size-8!) vẫn giữ 32px. */
+html.theme-manage [data-sidebar="menu-button"][data-size="default"] {
+  height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+}
+html.theme-manage [data-sidebar="menu-sub-button"] {
+  height: 2.5rem;
+  padding-inline: 0.875rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Mục đang chọn: kính trắng trong suốt + vạch cam bên trái */
+html.theme-manage [data-sidebar="menu-button"][data-active="true"],
+html.theme-manage [data-sidebar="menu-sub-button"][data-active="true"] {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35));
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 14px rgba(63, 114, 184, 0.14);
+  color: hsl(var(--sidebar-primary));
+  font-weight: 600;
+}
+html.theme-manage [data-sidebar="menu-button"][data-active="true"]::before,
+html.theme-manage [data-sidebar="menu-sub-button"][data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: hsl(var(--peach));
+}
+html.theme-manage.dark [data-sidebar="menu-button"][data-active="true"],
+html.theme-manage.dark [data-sidebar="menu-sub-button"][data-active="true"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Dark mode: màu cứng của Tailwind (bg-white, text-gray-*...) trong các trang con
+   không đi qua token nên được map lại ở đây, tránh nền trắng chói / chữ chìm ---- */
+html.theme-manage.dark .bg-white { background-color: hsl(var(--card)); }
+html.theme-manage.dark :is(.bg-gray-50, .bg-slate-50, .bg-neutral-50, .bg-zinc-50, .hover\:bg-gray-50:hover, .hover\:bg-slate-50:hover) { background-color: hsl(var(--muted) / 0.6); }
+html.theme-manage.dark :is(.bg-gray-100, .bg-gray-200, .bg-slate-100, .bg-slate-200, .hover\:bg-gray-100:hover) { background-color: hsl(var(--muted)); }
+html.theme-manage.dark :is(.text-black, .text-gray-900, .text-gray-800, .text-gray-700, .text-slate-900, .text-slate-800, .text-slate-700) { color: hsl(var(--foreground)); }
+html.theme-manage.dark :is(.text-gray-600, .text-gray-500, .text-gray-400, .text-slate-600, .text-slate-500, .text-slate-400) { color: hsl(var(--muted-foreground)); }
+html.theme-manage.dark :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-slate-200, .border-slate-300) { border-color: hsl(var(--border)); }
+
+/* Màu trạng thái: nền nhạt -50/-100 thành nền mờ cùng tông, chữ -600..-900 thành -300 */
+html.theme-manage.dark :is(.bg-blue-50, .bg-blue-100) { background-color: rgb(59 130 246 / 0.16); }
+html.theme-manage.dark :is(.text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900) { color: rgb(147 197 253); }
+html.theme-manage.dark :is(.border-blue-200, .border-blue-300) { border-color: rgb(59 130 246 / 0.35); }
+html.theme-manage.dark :is(.bg-green-50, .bg-green-100) { background-color: rgb(34 197 94 / 0.16); }
+html.theme-manage.dark :is(.text-green-600, .text-green-700, .text-green-800, .text-green-900) { color: rgb(134 239 172); }
+html.theme-manage.dark :is(.border-green-200, .border-green-300) { border-color: rgb(34 197 94 / 0.35); }
+html.theme-manage.dark :is(.bg-emerald-50, .bg-emerald-100) { background-color: rgb(16 185 129 / 0.16); }
+html.theme-manage.dark :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-900) { color: rgb(110 231 183); }
+html.theme-manage.dark :is(.border-emerald-200, .border-emerald-300) { border-color: rgb(16 185 129 / 0.35); }
+html.theme-manage.dark :is(.bg-teal-50, .bg-teal-100) { background-color: rgb(20 184 166 / 0.16); }
+html.theme-manage.dark :is(.text-teal-600, .text-teal-700, .text-teal-800, .text-teal-900) { color: rgb(94 234 212); }
+html.theme-manage.dark :is(.border-teal-200, .border-teal-300) { border-color: rgb(20 184 166 / 0.35); }
+html.theme-manage.dark :is(.bg-cyan-50, .bg-cyan-100) { background-color: rgb(6 182 212 / 0.16); }
+html.theme-manage.dark :is(.text-cyan-600, .text-cyan-700, .text-cyan-800, .text-cyan-900) { color: rgb(103 232 249); }
+html.theme-manage.dark :is(.border-cyan-200, .border-cyan-300) { border-color: rgb(6 182 212 / 0.35); }
+html.theme-manage.dark :is(.bg-sky-50, .bg-sky-100) { background-color: rgb(14 165 233 / 0.16); }
+html.theme-manage.dark :is(.text-sky-600, .text-sky-700, .text-sky-800, .text-sky-900) { color: rgb(125 211 252); }
+html.theme-manage.dark :is(.border-sky-200, .border-sky-300) { border-color: rgb(14 165 233 / 0.35); }
+html.theme-manage.dark :is(.bg-indigo-50, .bg-indigo-100) { background-color: rgb(99 102 241 / 0.16); }
+html.theme-manage.dark :is(.text-indigo-600, .text-indigo-700, .text-indigo-800, .text-indigo-900) { color: rgb(165 180 252); }
+html.theme-manage.dark :is(.border-indigo-200, .border-indigo-300) { border-color: rgb(99 102 241 / 0.35); }
+html.theme-manage.dark :is(.bg-violet-50, .bg-violet-100) { background-color: rgb(139 92 246 / 0.16); }
+html.theme-manage.dark :is(.text-violet-600, .text-violet-700, .text-violet-800, .text-violet-900) { color: rgb(196 181 253); }
+html.theme-manage.dark :is(.border-violet-200, .border-violet-300) { border-color: rgb(139 92 246 / 0.35); }
+html.theme-manage.dark :is(.bg-purple-50, .bg-purple-100) { background-color: rgb(168 85 247 / 0.16); }
+html.theme-manage.dark :is(.text-purple-600, .text-purple-700, .text-purple-800, .text-purple-900) { color: rgb(216 180 254); }
+html.theme-manage.dark :is(.border-purple-200, .border-purple-300) { border-color: rgb(168 85 247 / 0.35); }
+html.theme-manage.dark :is(.bg-pink-50, .bg-pink-100) { background-color: rgb(236 72 153 / 0.16); }
+html.theme-manage.dark :is(.text-pink-600, .text-pink-700, .text-pink-800, .text-pink-900) { color: rgb(249 168 212); }
+html.theme-manage.dark :is(.border-pink-200, .border-pink-300) { border-color: rgb(236 72 153 / 0.35); }
+html.theme-manage.dark :is(.bg-rose-50, .bg-rose-100) { background-color: rgb(244 63 94 / 0.16); }
+html.theme-manage.dark :is(.text-rose-600, .text-rose-700, .text-rose-800, .text-rose-900) { color: rgb(253 164 175); }
+html.theme-manage.dark :is(.border-rose-200, .border-rose-300) { border-color: rgb(244 63 94 / 0.35); }
+html.theme-manage.dark :is(.bg-red-50, .bg-red-100) { background-color: rgb(239 68 68 / 0.16); }
+html.theme-manage.dark :is(.text-red-600, .text-red-700, .text-red-800, .text-red-900) { color: rgb(252 165 165); }
+html.theme-manage.dark :is(.border-red-200, .border-red-300) { border-color: rgb(239 68 68 / 0.35); }
+html.theme-manage.dark :is(.bg-orange-50, .bg-orange-100) { background-color: rgb(249 115 22 / 0.16); }
+html.theme-manage.dark :is(.text-orange-600, .text-orange-700, .text-orange-800, .text-orange-900) { color: rgb(253 186 116); }
+html.theme-manage.dark :is(.border-orange-200, .border-orange-300) { border-color: rgb(249 115 22 / 0.35); }
+html.theme-manage.dark :is(.bg-amber-50, .bg-amber-100) { background-color: rgb(245 158 11 / 0.16); }
+html.theme-manage.dark :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900) { color: rgb(252 211 77); }
+html.theme-manage.dark :is(.border-amber-200, .border-amber-300) { border-color: rgb(245 158 11 / 0.35); }
+html.theme-manage.dark :is(.bg-yellow-50, .bg-yellow-100) { background-color: rgb(234 179 8 / 0.16); }
+html.theme-manage.dark :is(.text-yellow-600, .text-yellow-700, .text-yellow-800, .text-yellow-900) { color: rgb(253 224 71); }
+html.theme-manage.dark :is(.border-yellow-200, .border-yellow-300) { border-color: rgb(234 179 8 / 0.35); }

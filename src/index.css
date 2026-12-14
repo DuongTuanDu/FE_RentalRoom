@@ -306,14 +306,83 @@
   display: flex;
 }
 
-/* Ensure sidebar pushes content on desktop */
-@media (min-width: 768px) {
-  [data-slot="sidebar"]:not([data-state="collapsed"]) ~ [data-slot="sidebar-inset"] {
-    margin-left: var(--sidebar-width);
+/* Sidebar thu gọn: header sidebar không cần đệm ngang, logo tự canh giữa trong cột icon */
+[data-collapsible="icon"] [data-slot="sidebar-header"] {
+  padding-inline: 0;
+}
+
+/* ---- Hiệu ứng đóng/mở sidebar: chữ luôn 1 dòng, mờ dần thay vì bật/tắt display ---- */
+
+/* Thanh cuộn ẩn (vẫn cuộn được) để không chiếm ~15px rồi biến mất khi đổi trạng thái */
+[data-sidebar="content"] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+[data-sidebar="content"]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Nhãn chữ (logo, tên menu, thông tin user). Mở: hiện trễ 100ms. Đóng: mờ nhanh, rút chiều rộng về 0
+   để không đẩy icon lệch tâm. Chữ đã mờ nằm trong nút/sidebar có overflow ẩn nên không tràn ra ngoài. */
+.sb-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 150ms ease 100ms;
+}
+[data-collapsible="icon"] .sb-label {
+  flex: 0 0 0;
+  width: 0;
+  margin: 0;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 80ms ease;
+}
+[data-collapsible="icon"] [data-sidebar="menu-button"] {
+  gap: 0;
+}
+
+/* Nhóm menu có submenu: bản đầy đủ (icon + chữ) mờ đi và rời luồng khi thu gọn,
+   bản chỉ-icon (popover) hiện lên sau đó. Chiều cao mục không đổi. */
+.sb-group-wrap {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0s;
+}
+[data-collapsible="icon"] .sb-group-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 80ms ease, visibility 0s linear 80ms;
+}
+@keyframes sb-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+[data-collapsible="icon"] .sb-icon-only {
+  animation: sb-fade-in 150ms ease 80ms backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-label,
+  [data-collapsible="icon"] .sb-label,
+  .sb-group-wrap,
+  [data-collapsible="icon"] .sb-group-wrap {
+    transition: none;
   }
-  
-  [data-slot="sidebar"][data-state="collapsed"] ~ [data-slot="sidebar-inset"] {
-    margin-left: var(--sidebar-width-icon);
+  [data-collapsible="icon"] .sb-icon-only {
+    animation: none;
+  }
+  [data-slot="sidebar-gap"],
+  [data-slot="sidebar-container"] {
+    transition: none !important;
   }
 }
 

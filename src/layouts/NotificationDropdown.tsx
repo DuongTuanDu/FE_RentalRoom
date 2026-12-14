@@ -158,7 +158,7 @@ export default function NotificationDropdown() {
           >
             <Bell className="h-5 w-5" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-semibold text-white">
+              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[hsl(var(--peach-deep))] text-[10px] font-semibold text-[#1F2A44]">
                 {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}
@@ -174,7 +174,7 @@ export default function NotificationDropdown() {
           sideOffset={8}
         >
           {/* Header */}
-          <DropdownMenuLabel className="flex items-center justify-between px-4 py-3 border-b sticky top-0 bg-white z-10">
+          <DropdownMenuLabel className="flex items-center justify-between px-4 py-3 border-b sticky top-0 bg-popover z-10">
             <div className="flex items-center gap-2">
               <Bell className="h-4 w-4" />
               <span className="font-semibold">Thông báo</span>
@@ -287,7 +287,7 @@ export default function NotificationDropdown() {
 
                 {/* Load more */}
                 {hasMore && (
-                  <div className="sticky bottom-0 bg-white p-3 border-t">
+                  <div className="sticky bottom-0 bg-popover p-3 border-t">
                     <Button
                       variant="outline"
                       size="sm"
