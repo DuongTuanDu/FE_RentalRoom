@@ -1,21 +1,82 @@
-import axios, { AxiosError, type AxiosRequestConfig, type Method } from "axios";
-import Cookies from "js-cookie";
+import axios, {
+  AxiosError,
+  type AxiosRequestConfig,
+  type InternalAxiosRequestConfig,
+  type Method,
+} from "axios";
+import { getAccessToken, setAccessToken } from "@/lib/token";
 
 const API_URL = import.meta.env.VITE_APP_API_URl;
 const TIMEOUT = 100000;
 
-const createAxiosInstance = () => {
+// Các endpoint không được tự refresh khi gặp 401 (tránh vòng lặp / sai mật khẩu)
+const NO_REFRESH_URLS = ["/auth/login", "/auth/refresh-token", "/auth/logout"];
+
+const shouldSkipRefresh = (url?: string) =>
+  typeof url === "string" && NO_REFRESH_URLS.some((u) => url.includes(u));
+
+/**
+ * api-client không import store (tránh circular import), nên store đăng ký
+ * các callback này khi khởi tạo.
+ */
+type AuthHandlers = {
+  /** Redux đang ở trạng thái đã đăng nhập? */
+  isLoggedIn?: () => boolean;
+  /** Đã refresh xong, cần đồng bộ access token mới vào Redux */
+  onTokenRefreshed?: (accessToken: string) => void;
+  /** Không thể khôi phục phiên đăng nhập -> logout */
+  onAuthFailure?: () => void;
+};
+
+let authHandlers: AuthHandlers = {};
+
+export const registerAuthHandlers = (handlers: AuthHandlers) => {
+  authHandlers = handlers;
+};
+
+let refreshPromise: Promise<string> | null = null;
+
+/**
+ * Gọi POST /auth/refresh-token. Refresh token nằm trong cookie httpOnly nên chỉ
+ * cần withCredentials. Nhiều request lỗi cùng lúc dùng chung 1 lần refresh.
+ */
+export const refreshAccessToken = (): Promise<string> => {
+  refreshPromise ??= axios
+    .post(`${API_URL}/auth/refresh-token`, undefined, {
+      withCredentials: true,
+      timeout: TIMEOUT,
+    })
+    .then(({ data }) => {
+      const accessToken: string | undefined = data?.access_token;
+      if (!accessToken) throw new Error("Refresh token response is invalid");
+      setAccessToken(accessToken);
+      authHandlers.onTokenRefreshed?.(accessToken);
+      return accessToken;
+    })
+    .finally(() => {
+      refreshPromise = null;
+    });
+
+  return refreshPromise;
+};
+
+type RetriableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
+
+const createAxiosInstance = ({ json }: { json: boolean }) => {
   const instance = axios.create({
     baseURL: API_URL,
     timeout: TIMEOUT,
+    // Bắt buộc để cookie refresh_token được lưu (login) và gửi kèm (refresh)
+    withCredentials: true,
     headers: {
       Accept: "application/json",
-      "Content-Type": "application/json",
+      // FormData: để axios tự set multipart + boundary
+      ...(json ? { "Content-Type": "application/json" } : {}),
     },
   });
 
   instance.interceptors.request.use((config) => {
-    const accessToken = Cookies.get("accessToken");
+    const accessToken = getAccessToken();
     if (accessToken) {
       config.headers["Authorization"] = `Bearer ${accessToken}`;
     }
@@ -24,7 +85,27 @@ const createAxiosInstance = () => {
 
   instance.interceptors.response.use(
     (response) => response,
-    (error) => {
+    async (error: AxiosError) => {
+      const original = error.config as RetriableConfig | undefined;
+
+      if (
+        error.response?.status === 401 &&
+        original &&
+        !original._retry &&
+        !shouldSkipRefresh(original.url) &&
+        authHandlers.isLoggedIn?.()
+      ) {
+        original._retry = true;
+        try {
+          const accessToken = await refreshAccessToken();
+          original.headers["Authorization"] = `Bearer ${accessToken}`;
+          return instance(original);
+        } catch {
+          authHandlers.onAuthFailure?.();
+          return Promise.reject(error);
+        }
+      }
+
       if (error.response) {
         console.error(
           "Response error:",
@@ -43,8 +124,8 @@ const createAxiosInstance = () => {
   return instance;
 };
 
-let axiosInstance = createAxiosInstance();
-
+const jsonInstance = createAxiosInstance({ json: true });
+const formDataInstance = createAxiosInstance({ json: false });
 
 type BaseQueryArgs = {
   url: string;
@@ -52,7 +133,7 @@ type BaseQueryArgs = {
   data?: unknown;
   params?: Record<string, any>;
   config?: AxiosRequestConfig;
-  responseType?: AxiosRequestConfig["responseType"]; 
+  responseType?: AxiosRequestConfig["responseType"];
 };
 
 type BaseQueryResult<T = any> =
@@ -65,49 +146,19 @@ export const baseQuery = async <T = any>({
   data,
   params,
   config = {},
-  responseType, // <-- nhận ở đây
+  responseType,
 }: BaseQueryArgs): Promise<BaseQueryResult<T>> => {
   try {
-    const isFormData = data instanceof FormData;
+    const instance = data instanceof FormData ? formDataInstance : jsonInstance;
 
-    let response;
-
-    if (isFormData) {
-      // Khi là FormData thì bỏ Content-Type mặc định
-      const formDataInstance = axios.create({
-        baseURL: API_URL,
-        timeout: TIMEOUT,
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      const accessToken = Cookies.get("accessToken");
-      if (accessToken) {
-        formDataInstance.defaults.headers.common[
-          "Authorization"
-        ] = `Bearer ${accessToken}`;
-      }
-
-      response = await formDataInstance({
-        url,
-        method,
-        data,
-        params,
-        responseType, // <-- truyền vào axios
-        ...config,
-      });
-    } else {
-      // Dữ liệu JSON thông thường
-      response = await axiosInstance({
-        url,
-        method,
-        data,
-        params,
-        responseType, // <-- truyền vào axios
-        ...config,
-      });
-    }
+    const response = await instance({
+      url,
+      method,
+      data,
+      params,
+      responseType,
+      ...config,
+    });
 
     return { data: response.data as T };
   } catch (error) {
@@ -121,8 +172,4 @@ export const baseQuery = async <T = any>({
   }
 };
 
-export const refreshAxiosInstance = () => {
-  axiosInstance = createAxiosInstance();
-};
-
-export default axiosInstance;
+export default jsonInstance;

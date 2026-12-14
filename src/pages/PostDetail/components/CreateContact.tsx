@@ -18,6 +18,7 @@ import { useCreateContactRequestMutation } from "@/services/contact-request/cont
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useGetProfileQuery } from "@/services/profile/profile.service";
+import config from "@/config/config";
 
 interface RoomOption {
   _id: string;
@@ -188,7 +189,7 @@ const CreateContact = ({
   const navigate = useNavigate();
 
   const handleContactRequest = () => {
-    navigate("/resident/contact-requests");
+    navigate(config.contactRequestPath);
   };
 
   return (

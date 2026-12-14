@@ -10,8 +10,8 @@ import {
   ChevronRight,
   LogOut,
 } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import { setLogout } from "@/services/auth/auth.slice";
+import { useSelector } from "react-redux";
+import { performLogout } from "@/lib/auth-session";
 import {
   Sidebar,
   SidebarContent,
@@ -80,7 +80,6 @@ const menuItems = [
 const AppSidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const dispatch = useDispatch();
   const authState = useSelector((state: any) => state.auth);
   const [openPopovers, setOpenPopovers] = useState<Record<string, boolean>>({});
 
@@ -93,8 +92,7 @@ const AppSidebar = () => {
   };
 
   const handleLogout = () => {
-    dispatch(setLogout());
-    navigate("/auth/login");
+    void performLogout();
   };
 
   const handleNavigation = (path: string) => {

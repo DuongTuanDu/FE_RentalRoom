@@ -38,7 +38,9 @@ import { dashboardApi } from "@/services/dashboard/dashboard.service";
 const persistConfig = {
   key: "auth",
   storage,
-  whitelist: ["isAuthenticated", "accessToken", "role", "userInfo"],
+  // Không persist accessToken: nguồn duy nhất là cookie (có hạn), bootstrapAuth
+  // sẽ đồng bộ lại vào state khi mở app.
+  whitelist: ["isAuthenticated", "role", "userInfo", "staffPermissions"],
 };
 
 const persistedAuthReducer = persistReducer(persistConfig, authReducer);

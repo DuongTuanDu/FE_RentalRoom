@@ -22,13 +22,13 @@ import {
 } from "@/services/auth/auth.service";
 import useValidateLoginFormHook from "@/hooks/login/useValidateLoginForm.hook";
 import { useDispatch } from "react-redux";
-import { setIsAuthenticated, setPermission, setRole } from "@/services/auth/auth.slice";
+import { setIsAuthenticated, setPermission } from "@/services/auth/auth.slice";
 import { toast } from "sonner";
 import { profileApi } from "@/services/profile/profile.service";
 
 import { useLazyGetPermissionsByAccountIdQuery } from "@/services/staff/staff.service";
 
-const BE_URL = import.meta.env.ENV_ENDPOINT_API;
+const BE_URL = import.meta.env.VITE_APP_API_URl;
 
 const Login = () => {
   const { t } = useTranslation();
@@ -53,9 +53,6 @@ const Login = () => {
       if (res.status) {
         console.log("res", res);
 
-        dispatch(setIsAuthenticated(true));
-        dispatch(setRole(res.role));
-
         if (res.role === config.roleStaff) {
           const staffPermissions = await getPermissions({
             accountId: res.id,
@@ -66,6 +63,9 @@ const Login = () => {
         }
 
         await triggerGetProfile();
+
+        // Tải xong permissions + profile mới coi là đã đăng nhập
+        dispatch(setIsAuthenticated(true));
 
         if (res.role === config.roleAdmin) {
           navigate(config.adminDashboardPath);

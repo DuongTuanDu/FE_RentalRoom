@@ -23,8 +23,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useDispatch, useSelector } from "react-redux";
-import { setLogout } from "@/services/auth/auth.slice";
+import { useAuth } from "@/hooks/useAuth";
+import { performLogout } from "@/lib/auth-session";
 import config from "@/config/config";
 import { useGetProfileQuery } from "@/services/profile/profile.service";
 import {
@@ -41,13 +41,11 @@ const Header = () => {
   const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { isAuthenticated } = useSelector((state: any) => state.auth);
+  const { isLoggedIn: isAuthenticated } = useAuth();
   const { data } = useGetProfileQuery(undefined, {
     skip: !isAuthenticated,
   });
   const userInfo = data?.user;
-
-  const dispatch = useDispatch();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,10 +73,7 @@ const Header = () => {
   ];
 
   const handleLogout = () => {
-    dispatch(setLogout());
-    setTimeout(() => {
-    window.location.reload();
-  }, 50);
+    void performLogout();
   };
 
   const getInitials = (name: string) => {
@@ -286,55 +281,32 @@ const Header = () => {
 
                   {/* Auth Section */}
                   {isAuthenticated ? (
-                    <div className="hidden md:flex">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <button className="flex items-center space-x-2 h-auto p-2">
-                            <Avatar className="h-8 w-8">
-                              {/* <AvatarImage
-                                src={userInfo.avatarUrl}
-                                alt={userInfo.username}
-                              /> */}
-                              <AvatarFallback className="bg-teal-500 text-white">
-                                {userInfo?.userInfo?.fullName
-                                  ? getInitials(userInfo?.userInfo?.fullName)
-                                  : "U"}
-                              </AvatarFallback>
-                            </Avatar>
-                            <span
-                              className={`font-medium text-sm ${
-                                isScrolled ? "text-gray-700" : "text-white"
-                              }`}
-                            >
-                              {userInfo?.userInfo?.fullName}
-                            </span>
-                          </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-48">
-                          <DropdownMenuItem
-                            onClick={() => navigate("/profile")}
-                            className="cursor-pointer"
-                          >
-                            <User className="mr-2 h-4 w-4" />
-                            <span>Tài khoản</span>
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => navigate("/settings")}
-                            className="cursor-pointer"
-                          >
-                            <Settings className="mr-2 h-4 w-4" />
-                            <span>Cài đặt</span>
-                          </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            onClick={handleLogout}
-                            className="cursor-pointer text-red-600 focus:text-red-600"
-                          >
-                            <LogOut className="mr-2 h-4 w-4" />
-                            <span>Đăng xuất</span>
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                    <div className="pt-4 border-t space-y-1">
+                      {[
+                        { path: "/profile", label: "Tài khoản", icon: User },
+                        { path: "/settings", label: "Cài đặt", icon: Settings },
+                      ].map((item) => (
+                        <Button
+                          key={item.path}
+                          variant="ghost"
+                          onClick={() => {
+                            navigate(item.path);
+                            setIsMobileMenuOpen(false);
+                          }}
+                          className="w-full justify-start h-auto py-3 px-4"
+                        >
+                          <item.icon className="w-5 h-5 mr-3" />
+                          <span className="font-medium">{item.label}</span>
+                        </Button>
+                      ))}
+                      <Button
+                        variant="ghost"
+                        onClick={handleLogout}
+                        className="w-full justify-start h-auto py-3 px-4 text-red-600 hover:text-red-600"
+                      >
+                        <LogOut className="w-5 h-5 mr-3" />
+                        <span className="font-medium">Đăng xuất</span>
+                      </Button>
                     </div>
                   ) : (
                     <div className="pt-4 border-t space-y-2">
