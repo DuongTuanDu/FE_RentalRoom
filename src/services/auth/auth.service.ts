@@ -76,11 +76,12 @@ export const authApi = createApi({
         data,
       }),
     }),
-    refreshToken: builder.mutation<IAuth, { token: string }>({
-      query: (data: { token: string }) => ({
-        url: "/auth/refresh-token",
+    // Backend xoá cookie refresh_token (httpOnly). Việc refresh access token
+    // do interceptor trong lib/api-client.ts đảm nhiệm.
+    logout: builder.mutation<{ message?: string }, void>({
+      query: () => ({
+        url: "/auth/logout",
         method: "POST",
-        data,
       }),
     }),
   }),
@@ -93,5 +94,5 @@ export const {
   useVerifyOTPMutation,
   useResetPasswordMutation,
   useChangePasswordMutation,
-  useRefreshTokenMutation,
+  useLogoutMutation,
 } = authApi;

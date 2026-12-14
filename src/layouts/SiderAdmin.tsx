@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -10,8 +9,8 @@ import {
   ChevronRight,
   LogOut,
 } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
-import { setLogout } from "@/services/auth/auth.slice";
+import { useSelector } from "react-redux";
+import { performLogout } from "@/lib/auth-session";
 import {
   Sidebar,
   SidebarContent,
@@ -41,10 +40,9 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+  SidebarSubmenuPopover,
+  useSubmenuPopoverGroup,
+} from "./SidebarSubmenuPopover";
 import LogoHeader from "./logo/LogoHeader";
 
 const menuItems = [
@@ -80,9 +78,8 @@ const menuItems = [
 const AppSidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const dispatch = useDispatch();
   const authState = useSelector((state: any) => state.auth);
-  const [openPopovers, setOpenPopovers] = useState<Record<string, boolean>>({});
+  const submenuPopovers = useSubmenuPopoverGroup();
 
   const adminInfo = {
     name:
@@ -93,8 +90,7 @@ const AppSidebar = () => {
   };
 
   const handleLogout = () => {
-    dispatch(setLogout());
-    navigate("/auth/login");
+    void performLogout();
   };
 
   const handleNavigation = (path: string) => {
@@ -114,7 +110,7 @@ const AppSidebar = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <div className="flex h-full items-center px-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
-              <LogoHeader isScrolled={true} />
+              <LogoHeader isScrolled={true} tone="manage" />
             </div>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -129,31 +125,6 @@ const AppSidebar = () => {
 
                 if (item.items) {
                   const itemKey = item.title;
-                  const isPopoverOpen = openPopovers[itemKey] || false;
-
-                  const SubMenuContent = () => (
-                    <div className="flex flex-col gap-1 min-w-[200px]">
-                      {item.items.map((subItem) => (
-                        <button
-                          key={subItem.title}
-                          onClick={() => {
-                            handleNavigation(subItem.path);
-                            setOpenPopovers((prev) => ({
-                              ...prev,
-                              [itemKey]: false,
-                            }));
-                          }}
-                          className={`w-full text-left px-3 py-2 rounded-md text-sm cursor-pointer transition-colors hover:bg-sidebar-accent ${
-                            isActivePath(subItem.path)
-                              ? "font-semibold bg-sidebar-accent text-sidebar-accent-foreground"
-                              : ""
-                          }`}
-                        >
-                          {subItem.title}
-                        </button>
-                      ))}
-                    </div>
-                  );
 
                   return (
                     <Collapsible
@@ -162,68 +133,21 @@ const AppSidebar = () => {
                       className="group/collapsible"
                     >
                       <SidebarMenuItem className="group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
-                        <Popover
-                          open={isPopoverOpen}
-                          onOpenChange={(open) =>
-                            setOpenPopovers((prev) => ({
-                              ...prev,
-                              [itemKey]: open,
-                            }))
-                          }
-                        >
-                          <PopoverTrigger asChild>
-                            <div
-                              className="hidden group-data-[collapsible=icon]:block"
-                              onMouseEnter={() =>
-                                setOpenPopovers((prev) => ({
-                                  ...prev,
-                                  [itemKey]: true,
-                                }))
-                              }
-                              onMouseLeave={() =>
-                                setOpenPopovers((prev) => ({
-                                  ...prev,
-                                  [itemKey]: false,
-                                }))
-                              }
-                            >
-                              <SidebarMenuButton className="cursor-pointer group-data-[collapsible=icon]:w-8! group-data-[collapsible=icon]:justify-center! group-data-[collapsible=icon]:mx-auto!">
-                                <Icon className="h-4 w-4" />
-                              </SidebarMenuButton>
-                            </div>
-                          </PopoverTrigger>
-                          <PopoverContent
-                            side="right"
-                            align="start"
-                            className="w-auto p-2"
-                            onOpenAutoFocus={(e) => e.preventDefault()}
-                            onMouseEnter={() =>
-                              setOpenPopovers((prev) => ({
-                                ...prev,
-                                [itemKey]: true,
-                              }))
-                            }
-                            onMouseLeave={() =>
-                              setOpenPopovers((prev) => ({
-                                ...prev,
-                                [itemKey]: false,
-                              }))
-                            }
-                          >
-                            <div className="flex flex-col gap-1">
-                              <div className="px-3 py-2 text-sm font-semibold border-b mb-1">
-                                {item.title}
-                              </div>
-                              <SubMenuContent />
-                            </div>
-                          </PopoverContent>
-                        </Popover>
+                        <SidebarSubmenuPopover
+                          group={submenuPopovers}
+                          itemKey={itemKey}
+                          title={item.title}
+                          icon={Icon}
+                          items={item.items}
+                          isActivePath={isActivePath}
+                          onNavigate={handleNavigation}
+                        />
 
-                        <div className="group-data-[collapsible=icon]:hidden">
+                        <div className="sb-group-wrap">
                           <CollapsibleTrigger asChild>
                             <SidebarMenuButton className="cursor-pointer">
                               <Icon className="h-4 w-4" />
-                              <span>{item.title}</span>
+                              <span className="sb-label">{item.title}</span>
                               <ChevronRight className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-90" />
                             </SidebarMenuButton>
                           </CollapsibleTrigger>
@@ -266,7 +190,7 @@ const AppSidebar = () => {
                       className="cursor-pointer group-data-[collapsible=icon]:w-8! group-data-[collapsible=icon]:justify-center! group-data-[collapsible=icon]:mx-auto!"
                     >
                       <Icon className="h-4 w-4" />
-                      <span className="group-data-[collapsible=icon]:hidden">
+                      <span className="sb-label">
                         {item.title}
                       </span>
                     </SidebarMenuButton>
@@ -298,7 +222,7 @@ const AppSidebar = () => {
                         .toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="flex flex-col gap-0.5 leading-none text-left group-data-[collapsible=icon]:hidden">
+                  <div className="flex flex-col gap-0.5 leading-none text-left sb-label">
                     <span className="font-semibold text-sm">
                       {adminInfo.name}
                     </span>
@@ -310,7 +234,7 @@ const AppSidebar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 side="top"
-                className="w-56 bg-white"
+                className="w-56 bg-popover"
                 align="end"
               >
                 <DropdownMenuLabel>

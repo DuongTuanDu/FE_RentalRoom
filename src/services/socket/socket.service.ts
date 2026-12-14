@@ -1,6 +1,8 @@
 import { io, Socket } from "socket.io-client";
 
-const SOCKET_URL = "http://localhost:9999";
+// Socket.IO không đi qua rewrite /api của Vercel, nên prod cần đặt VITE_APP_SOCKET_URL riêng
+const SOCKET_URL: string =
+  import.meta.env.VITE_APP_SOCKET_URL || import.meta.env.VITE_APP_API_URl;
 
 class SocketService {
   private socket: Socket | null = null;

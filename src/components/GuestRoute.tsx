@@ -1,11 +1,11 @@
-import { useSelector } from "react-redux";
 import { Navigate, Outlet } from "react-router-dom";
+import { getHomePathByRole, useAuth } from "@/hooks/useAuth";
 
 const GuestRoute = () => {
-  const { isAuthenticated } = useSelector((state: any) => state.auth);
+  const { isLoggedIn, role } = useAuth();
 
-  if (isAuthenticated) {
-    return <Navigate to="/" />;
+  if (isLoggedIn) {
+    return <Navigate to={getHomePathByRole(role)} replace />;
   }
 
   return <Outlet />;

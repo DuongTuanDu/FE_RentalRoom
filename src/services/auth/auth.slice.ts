@@ -1,6 +1,6 @@
 import type IAuth from "@/types/auth";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import Cookies from "js-cookie";
+import { removeAccessToken, setAccessToken as setAccessTokenCookie } from "@/lib/token";
 
 interface IAuthState {
   accessToken: string | null;
@@ -66,41 +66,24 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
+    // Chưa bật isAuthenticated: trang login còn phải tải permissions/profile, rồi
+    // mới dispatch setIsAuthenticated(true) để GuestRoute không redirect sớm.
     setLogin: (state, { payload }: PayloadAction<IAuth>) => {
       state.accessToken = payload.accessToken;
-      state.isAuthenticated = true;
+      state.role = payload.role;
       if (payload.accessToken) {
-        Cookies.set("accessToken", payload.accessToken);
+        setAccessTokenCookie(payload.accessToken);
       }
     },
-    setLogout: (state) => {
-      state.accessToken = null;
-      state.isAuthenticated = false;
-      state.role = "";
-      state.userInfo = {
-        _id: "",
-        email: "",
-        role: "",
-        isActivated: "",
-        userInfor: {
-          _id: "",
-          fullName: "",
-          phoneNumber: "",
-          dob: "",
-          gender: "",
-          address: [
-            {
-              address: "",
-              provinceName: "",
-              districtName: "",
-              wardName: "",
-            },
-          ],
-        },
-        createdAt: "",
-        updatedAt: "",
-      };
-      Cookies.remove("accessToken");
+    /** Access token vừa được refresh: đồng bộ lại state, giữ nguyên phiên đăng nhập */
+    setAccessToken: (state, { payload }: PayloadAction<string>) => {
+      state.accessToken = payload;
+      state.isAuthenticated = true;
+    },
+    setLogout: () => {
+      removeAccessToken();
+      // Reset toàn bộ (gồm staffPermissions, emailVerify) để không lộ dữ liệu user cũ
+      return initialState;
     },
     setEmailVerify(state, action) {
       state.emailVerify = action.payload;
@@ -122,6 +105,7 @@ const authSlice = createSlice({
 
 export const {
   setLogin,
+  setAccessToken,
   setLogout,
   setEmailVerify,
   setIsAuthenticated,

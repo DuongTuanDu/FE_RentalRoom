@@ -3,16 +3,22 @@ import { Home, KeyRound, User } from "lucide-react";
 
 interface LogoHeaderProps {
   isScrolled?: boolean;
+  tone?: "default" | "manage";
 }
 
-const LogoHeader = ({ isScrolled }: LogoHeaderProps) => {
+const LogoHeader = ({ isScrolled, tone = "default" }: LogoHeaderProps) => {
+  const manage = tone === "manage";
   return (
     <div className="flex items-center group/logo cursor-pointer relative overflow-hidden group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:overflow-visible">
       <div className="relative shrink-0 group-data-[collapsible=icon]:mr-0 mr-3">
         <div
           className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300 group-hover/logo:scale-105 group-hover/logo:rotate-3 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:rounded-lg group-data-[collapsible=icon]:group-hover/logo:rotate-0 ${
             isScrolled
-              ? "bg-gradient-to-br from-teal-500 via-cyan-500 to-blue-500 shadow-lg group-data-[collapsible=icon]:shadow-md"
+              ? `${
+                  manage
+                    ? "bg-gradient-to-br from-[#8DB9F0] to-[#3F72B8]"
+                    : "bg-gradient-to-br from-teal-500 via-cyan-500 to-blue-500"
+                } shadow-lg group-data-[collapsible=icon]:shadow-md`
               : "bg-white/20 backdrop-blur-sm border border-white/30 shadow-lg"
           }`}
         >
@@ -47,11 +53,13 @@ const LogoHeader = ({ isScrolled }: LogoHeaderProps) => {
         ></div>
       </div>
 
-      <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+      <div className="flex flex-col sb-label">
         <div
           className={`font-bold text-lg tracking-tight transition-all duration-300 group-hover/logo:scale-105 ${
             isScrolled
-              ? "bg-gradient-to-r from-teal-600 via-cyan-600 to-blue-600 bg-clip-text text-transparent"
+              ? manage
+                ? "text-sidebar-foreground"
+                : "bg-gradient-to-r from-teal-600 via-cyan-600 to-blue-600 bg-clip-text text-transparent"
               : "text-white"
           }`}
         >
@@ -59,7 +67,11 @@ const LogoHeader = ({ isScrolled }: LogoHeaderProps) => {
         </div>
         <div
           className={`text-xs font-medium tracking-wide transition-colors duration-300 ${
-            isScrolled ? "text-teal-500" : "text-white/80"
+            isScrolled
+              ? manage
+                ? "text-muted-foreground"
+                : "text-teal-500"
+              : "text-white/80"
           }`}
         >
           Quản lý phòng trọ

@@ -1,6 +1,8 @@
 import { Outlet } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Moon, Search, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useManageTheme } from "@/hooks/useManageTheme";
 import {
   SidebarProvider,
   SidebarTrigger,
@@ -10,13 +12,15 @@ import AppSidebar from "./SiderAdmin";
 
 // Main Layout Component
 export default function LayoutAdmin() {
+  const { isDark, toggle } = useManageTheme();
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full">
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1">
           {/* Header */}
-          <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-4 border-b bg-background px-4">
+          <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center gap-4 border-b bg-background/70 px-4 backdrop-blur-md">
             <SidebarTrigger className="-ml-1" />
             <div className="flex-1 flex items-center gap-4">
               <div className="relative w-full max-w-md">
@@ -24,6 +28,15 @@ export default function LayoutAdmin() {
                 <Input placeholder="Tìm kiếm..." className="pl-10 w-full" />
               </div>
             </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggle}
+              aria-label={isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+              title={isDark ? "Giao diện sáng" : "Giao diện tối"}
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </Button>
           </header>
 
           {/* Main Content */}
