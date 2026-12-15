@@ -172,7 +172,7 @@ const PostManageLandlord = () => {
 
   if (error) {
     return (
-      <div className="container mx-auto space-y-6">
+      <div className="space-y-6">
         <div className="text-center py-8">
           <p className="text-destructive">Có lỗi xảy ra khi tải dữ liệu</p>
         </div>
@@ -181,7 +181,7 @@ const PostManageLandlord = () => {
   }
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">

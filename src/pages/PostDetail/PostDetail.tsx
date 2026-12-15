@@ -145,7 +145,7 @@ const PostDetail = () => {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       {/* Top bar */}
       <div className="flex items-center justify-between">
         <Button variant="ghost" onClick={() => navigate(-1)} className="gap-2">

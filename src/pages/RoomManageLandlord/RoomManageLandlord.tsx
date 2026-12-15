@@ -265,7 +265,7 @@ const RoomManageLandlord = () => {
   }, [selectedFloorId, selectedStatus, debouncedSearch]);
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
@@ -302,14 +302,11 @@ const RoomManageLandlord = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Bộ lọc</CardTitle>
-          <CardDescription>
-            Tìm kiếm và lọc phòng theo tòa nhà, tầng, trạng thái
-          </CardDescription>
+          <CardTitle>Thông tin tìm kiếm</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-wrap gap-4 items-end">
-            <div className="space-y-2 w-full md:w-[220px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <div className="space-y-2">
               <label className="text-sm font-medium">Tòa nhà</label>
               <BuildingSelectCombobox
                 value={selectedBuildingId}
@@ -317,14 +314,14 @@ const RoomManageLandlord = () => {
               />
             </div>
 
-            <div className="space-y-2 w-full md:w-[124px]">
+            <div className="space-y-2">
               <label className="text-sm font-medium">Tầng</label>
               <Select
                 value={selectedFloorId}
                 onValueChange={setSelectedFloorId}
                 disabled={!selectedBuildingId}
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue
                     placeholder={
                       selectedBuildingId ? "Chọn tầng..." : "Chọn tòa nhà trước"
@@ -342,10 +339,10 @@ const RoomManageLandlord = () => {
               </Select>
             </div>
 
-            <div className="space-y-2 w-full md:w-[150px]">
+            <div className="space-y-2">
               <label className="text-sm font-medium">Trạng thái</label>
               <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -358,7 +355,7 @@ const RoomManageLandlord = () => {
               </Select>
             </div>
 
-            <div className="space-y-2 flex-1 min-w-[250px]">
+            <div className="space-y-2">
               <label className="text-sm font-medium">Tìm kiếm</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

@@ -80,16 +80,12 @@ html.theme-manage.dark {
   --sidebar-ring: 213 77% 75%;
 }
 
-/* Nền sidebar: lavender + hai vệt sáng xanh/cam để hiệu ứng kính có thứ để "trong suốt" */
+/* Nền sidebar: lavender + một vệt sáng xanh ở góc trên để hiệu ứng kính có thứ để "trong suốt" */
 html.theme-manage [data-sidebar="sidebar"] {
-  background-image:
-    radial-gradient(140% 45% at 0% 0%, rgba(141, 185, 240, 0.38), transparent 70%),
-    radial-gradient(90% 30% at 100% 55%, rgba(245, 182, 158, 0.25), transparent 70%);
+  background-image: radial-gradient(140% 45% at 0% 0%, rgba(141, 185, 240, 0.38), transparent 70%);
 }
 html.theme-manage.dark [data-sidebar="sidebar"] {
-  background-image:
-    radial-gradient(140% 45% at 0% 0%, rgba(141, 185, 240, 0.18), transparent 70%),
-    radial-gradient(90% 30% at 100% 55%, rgba(245, 182, 158, 0.09), transparent 70%);
+  background-image: radial-gradient(140% 45% at 0% 0%, rgba(141, 185, 240, 0.18), transparent 70%);
 }
 
 /* Vùng logo trên cùng: trong suốt, đường kẻ dưới mờ đi để không tạo dải sáng tách khỏi phần còn lại */

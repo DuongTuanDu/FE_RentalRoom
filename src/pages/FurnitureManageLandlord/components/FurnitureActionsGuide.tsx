@@ -28,8 +28,8 @@ export const FurnitureActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Thêm nội thất",
       description:
         "Tạo mới một loại nội thất. Bạn cần nhập tên, giá (nếu có), mô tả và trạng thái hoạt động.",
@@ -37,8 +37,8 @@ export const FurnitureActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa",
       description:
         "Cập nhật thông tin của nội thất như tên, giá, mô tả hoặc trạng thái hoạt động.",
@@ -47,8 +47,8 @@ export const FurnitureActionsGuide = () => {
     },
     {
       icon: Trash2,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-red-100 dark:bg-red-900/40",
+      iconColor: "text-red-600 dark:text-red-400",
       title: "Xóa nội thất",
       description:
         "Xóa nội thất khỏi danh sách. Lưu ý: Hành động này có thể không phục hồi được.",
@@ -56,8 +56,8 @@ export const FurnitureActionsGuide = () => {
     },
     {
       icon: Sofa,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Quản lý danh sách",
       description:
         "Xem danh sách tất cả các loại nội thất hiện có, bao gồm trạng thái và ngày tạo.",
@@ -66,13 +66,13 @@ export const FurnitureActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -102,7 +102,7 @@ export const FurnitureActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -118,7 +118,7 @@ export const FurnitureActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

@@ -1,7 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
-import {
-  useGetLandlordAppointmentsQuery,
-} from "@/services/room-appointment/room-appointment.service";
+import { useGetLandlordAppointmentsQuery } from "@/services/room-appointment/room-appointment.service";
 import { Calendar, Search, Eye, Clock } from "lucide-react";
 import _ from "lodash";
 import {
@@ -29,7 +27,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { AppointmentStatus, IRoomAppointment } from "@/types/room-appointment";
+import type {
+  AppointmentStatus,
+  IRoomAppointment,
+} from "@/types/room-appointment";
 import AppointmentDetail from "./components/AppointmentDetail";
 
 const AppointmentManageLandlord = () => {
@@ -38,7 +39,9 @@ const AppointmentManageLandlord = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageLimit, setPageLimit] = useState(20);
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null);
+  const [selectedAppointmentId, setSelectedAppointmentId] = useState<
+    string | null
+  >(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
 
   const debouncedSetSearch = useMemo(
@@ -47,7 +50,7 @@ const AppointmentManageLandlord = () => {
         setDebouncedSearch(value);
         setCurrentPage(1);
       }, 700),
-    []
+    [],
   );
 
   const handleSearchChange = useCallback(
@@ -56,16 +59,19 @@ const AppointmentManageLandlord = () => {
       setSearchQuery(value);
       debouncedSetSearch(value);
     },
-    [debouncedSetSearch]
+    [debouncedSetSearch],
   );
 
-   const { data, error, isLoading } = useGetLandlordAppointmentsQuery({
+  const { data, error, isLoading } = useGetLandlordAppointmentsQuery({
     page: currentPage,
     limit: pageLimit,
-    status: statusFilter !== "all" ? statusFilter as AppointmentStatus : undefined,
+    status:
+      statusFilter !== "all" ? (statusFilter as AppointmentStatus) : undefined,
   });
 
-  const totalPages = data?.pagination.total ? Math.ceil(data.pagination.total / pageLimit) : 0;
+  const totalPages = data?.pagination.total
+    ? Math.ceil(data.pagination.total / pageLimit)
+    : 0;
 
   const handleOpenDetailModal = (appointmentId: string) => {
     setSelectedAppointmentId(appointmentId);
@@ -74,12 +80,19 @@ const AppointmentManageLandlord = () => {
 
   const getStatusBadge = (status: string) => {
     const statusConfig = {
-      pending: { label: "Chờ xác nhận", className: "bg-yellow-100 text-yellow-800" },
-      accepted: { label: "Đã xác nhận", className: "bg-green-100 text-green-800" },
+      pending: {
+        label: "Chờ xác nhận",
+        className: "bg-yellow-100 text-yellow-800",
+      },
+      accepted: {
+        label: "Đã xác nhận",
+        className: "bg-green-100 text-green-800",
+      },
       rejected: { label: "Đã từ chối", className: "bg-red-100 text-red-800" },
       cancelled: { label: "Đã hủy", className: "bg-gray-100 text-gray-800" },
     };
-    const config = statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
+    const config =
+      statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
     return (
       <Badge className={config.className} variant="outline">
         {config.label}
@@ -89,33 +102,39 @@ const AppointmentManageLandlord = () => {
 
   const formatAppointmentDate = (dateStr: string) => {
     const date = new Date(dateStr);
-    return date.toLocaleDateString('vi-VN', { 
-      weekday: 'long',
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric'
+    return date.toLocaleDateString("vi-VN", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
   };
 
   const filteredData = useMemo(() => {
     if (!data?.data) return [];
-    
+
     let filtered = [...data.data];
-    
-    filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+    filtered.sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
 
     if (statusFilter !== "all") {
-      filtered = filtered.filter((appointment) => appointment.status === statusFilter);
+      filtered = filtered.filter(
+        (appointment) => appointment.status === statusFilter,
+      );
     }
-    
+
     if (debouncedSearch) {
       const searchLower = debouncedSearch.toLowerCase();
       filtered = filtered.filter((appointment) => {
-        const buildingName = typeof appointment.buildingId === 'object'
-          ? appointment.buildingId.name?.toLowerCase() || ''
-          : '';
-        const contactName = appointment.contactName?.toLowerCase() || '';
-        const contactPhone = appointment.contactPhone?.toLowerCase() || '';
+        const buildingName =
+          typeof appointment.buildingId === "object"
+            ? appointment.buildingId.name?.toLowerCase() || ""
+            : "";
+        const contactName = appointment.contactName?.toLowerCase() || "";
+        const contactPhone = appointment.contactPhone?.toLowerCase() || "";
 
         return (
           buildingName.includes(searchLower) ||
@@ -124,34 +143,29 @@ const AppointmentManageLandlord = () => {
         );
       });
     }
-    
+
     return filtered;
   }, [data?.data, debouncedSearch, statusFilter]);
 
-
   return (
-    <div className="">
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-blue-600 rounded-lg">
-              <Calendar className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">
-                Quản lý Lịch hẹn Xem phòng
-              </h1>
-              <p className="text-slate-600 mt-1">
-                Xử lý các lịch hẹn xem phòng từ khách thuê
-              </p>
-            </div>
-          </div>
+    <div>
+      <div className="mx-auto space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">
+            Quản lý Lịch hẹn Xem phòng
+          </h1>
+          <p className="text-slate-600 mt-1">
+            Xử lý các lịch hẹn xem phòng từ khách thuê
+          </p>
         </div>
 
         <Card>
+          <CardHeader>
+            <CardTitle>Thông tin tìm kiếm</CardTitle>
+          </CardHeader>
           <CardContent className="">
-            <div className="flex gap-4 items-end">
-              <div className="flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+              <div>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
@@ -170,7 +184,7 @@ const AppointmentManageLandlord = () => {
                     setCurrentPage(1);
                   }}
                 >
-                  <SelectTrigger className="w-44">
+                  <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -179,25 +193,6 @@ const AppointmentManageLandlord = () => {
                     <SelectItem value="accept">Đã xác nhận</SelectItem>
                     <SelectItem value="reject">Đã từ chối</SelectItem>
                     <SelectItem value="cancelled">Đã hủy</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Select
-                  value={pageLimit.toString()}
-                  onValueChange={(value) => {
-                    setPageLimit(Number(value));
-                    setCurrentPage(1);
-                  }}
-                >
-                  <SelectTrigger className="w-32">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="10">10 / trang</SelectItem>
-                    <SelectItem value="20">20 / trang</SelectItem>
-                    <SelectItem value="50">50 / trang</SelectItem>
-                    <SelectItem value="100">100 / trang</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -233,7 +228,9 @@ const AppointmentManageLandlord = () => {
                   Không tìm thấy lịch hẹn nào
                 </p>
                 <p className="text-slate-500 text-sm mt-2">
-                  {searchQuery ? "Thử thay đổi từ khóa tìm kiếm" : "Chưa có lịch hẹn nào được tạo"}
+                  {searchQuery
+                    ? "Thử thay đổi từ khóa tìm kiếm"
+                    : "Chưa có lịch hẹn nào được tạo"}
                 </p>
               </div>
             ) : (
@@ -242,12 +239,20 @@ const AppointmentManageLandlord = () => {
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-slate-50">
-                        <TableHead className="font-semibold">Khách thuê</TableHead>
+                        <TableHead className="font-semibold">
+                          Khách thuê
+                        </TableHead>
                         <TableHead className="font-semibold">Tòa nhà</TableHead>
-                        <TableHead className="font-semibold">Ngày hẹn</TableHead>
+                        <TableHead className="font-semibold">
+                          Ngày hẹn
+                        </TableHead>
                         <TableHead className="font-semibold">Giờ hẹn</TableHead>
-                        <TableHead className="font-semibold">Số điện thoại</TableHead>
-                        <TableHead className="font-semibold">Trạng thái</TableHead>
+                        <TableHead className="font-semibold">
+                          Số điện thoại
+                        </TableHead>
+                        <TableHead className="font-semibold">
+                          Trạng thái
+                        </TableHead>
                         <TableHead className="text-center font-semibold">
                           Thao tác
                         </TableHead>
@@ -255,7 +260,10 @@ const AppointmentManageLandlord = () => {
                     </TableHeader>
                     <TableBody>
                       {filteredData.map((appointment) => (
-                        <TableRow key={appointment._id} className="hover:bg-slate-50">
+                        <TableRow
+                          key={appointment._id}
+                          className="hover:bg-slate-50"
+                        >
                           <TableCell>
                             <div>
                               <p className="font-medium text-slate-900">
@@ -264,9 +272,9 @@ const AppointmentManageLandlord = () => {
                             </div>
                           </TableCell>
                           <TableCell className="text-slate-600">
-                            {typeof appointment.buildingId === 'object'
+                            {typeof appointment.buildingId === "object"
                               ? appointment.buildingId?.name
-                              : '—'}
+                              : "—"}
                           </TableCell>
                           <TableCell>
                             <div className="flex items-center gap-2">
@@ -299,7 +307,9 @@ const AppointmentManageLandlord = () => {
                                       variant="ghost"
                                       size="icon"
                                       className="h-8 w-8"
-                                      onClick={() => handleOpenDetailModal(appointment._id)}
+                                      onClick={() =>
+                                        handleOpenDetailModal(appointment._id)
+                                      }
                                     >
                                       <Eye className="w-4 h-4 text-blue-600" />
                                     </Button>
@@ -326,12 +336,35 @@ const AppointmentManageLandlord = () => {
                       </span>{" "}
                       đến{" "}
                       <span className="font-medium">
-                        {Math.min(currentPage * pageLimit, data.pagination.total)}
+                        {Math.min(
+                          currentPage * pageLimit,
+                          data.pagination.total,
+                        )}
                       </span>{" "}
                       trong tổng số{" "}
-                      <span className="font-medium">{data.pagination.total}</span> lịch hẹn
+                      <span className="font-medium">
+                        {data.pagination.total}
+                      </span>{" "}
+                      lịch hẹn
                     </p>
                     <div className="flex items-center gap-2">
+                      <Select
+                        value={pageLimit.toString()}
+                        onValueChange={(value) => {
+                          setPageLimit(Number(value));
+                          setCurrentPage(1);
+                        }}
+                      >
+                        <SelectTrigger className="w-[130px]">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="10">10 / trang</SelectItem>
+                          <SelectItem value="20">20 / trang</SelectItem>
+                          <SelectItem value="50">50 / trang</SelectItem>
+                          <SelectItem value="100">100 / trang</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <Button
                         variant="outline"
                         size="sm"
@@ -360,7 +393,9 @@ const AppointmentManageLandlord = () => {
                               <Button
                                 key={pageNum}
                                 variant={
-                                  currentPage === pageNum ? "default" : "outline"
+                                  currentPage === pageNum
+                                    ? "default"
+                                    : "outline"
                                 }
                                 size="sm"
                                 onClick={() => setCurrentPage(pageNum)}
@@ -369,14 +404,16 @@ const AppointmentManageLandlord = () => {
                                 {pageNum}
                               </Button>
                             );
-                          }
+                          },
                         )}
                       </div>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() =>
-                          setCurrentPage((prev) => Math.min(totalPages, prev + 1))
+                          setCurrentPage((prev) =>
+                            Math.min(totalPages, prev + 1),
+                          )
                         }
                         disabled={currentPage === totalPages}
                       >

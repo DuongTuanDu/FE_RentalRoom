@@ -218,7 +218,7 @@ const UtilityManagement = () => {
   };
 
   return (
-    <div className="container mx-auto">
+    <div className="mx-auto">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -253,10 +253,7 @@ const UtilityManagement = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Bộ lọc</CardTitle>
-            <CardDescription>
-              Bộ lọc cơ bản tìm kiếm quản lý điện nước
-            </CardDescription>
+            <CardTitle className="text-lg">Thông tin tìm kiếm</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

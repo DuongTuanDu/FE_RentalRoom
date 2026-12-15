@@ -31,14 +31,14 @@ export const BuildingActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconColor: "text-slate-900",
+      iconColor: "text-slate-900 dark:text-slate-100",
       title: "Thêm tòa nhà",
       description: "Tạo mới một tòa nhà với đầy đủ thông tin chi tiết.",
       availableWhen: "Luôn có sẵn",
     },
     {
       icon: Zap,
-      iconColor: "text-slate-900",
+      iconColor: "text-slate-900 dark:text-slate-100",
       title: "Thiết lập nhanh",
       description:
         "Tạo nhanh tòa nhà với các thông số cơ bản giúp tiết kiệm thời gian.",
@@ -46,14 +46,14 @@ export const BuildingActionsGuide = () => {
     },
     {
       icon: Download,
-      iconColor: "text-slate-900",
+      iconColor: "text-slate-900 dark:text-slate-100",
       title: "Tải template Excel",
       description: "Tải xuống mẫu file Excel để nhập danh sách tòa nhà.",
       availableWhen: "Luôn có sẵn",
     },
     {
       icon: Upload,
-      iconColor: "text-slate-900",
+      iconColor: "text-slate-900 dark:text-slate-100",
       title: "Import Excel",
       description:
         "Thêm nhiều tòa nhà cùng lúc bằng cách tải lên file Excel đã điền thông tin.",
@@ -61,14 +61,14 @@ export const BuildingActionsGuide = () => {
     },
     {
       icon: Eye,
-      iconColor: "text-blue-600",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Xem chi tiết",
       description: "Xem thông tin chi tiết của tòa nhà trong danh sách.",
       availableWhen: "Tại mỗi dòng của tòa nhà trong bảng",
     },
     {
       icon: Edit,
-      iconColor: "text-amber-600",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa",
       description: "Cập nhật thông tin của tòa nhà đã tạo.",
       availableWhen:
@@ -76,7 +76,7 @@ export const BuildingActionsGuide = () => {
     },
     {
       icon: ToggleLeft,
-      iconColor: "text-slate-900",
+      iconColor: "text-slate-900 dark:text-slate-100",
       title: "Kích hoạt / Vô hiệu hóa",
       description:
         "Thay đổi trạng thái hoạt động (Active/Inactive) của tòa nhà bằng nút gạt (Switch).",
@@ -85,13 +85,13 @@ export const BuildingActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -121,11 +121,11 @@ export const BuildingActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
-                        className={`p-2 rounded-lg bg-gray-50 ${action.iconColor}`}
+                        className={`p-2 rounded-lg bg-gray-50 dark:bg-slate-800 ${action.iconColor}`}
                       >
                         <Icon className="w-5 h-5" />
                       </div>
@@ -137,7 +137,7 @@ export const BuildingActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

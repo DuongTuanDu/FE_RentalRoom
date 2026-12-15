@@ -34,6 +34,15 @@ export const registerAuthHandlers = (handlers: AuthHandlers) => {
   authHandlers = handlers;
 };
 
+/**
+ * Refresh lỗi do phiên không còn hiệu lực (401/403) -> phải đăng nhập lại.
+ * Lỗi mạng / 5xx chỉ là sự cố tạm thời, không được coi là hết phiên.
+ */
+export const isSessionExpiredError = (error: unknown) => {
+  const status = (error as AxiosError)?.response?.status;
+  return status === 401 || status === 403;
+};
+
 let refreshPromise: Promise<string> | null = null;
 
 /**
@@ -100,8 +109,10 @@ const createAxiosInstance = ({ json }: { json: boolean }) => {
           const accessToken = await refreshAccessToken();
           original.headers["Authorization"] = `Bearer ${accessToken}`;
           return instance(original);
-        } catch {
-          authHandlers.onAuthFailure?.();
+        } catch (refreshError) {
+          if (isSessionExpiredError(refreshError)) {
+            authHandlers.onAuthFailure?.();
+          }
           return Promise.reject(error);
         }
       }

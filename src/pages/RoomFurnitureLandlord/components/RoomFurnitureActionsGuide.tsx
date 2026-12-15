@@ -29,8 +29,8 @@ export const RoomFurnitureActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Thêm nội thất vào phòng",
       description:
         "Gán nội thất có sẵn vào một phòng cụ thể. Bạn cần chọn loại nội thất, số lượng và tình trạng.",
@@ -38,8 +38,8 @@ export const RoomFurnitureActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Cập nhật tình trạng",
       description:
         "Cập nhật số lượng, tình trạng (Tốt, Hỏng, Đang sửa) hoặc ghi chú cho nội thất trong phòng.",
@@ -47,8 +47,8 @@ export const RoomFurnitureActionsGuide = () => {
     },
     {
       icon: Trash2,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-red-100 dark:bg-red-900/40",
+      iconColor: "text-red-600 dark:text-red-400",
       title: "Xóa khỏi phòng",
       description:
         "Gỡ bỏ nội thất khỏi phòng (không xóa loại nội thất khỏi hệ thống).",
@@ -56,8 +56,8 @@ export const RoomFurnitureActionsGuide = () => {
     },
     {
       icon: Filter,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Lọc theo phòng",
       description:
         "Chọn phòng cụ thể để xem danh sách nội thất đang có trong phòng đó.",
@@ -65,8 +65,8 @@ export const RoomFurnitureActionsGuide = () => {
     },
     {
       icon: Sofa,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Quản lý nội thất chung",
       description:
         "Để tạo mới hoặc sửa loại nội thất (ví dụ: Giường, Tủ, Bàn), vui lòng truy cập trang 'Quản lý Nội thất'.",
@@ -75,13 +75,13 @@ export const RoomFurnitureActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -111,7 +111,7 @@ export const RoomFurnitureActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -127,7 +127,7 @@ export const RoomFurnitureActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

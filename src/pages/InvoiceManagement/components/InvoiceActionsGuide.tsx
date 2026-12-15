@@ -32,8 +32,8 @@ export const InvoiceActionsGuide = () => {
   const actions = [
     {
       icon: Calendar,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Tạo hóa đơn hàng loạt",
       description:
         "Tạo nhanh hóa đơn cho nhiều phòng cùng lúc trong một tháng cụ thể.",
@@ -41,16 +41,16 @@ export const InvoiceActionsGuide = () => {
     },
     {
       icon: FileText,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Tạo hóa đơn lẻ",
       description: "Tạo hóa đơn riêng lẻ cho từng phòng khi cần thiết.",
       availableWhen: "Luôn có sẵn",
     },
     {
       icon: Send,
-      iconBg: "bg-indigo-100",
-      iconColor: "text-indigo-600",
+      iconBg: "bg-indigo-100 dark:bg-indigo-900/40",
+      iconColor: "text-indigo-600 dark:text-indigo-400",
       title: "Gửi hóa đơn nháp",
       description:
         "Gửi tất cả các hóa đơn đang ở trạng thái 'Nháp' đến khách thuê qua email.",
@@ -58,8 +58,8 @@ export const InvoiceActionsGuide = () => {
     },
     {
       icon: CreditCard,
-      iconBg: "bg-emerald-100",
-      iconColor: "text-emerald-600",
+      iconBg: "bg-emerald-100 dark:bg-emerald-900/40",
+      iconColor: "text-emerald-600 dark:text-emerald-400",
       title: "Thanh toán",
       description:
         "Xác nhận thanh toán cho hóa đơn khi khách thuê đã chuyển khoản hoặc trả tiền mặt.",
@@ -68,8 +68,8 @@ export const InvoiceActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Cập nhật",
       description:
         "Chỉnh sửa thông tin chi tiết của hóa đơn (số điện, nước, dịch vụ...).",
@@ -78,8 +78,8 @@ export const InvoiceActionsGuide = () => {
     },
     {
       icon: Eye,
-      iconBg: "bg-sky-100",
-      iconColor: "text-sky-600",
+      iconBg: "bg-sky-100 dark:bg-sky-900/40",
+      iconColor: "text-sky-600 dark:text-sky-400",
       title: "Xem chi tiết",
       description:
         "Xem toàn bộ thông tin chi tiết của hóa đơn bao gồm các khoản phí.",
@@ -87,16 +87,16 @@ export const InvoiceActionsGuide = () => {
     },
     {
       icon: Trash2,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-red-100 dark:bg-red-900/40",
+      iconColor: "text-red-600 dark:text-red-400",
       title: "Xóa hóa đơn",
       description: "Xóa hóa đơn khỏi hệ thống (nếu hóa đơn bị sai hoặc hủy).",
       availableWhen: "Tại dòng hóa đơn (cần xác nhận trước khi xóa)",
     },
     {
       icon: Filter,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Bộ lọc nâng cao",
       description:
         "Lọc hóa đơn theo trạng thái, tòa nhà, tháng/năm để quản lý dễ dàng hơn.",
@@ -105,13 +105,13 @@ export const InvoiceActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -142,7 +142,7 @@ export const InvoiceActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -158,7 +158,7 @@ export const InvoiceActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

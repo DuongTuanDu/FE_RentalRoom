@@ -30,8 +30,8 @@ export const PostActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Tạo bài đăng",
       description:
         "Tạo mới một bài đăng cho thuê phòng trọ. Bạn có thể lưu nháp hoặc xuất bản ngay.",
@@ -39,8 +39,8 @@ export const PostActionsGuide = () => {
     },
     {
       icon: Eye,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Xem chi tiết",
       description:
         "Xem trước bài đăng hiển thị như thế nào đối với người thuê.",
@@ -48,8 +48,8 @@ export const PostActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa",
       description:
         "Cập nhật thông tin bài đăng như tiêu đề, giá, hình ảnh hoặc trạng thái.",
@@ -57,8 +57,8 @@ export const PostActionsGuide = () => {
     },
     {
       icon: Trash2,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-red-100 dark:bg-red-900/40",
+      iconColor: "text-red-600 dark:text-red-400",
       title: "Xóa bài đăng",
       description:
         "Xóa bài đăng khỏi danh sách (chuyển vào thùng rác hoặc xóa vĩnh viễn tùy cấu hình).",
@@ -66,8 +66,8 @@ export const PostActionsGuide = () => {
     },
     {
       icon: Search,
-      iconBg: "bg-slate-100",
-      iconColor: "text-slate-600",
+      iconBg: "bg-slate-100 dark:bg-slate-800",
+      iconColor: "text-slate-600 dark:text-slate-300",
       title: "Tìm kiếm",
       description:
         "Tìm kiếm bài đăng nhanh chóng theo tiêu đề, địa chỉ hoặc mô tả.",
@@ -75,8 +75,8 @@ export const PostActionsGuide = () => {
     },
     {
       icon: Filter,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Lọc trạng thái",
       description:
         "Lọc bài đăng theo trạng thái: Tất cả, Đã đăng (Published) hoặc Bản nháp (Draft).",
@@ -85,13 +85,13 @@ export const PostActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -121,7 +121,7 @@ export const PostActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -137,7 +137,7 @@ export const PostActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

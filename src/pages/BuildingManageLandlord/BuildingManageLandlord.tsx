@@ -60,15 +60,15 @@ const BuildingManageLandlord = () => {
   const [pageLimit, setPageLimit] = useState(20);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingBuilding, setEditingBuilding] = useState<IBuilding | null>(
-    null
+    null,
   );
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletingBuilding, setDeletingBuilding] = useState<IBuilding | null>(
-    null
+    null,
   );
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [viewingBuilding, setViewingBuilding] = useState<IBuilding | null>(
-    null
+    null,
   );
   const [isQuickModalOpen, setIsQuickModalOpen] = useState(false);
   const formatDate = useFormatDate();
@@ -80,7 +80,7 @@ const BuildingManageLandlord = () => {
         setDebouncedSearch(value);
         setCurrentPage(1);
       }, 700),
-    []
+    [],
   );
 
   const handleSearchChange = useCallback(
@@ -89,7 +89,7 @@ const BuildingManageLandlord = () => {
       setSearchQuery(value);
       debouncedSetSearch(value);
     },
-    [debouncedSetSearch]
+    [debouncedSetSearch],
   );
 
   const { data, error, isLoading, refetch } = useGetBuildingsQuery({
@@ -249,7 +249,7 @@ const BuildingManageLandlord = () => {
   };
 
   const handleCreateQuickBuilding = async (
-    formData: CreateQuickBuildingRequest
+    formData: CreateQuickBuildingRequest,
   ) => {
     try {
       const res = await createQuickBuilding(formData).unwrap();
@@ -281,7 +281,7 @@ const BuildingManageLandlord = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="container mx-auto space-y-6">
+      <div className="mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -349,9 +349,12 @@ const BuildingManageLandlord = () => {
 
         {/* Filter Section */}
         <Card>
+          <CardHeader>
+            <CardTitle>Thông tin tìm kiếm</CardTitle>
+          </CardHeader>
           <CardContent>
-            <div className="flex gap-4 items-end">
-              <div className="flex-1">
+            <div className="grid grid-cols-1 gap-4 items-end">
+              <div>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
@@ -361,25 +364,6 @@ const BuildingManageLandlord = () => {
                     className="pl-10"
                   />
                 </div>
-              </div>
-              <div>
-                <Select
-                  value={pageLimit.toString()}
-                  onValueChange={(value) => {
-                    setPageLimit(Number(value));
-                    setCurrentPage(1);
-                  }}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="10">10 tòa nhà</SelectItem>
-                    <SelectItem value="20">20 tòa nhà</SelectItem>
-                    <SelectItem value="50">50 tòa nhà</SelectItem>
-                    <SelectItem value="100">100 tòa nhà</SelectItem>
-                  </SelectContent>
-                </Select>
               </div>
             </div>
           </CardContent>
@@ -547,6 +531,23 @@ const BuildingManageLandlord = () => {
                     <span className="font-medium">{data.total}</span> tòa nhà
                   </p>
                   <div className="flex items-center gap-2">
+                    <Select
+                      value={pageLimit.toString()}
+                      onValueChange={(value) => {
+                        setPageLimit(Number(value));
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <SelectTrigger className="w-[130px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="10">10 tòa nhà</SelectItem>
+                        <SelectItem value="20">20 tòa nhà</SelectItem>
+                        <SelectItem value="50">50 tòa nhà</SelectItem>
+                        <SelectItem value="100">100 tòa nhà</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <Button
                       variant="outline"
                       size="sm"
@@ -584,7 +585,7 @@ const BuildingManageLandlord = () => {
                               {pageNum}
                             </Button>
                           );
-                        }
+                        },
                       )}
                     </div>
                     <Button

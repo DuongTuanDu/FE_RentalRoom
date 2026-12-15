@@ -164,7 +164,7 @@ const BuildingFurnitureLandlord = () => {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">
@@ -184,7 +184,7 @@ const BuildingFurnitureLandlord = () => {
       {/* Filter by Building */}
       <Card>
         <CardHeader>
-          <CardTitle>Bộ lọc</CardTitle>
+          <CardTitle>Thông tin tìm kiếm</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-2 max-w-md">

@@ -242,7 +242,7 @@ const LaundryManagement = () => {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
@@ -269,10 +269,7 @@ const LaundryManagement = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Bộ lọc</CardTitle>
-          <CardDescription>
-            Lọc theo tòa nhà, tầng và trạng thái
-          </CardDescription>
+          <CardTitle>Thông tin tìm kiếm</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

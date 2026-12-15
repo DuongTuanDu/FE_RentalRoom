@@ -146,7 +146,7 @@ const RoomFurnitureLandlord = () => {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">
@@ -168,10 +168,7 @@ const RoomFurnitureLandlord = () => {
       {/* Filters */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Bộ lọc</CardTitle>
-          <CardDescription>
-            Chọn tòa nhà và phòng để xem nội thất
-          </CardDescription>
+          <CardTitle className="text-lg">Thông tin tìm kiếm</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
