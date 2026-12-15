@@ -215,7 +215,7 @@ const LandlordScheduleManagement = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="container mx-auto space-y-6">
+      <div className="mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">
@@ -232,12 +232,8 @@ const LandlordScheduleManagement = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              Chọn Tòa Nhà
+              Thông tin tìm kiếm
             </CardTitle>
-            <CardDescription>
-              Tìm kiếm và chọn tòa nhà để xem lịch rảnh/bận và thiết lập lịch
-              mới
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">

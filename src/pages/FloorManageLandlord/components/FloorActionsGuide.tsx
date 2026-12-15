@@ -29,8 +29,8 @@ export const FloorActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Thêm tầng mới",
       description:
         "Tạo một tầng mới cho tòa nhà đã chọn. Bạn cần nhập số tầng và mô tả.",
@@ -38,8 +38,8 @@ export const FloorActionsGuide = () => {
     },
     {
       icon: Zap,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      iconBg: "bg-yellow-100 dark:bg-yellow-900/40",
+      iconColor: "text-yellow-600 dark:text-yellow-400",
       title: "Thiết lập nhanh",
       description:
         "Tạo nhanh nhiều tầng cùng lúc dựa trên số lượng tầng bạn muốn.",
@@ -47,16 +47,16 @@ export const FloorActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa",
       description: "Cập nhật thông tin số tầng và mô tả của tầng đã tạo.",
       availableWhen: "Tại mỗi dòng của tầng trong bảng (cần quyền chỉnh sửa)",
     },
     {
       icon: ToggleLeft,
-      iconBg: "bg-slate-100",
-      iconColor: "text-slate-600",
+      iconBg: "bg-slate-100 dark:bg-slate-800",
+      iconColor: "text-slate-600 dark:text-slate-300",
       title: "Kích hoạt / Vô hiệu hóa",
       description:
         "Thay đổi trạng thái hoạt động của tầng. Tầng bị vô hiệu hóa sẽ không thể thêm phòng mới.",
@@ -64,8 +64,8 @@ export const FloorActionsGuide = () => {
     },
     {
       icon: Building2,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Chọn tòa nhà",
       description:
         "Lọc danh sách tầng theo tòa nhà cụ thể để quản lý dễ dàng hơn.",
@@ -74,8 +74,8 @@ export const FloorActionsGuide = () => {
     // Uncomment if delete action is enabled
     // {
     //   icon: Trash2,
-    //   iconBg: "bg-red-100",
-    //   iconColor: "text-red-600",
+    //   iconBg: "bg-red-100 dark:bg-red-900/40",
+    //   iconColor: "text-red-600 dark:text-red-400",
     //   title: "Xóa tầng",
     //   description: "Xóa tầng khỏi hệ thống.",
     //   availableWhen: "Tại mỗi dòng của tầng trong bảng (cần quyền xóa)",
@@ -83,13 +83,13 @@ export const FloorActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -119,7 +119,7 @@ export const FloorActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -135,7 +135,7 @@ export const FloorActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

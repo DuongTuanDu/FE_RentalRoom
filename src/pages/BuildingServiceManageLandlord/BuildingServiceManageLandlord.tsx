@@ -230,7 +230,7 @@ const BuildingServiceManageLandlord = () => {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">
@@ -258,8 +258,7 @@ const BuildingServiceManageLandlord = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Filter className="h-5 w-5" />
-            Bộ lọc
+            Thông tin tìm kiếm
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">

@@ -29,8 +29,8 @@ export const ContractTemplateActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Thêm mẫu hợp đồng",
       description:
         "Tạo mới một mẫu hợp đồng. Bạn có thể chọn các điều khoản và nội quy mặc định để áp dụng cho các hợp đồng tạo từ mẫu này.",
@@ -38,8 +38,8 @@ export const ContractTemplateActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa",
       description:
         "Cập nhật thông tin mẫu hợp đồng như tên, điều khoản, nội quy hoặc trạng thái hoạt động.",
@@ -48,8 +48,8 @@ export const ContractTemplateActionsGuide = () => {
     },
     {
       icon: Download,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Tải PDF xem trước",
       description:
         "Tải xuống file PDF xem trước của mẫu hợp đồng để kiểm tra nội dung và bố cục.",
@@ -57,16 +57,16 @@ export const ContractTemplateActionsGuide = () => {
     },
     {
       icon: Trash2,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-red-100 dark:bg-red-900/40",
+      iconColor: "text-red-600 dark:text-red-400",
       title: "Xóa mẫu hợp đồng",
       description: "Xóa mẫu hợp đồng khỏi hệ thống.",
       availableWhen: "Tại mỗi dòng của mẫu hợp đồng trong bảng (cần quyền xóa)",
     },
     {
       icon: Building2,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Lọc theo tòa nhà",
       description:
         "Chọn tòa nhà để xem danh sách các mẫu hợp đồng áp dụng cho tòa nhà đó.",
@@ -75,13 +75,13 @@ export const ContractTemplateActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -111,7 +111,7 @@ export const ContractTemplateActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -127,7 +127,7 @@ export const ContractTemplateActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

@@ -183,7 +183,7 @@ const FloorManageLandlord = () => {
   const totalPages = floorsData?.pagination?.totalPages ?? 0;
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       {/* Header Section */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">
@@ -199,11 +199,10 @@ const FloorManageLandlord = () => {
           <div className="flex gap-2">
             <Button
               className="gap-2"
-              variant="outline"
               onClick={handleOpenCreateModal}
               disabled={!selectedBuildingId}
             >
-              <Plus className="h-4 w-4 text-green-600" />
+              <Plus className="h-4 w-4" />
               Thêm Tầng Mới
             </Button>
             <Button
@@ -226,14 +225,11 @@ const FloorManageLandlord = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            Chọn Tòa Nhà
+            Thông tin tìm kiếm
           </CardTitle>
-          <CardDescription>
-            Tìm kiếm và chọn tòa nhà để xem danh sách tầng
-          </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div className="space-y-2">
               <label className="text-sm font-medium">Tòa nhà</label>
               <BuildingSelectCombobox

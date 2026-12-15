@@ -31,16 +31,16 @@ export const UtilityActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Tạo chỉ số mới",
       description: "Ghi nhận chỉ số điện nước mới cho một phòng cụ thể.",
       availableWhen: "Luôn có sẵn",
     },
     {
       icon: Zap,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      iconBg: "bg-yellow-100 dark:bg-yellow-900/40",
+      iconColor: "text-yellow-600 dark:text-yellow-400",
       title: "Tạo hàng loạt",
       description:
         "Nhập nhanh chỉ số điện nước cho nhiều phòng cùng lúc để tiết kiệm thời gian.",
@@ -48,8 +48,8 @@ export const UtilityActionsGuide = () => {
     },
     {
       icon: CheckCircle2,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Xác nhận",
       description:
         "Xác nhận chỉ số đã nhập là chính xác. Sau khi xác nhận, chỉ số sẽ được dùng để tính hóa đơn.",
@@ -57,8 +57,8 @@ export const UtilityActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa",
       description: "Cập nhật lại số điện/nước nếu có sai sót khi nhập liệu.",
       availableWhen:
@@ -66,8 +66,8 @@ export const UtilityActionsGuide = () => {
     },
     {
       icon: Eye,
-      iconBg: "bg-indigo-100",
-      iconColor: "text-indigo-600",
+      iconBg: "bg-indigo-100 dark:bg-indigo-900/40",
+      iconColor: "text-indigo-600 dark:text-indigo-400",
       title: "Xem chi tiết",
       description:
         "Xem chi tiết chỉ số cũ, chỉ số mới, lượng tiêu thụ và thành tiền.",
@@ -75,16 +75,16 @@ export const UtilityActionsGuide = () => {
     },
     {
       icon: Trash2,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-red-100 dark:bg-red-900/40",
+      iconColor: "text-red-600 dark:text-red-400",
       title: "Xóa chỉ số",
       description: "Xóa bản ghi chỉ số nếu nhập sai hoặc không cần thiết.",
       availableWhen: "Tại mỗi dòng chỉ số (chỉ khi ở trạng thái Nháp)",
     },
     {
       icon: Filter,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Bộ lọc",
       description:
         "Lọc danh sách theo tòa nhà, phòng, trạng thái, tháng/năm để dễ dàng quản lý.",
@@ -93,13 +93,13 @@ export const UtilityActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -129,7 +129,7 @@ export const UtilityActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -145,7 +145,7 @@ export const UtilityActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

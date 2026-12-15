@@ -7,7 +7,6 @@ import {
   Loader2,
   TrendingUp,
   Calendar,
-  BarChart3,
 } from "lucide-react";
 import {
   Card,
@@ -118,7 +117,7 @@ const DashboardLandlord = () => {
   }
 
   return (
-    <div className="container mx-auto space-y-6 p-4 md:p-6">
+    <div className="mx-auto space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="space-y-1">
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
@@ -136,12 +135,8 @@ const DashboardLandlord = () => {
       <Card>
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
-            <BarChart3 className="h-5 w-5" />
-            Bộ lọc thống kê
+            Thông tin tìm kiếm
           </CardTitle>
-          <CardDescription>
-            Chọn tòa nhà để xem số liệu chi tiết
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

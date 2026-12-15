@@ -3,11 +3,8 @@ import { useState, useMemo, useCallback } from "react";
 import {
   Search,
   Plus,
-  Edit,
-  Trash2,
   Eye,
   Users,
-  Building,
   Shield,
   MoreVertical,
   Settings,
@@ -33,7 +30,6 @@ import {
 } from "@/components/ui/select";
 import {
   useGetStaffListQuery,
-  useGetPermissionsQuery,
   useUpdateStaffStatusMutation,
 } from "@/services/staff/staff.service";
 import type { IStaff } from "@/types/staff";
@@ -60,7 +56,6 @@ const StaffManagementLandlord = () => {
     isFetching,
     refetch,
   } = useGetStaffListQuery();
-  const { data: permissions } = useGetPermissionsQuery();
   const [updateStaffStatus, { isLoading: isUpdatingStatus }] =
     useUpdateStaffStatusMutation();
   const [isEditPermissionsOpen, setIsEditPermissionsOpen] = useState(false);
@@ -71,7 +66,7 @@ const StaffManagementLandlord = () => {
         setDebouncedSearch(value);
         setCurrentPage(1);
       }, 700),
-    []
+    [],
   );
 
   const handleSearchChange = useCallback(
@@ -80,7 +75,7 @@ const StaffManagementLandlord = () => {
       setSearchQuery(value);
       debouncedSetSearch(value);
     },
-    [debouncedSetSearch]
+    [debouncedSetSearch],
   );
 
   const formatDate = (dateString: string) => {
@@ -99,7 +94,7 @@ const StaffManagementLandlord = () => {
     if (statusFilter !== "all") {
       const isActive = statusFilter === "active";
       filtered = filtered.filter(
-        (staff) => staff.accountId.isActivated === isActive
+        (staff) => staff.accountId.isActivated === isActive,
       );
     }
 
@@ -111,7 +106,7 @@ const StaffManagementLandlord = () => {
           staff.accountId.userInfo.fullName
             .toLowerCase()
             .includes(searchLower) ||
-          staff.accountId.userInfo.phoneNumber.includes(searchLower)
+          staff.accountId.userInfo.phoneNumber.includes(searchLower),
       );
     }
 
@@ -134,7 +129,7 @@ const StaffManagementLandlord = () => {
     const active = staffList.filter((s) => s.accountId.isActivated).length;
     const inactive = total - active;
     const totalBuildings = _.uniq(
-      staffList.flatMap((s) => s.assignedBuildings.map((b) => b.id))
+      staffList.flatMap((s) => s.assignedBuildings.map((b) => b.id)),
     ).length;
 
     return { total, active, inactive, totalBuildings };
@@ -181,22 +176,18 @@ const StaffManagementLandlord = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="container mx-auto space-y-6">
+      <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-              <Users className="w-8 h-8" />
               Quản lý người quản lý tòa nhà
             </h1>
             <p className="text-slate-600 mt-1">
               Quản lý người phụ trách vận hành và giám sát các tòa nhà
             </p>
           </div>
-          <Button
-            className="bg-blue-600 hover:bg-blue-700"
-            onClick={handleOpenCreateModal}
-          >
-            <Plus className="w-4 h-4 mr-2" />
+          <Button className="gap-2" onClick={handleOpenCreateModal}>
+            <Plus className="w-4 h-4" />
             Thêm quản lý
           </Button>
         </div>
@@ -254,9 +245,12 @@ const StaffManagementLandlord = () => {
         </div>
 
         <Card>
+          <CardHeader>
+            <CardTitle>Thông tin tìm kiếm</CardTitle>
+          </CardHeader>
           <CardContent>
-            <div className="flex gap-4 items-end">
-              <div className="flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              <div className="sm:col-span-2">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
@@ -275,32 +269,13 @@ const StaffManagementLandlord = () => {
                     setCurrentPage(1);
                   }}
                 >
-                  <SelectTrigger className="w-[180px]">
+                  <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Tất cả trạng thái</SelectItem>
                     <SelectItem value="active">Đang hoạt động</SelectItem>
                     <SelectItem value="inactive">Vô hiệu hóa</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Select
-                  value={pageLimit.toString()}
-                  onValueChange={(value) => {
-                    setPageLimit(Number(value));
-                    setCurrentPage(1);
-                  }}
-                >
-                  <SelectTrigger className="w-[150px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="10">10 quản lý</SelectItem>
-                    <SelectItem value="20">20 quản lý</SelectItem>
-                    <SelectItem value="50">50 quản lý</SelectItem>
-                    <SelectItem value="100">100 quản lý</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -507,6 +482,23 @@ const StaffManagementLandlord = () => {
                     quản lý
                   </p>
                   <div className="flex items-center gap-2">
+                    <Select
+                      value={pageLimit.toString()}
+                      onValueChange={(value) => {
+                        setPageLimit(Number(value));
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <SelectTrigger className="w-[130px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="10">10 quản lý</SelectItem>
+                        <SelectItem value="20">20 quản lý</SelectItem>
+                        <SelectItem value="50">50 quản lý</SelectItem>
+                        <SelectItem value="100">100 quản lý</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <Button
                       variant="outline"
                       size="sm"
@@ -544,7 +536,7 @@ const StaffManagementLandlord = () => {
                               {pageNum}
                             </Button>
                           );
-                        }
+                        },
                       )}
                     </div>
                     <Button
@@ -602,9 +594,9 @@ const StaffManagementLandlord = () => {
       <ModalEditStaffPermissions
         open={isEditPermissionsOpen}
         onOpenChange={setIsEditPermissionsOpen}
-        staffId={selectedStaff?._id!}
-        staffName={selectedStaff?.accountId?.userInfo?.fullName!}
-        staffPermissions={selectedStaff?.permissions!}
+        staffId={selectedStaff?._id ?? ""}
+        staffName={selectedStaff?.accountId?.userInfo?.fullName ?? ""}
+        staffPermissions={selectedStaff?.permissions ?? []}
         staffBuildings={
           selectedStaff?.assignedBuildings?.map((b) => b.id) || []
         }

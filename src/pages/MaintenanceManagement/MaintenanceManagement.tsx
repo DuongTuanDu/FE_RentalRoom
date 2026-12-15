@@ -72,7 +72,7 @@ const MaintenanceManagement = () => {
         setDebouncedSearch(value);
         setCurrentPage(1);
       }, 700),
-    []
+    [],
   );
 
   const handleSearchChange = useCallback(
@@ -81,7 +81,7 @@ const MaintenanceManagement = () => {
       setSearchQuery(value);
       debouncedSetSearch(value);
     },
-    [debouncedSetSearch]
+    [debouncedSetSearch],
   );
 
   const { data, error, isLoading, isFetching } = useGetMaintenancesQuery({
@@ -106,7 +106,7 @@ const MaintenanceManagement = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="container mx-auto space-y-6">
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -124,9 +124,12 @@ const MaintenanceManagement = () => {
 
         {/* Filter Section */}
         <Card>
+          <CardHeader>
+            <CardTitle>Thông tin tìm kiếm</CardTitle>
+          </CardHeader>
           <CardContent>
-            <div className="flex gap-4 items-end flex-wrap">
-              <div className="flex-1 min-w-[200px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+              <div>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <Input
@@ -141,7 +144,7 @@ const MaintenanceManagement = () => {
                   )}
                 </div>
               </div>
-              <div className="w-[200px]">
+              <div>
                 <BuildingSelectCombobox
                   value={buildingFilter}
                   onValueChange={(value) => {
@@ -160,7 +163,7 @@ const MaintenanceManagement = () => {
                   }}
                   disabled={isFetching}
                 >
-                  <SelectTrigger className="w-[150px]">
+                  <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -169,26 +172,6 @@ const MaintenanceManagement = () => {
                     <SelectItem value="in_progress">Đang xử lý</SelectItem>
                     <SelectItem value="resolved">Đã xử lý</SelectItem>
                     <SelectItem value="rejected">Đã từ chối</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Select
-                  value={pageLimit.toString()}
-                  onValueChange={(value) => {
-                    setPageLimit(Number(value));
-                    setCurrentPage(1);
-                  }}
-                  disabled={isFetching}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="10">10</SelectItem>
-                    <SelectItem value="20">20</SelectItem>
-                    <SelectItem value="50">50</SelectItem>
-                    <SelectItem value="100">100</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -251,11 +234,21 @@ const MaintenanceManagement = () => {
                       <TableRow className="bg-slate-50">
                         <TableHead className="font-semibold">Tiêu đề</TableHead>
                         <TableHead className="font-semibold">Phòng</TableHead>
-                        <TableHead className="font-semibold">Người báo</TableHead>
-                        <TableHead className="font-semibold">Người được giao</TableHead>
-                        <TableHead className="font-semibold">Chi phí sửa chữa</TableHead>
-                        <TableHead className="font-semibold">Trạng thái</TableHead>
-                        <TableHead className="font-semibold">Ngày tạo</TableHead>
+                        <TableHead className="font-semibold">
+                          Người báo
+                        </TableHead>
+                        <TableHead className="font-semibold">
+                          Người được giao
+                        </TableHead>
+                        <TableHead className="font-semibold">
+                          Chi phí sửa chữa
+                        </TableHead>
+                        <TableHead className="font-semibold">
+                          Trạng thái
+                        </TableHead>
+                        <TableHead className="font-semibold">
+                          Ngày tạo
+                        </TableHead>
                         <TableHead className="text-center font-semibold">
                           Thao tác
                         </TableHead>
@@ -284,7 +277,7 @@ const MaintenanceManagement = () => {
                           <TableCell className="text-slate-600">
                             {maintenance.repairCost
                               ? `${maintenance.repairCost.toLocaleString(
-                                  "vi-VN"
+                                  "vi-VN",
                                 )} VNĐ`
                               : "—"}
                           </TableCell>
@@ -326,25 +319,25 @@ const MaintenanceManagement = () => {
                                 </Tooltip>
                               </TooltipProvider>
                               <Permission permission="maintenance:edit">
-                              <TooltipProvider>
-                                <Tooltip>
-                                  <TooltipTrigger asChild>
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8"
-                                      onClick={() =>
-                                        handleOpenUpdateDialog(maintenance)
-                                      }
-                                    >
-                                      <Edit2 className="w-4 h-4 text-orange-600" />
-                                    </Button>
-                                  </TooltipTrigger>
-                                  <TooltipContent>
-                                    <p>Cập nhật</p>
-                                  </TooltipContent>
-                                </Tooltip>
-                              </TooltipProvider>
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="h-8 w-8"
+                                        onClick={() =>
+                                          handleOpenUpdateDialog(maintenance)
+                                        }
+                                      >
+                                        <Edit2 className="w-4 h-4 text-orange-600" />
+                                      </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                      <p>Cập nhật</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
                               </Permission>
                             </div>
                           </TableCell>
@@ -370,6 +363,24 @@ const MaintenanceManagement = () => {
                       <span className="font-medium">{data.total}</span> yêu cầu
                     </p>
                     <div className="flex items-center gap-2">
+                      <Select
+                        value={pageLimit.toString()}
+                        onValueChange={(value) => {
+                          setPageLimit(Number(value));
+                          setCurrentPage(1);
+                        }}
+                        disabled={isFetching}
+                      >
+                        <SelectTrigger className="w-[130px]">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="10">10 yêu cầu</SelectItem>
+                          <SelectItem value="20">20 yêu cầu</SelectItem>
+                          <SelectItem value="50">50 yêu cầu</SelectItem>
+                          <SelectItem value="100">100 yêu cầu</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <Button
                         variant="outline"
                         size="sm"
@@ -410,7 +421,7 @@ const MaintenanceManagement = () => {
                                 {pageNum}
                               </Button>
                             );
-                          }
+                          },
                         )}
                       </div>
                       <Button
@@ -418,7 +429,7 @@ const MaintenanceManagement = () => {
                         size="sm"
                         onClick={() =>
                           setCurrentPage((prev) =>
-                            Math.min(totalPages, prev + 1)
+                            Math.min(totalPages, prev + 1),
                           )
                         }
                         disabled={currentPage === totalPages || isFetching}

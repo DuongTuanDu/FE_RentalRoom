@@ -64,7 +64,7 @@ const ContactManageLandlord = () => {
   const [isActionDialogOpen, setIsActionDialogOpen] = useState(false);
   const [selectedContact, setSelectedContact] = useState<IContact | null>(null);
   const [actionType, setActionType] = useState<"accepted" | "rejected" | null>(
-    null
+    null,
   );
   const [landlordNote, setLandlordNote] = useState("");
   const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
@@ -72,7 +72,7 @@ const ContactManageLandlord = () => {
   const [isSendContractModalOpen, setIsSendContractModalOpen] = useState(false);
   const [contractData, setContractData] = useState<IContractData | null>(null);
   const [acceptedContactIds, setAcceptedContactIds] = useState<Set<string>>(
-    new Set()
+    new Set(),
   );
 
   const formatDate = useFormatDate();
@@ -87,7 +87,7 @@ const ContactManageLandlord = () => {
         setDebouncedSearch(value);
         setCurrentPage(1);
       }, 700),
-    []
+    [],
   );
 
   const handleSearchChange = useCallback(
@@ -96,7 +96,7 @@ const ContactManageLandlord = () => {
       setSearchQuery(value);
       debouncedSetSearch(value);
     },
-    [debouncedSetSearch]
+    [debouncedSetSearch],
   );
 
   const { data, error, isLoading, refetch } = useGetContactsQuery({
@@ -112,7 +112,7 @@ const ContactManageLandlord = () => {
 
   const handleOpenActionDialog = (
     contact: IContact,
-    action: "accepted" | "rejected"
+    action: "accepted" | "rejected",
   ) => {
     setSelectedContact(contact);
     setActionType(action);
@@ -233,22 +233,15 @@ const ContactManageLandlord = () => {
   }, [data?.data, debouncedSearch, statusFilter]);
 
   return (
-    <div className="">
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-black rounded-lg">
-              <FileText className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">
-                Quản lý Yêu cầu Hợp đồng
-              </h1>
-              <p className="text-slate-600 mt-1">
-                Xử lý các yêu cầu tạo hợp đồng từ khách thuê
-              </p>
-            </div>
-          </div>
+    <div>
+      <div className="mx-auto space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">
+            Quản lý Yêu cầu Hợp đồng
+          </h1>
+          <p className="text-slate-600 mt-1">
+            Xử lý các yêu cầu tạo hợp đồng từ khách thuê
+          </p>
         </div>
 
         <ContactRequestActionsGuide />
@@ -426,7 +419,7 @@ const ContactManageLandlord = () => {
                                           onClick={() =>
                                             handleOpenActionDialog(
                                               contact,
-                                              "accepted"
+                                              "accepted",
                                             )
                                           }
                                         >
@@ -449,7 +442,7 @@ const ContactManageLandlord = () => {
                                           onClick={() =>
                                             handleOpenActionDialog(
                                               contact,
-                                              "rejected"
+                                              "rejected",
                                             )
                                           }
                                         >
@@ -507,7 +500,7 @@ const ContactManageLandlord = () => {
                       <span className="font-medium">
                         {Math.min(
                           currentPage * pageLimit,
-                          data.pagination.total
+                          data.pagination.total,
                         )}
                       </span>{" "}
                       trong tổng số{" "}
@@ -556,7 +549,7 @@ const ContactManageLandlord = () => {
                                 {pageNum}
                               </Button>
                             );
-                          }
+                          },
                         )}
                       </div>
                       <Button
@@ -564,7 +557,7 @@ const ContactManageLandlord = () => {
                         size="sm"
                         onClick={() =>
                           setCurrentPage((prev) =>
-                            Math.min(totalPages, prev + 1)
+                            Math.min(totalPages, prev + 1),
                           )
                         }
                         disabled={currentPage === totalPages}

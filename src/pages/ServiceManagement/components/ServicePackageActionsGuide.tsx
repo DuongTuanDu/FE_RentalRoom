@@ -30,8 +30,8 @@ export const ServicePackageActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Thêm gói dịch vụ mới",
       description:
         "Tạo các gói dịch vụ mới cho chủ nhà đăng ký sử dụng. Thiết lập giá, thời hạn và giới hạn số lượng phòng.",
@@ -39,8 +39,8 @@ export const ServicePackageActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa gói",
       description:
         "Cập nhật thông tin gói dịch vụ như tên, giá tiền, mô tả hoặc các giới hạn.",
@@ -48,8 +48,8 @@ export const ServicePackageActionsGuide = () => {
     },
     {
       icon: Trash2,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-red-100 dark:bg-red-900/40",
+      iconColor: "text-red-600 dark:text-red-400",
       title: "Xóa gói dịch vụ",
       description:
         "Xóa gói dịch vụ khỏi hệ thống. Lưu ý: Cần kiểm tra xem có người dùng đang sử dụng gói này không.",
@@ -57,8 +57,8 @@ export const ServicePackageActionsGuide = () => {
     },
     {
       icon: Clock,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Thời hạn sử dụng",
       description:
         "Thiết lập số ngày sử dụng cho mỗi gói (ví dụ: 30 ngày, 365 ngày).",
@@ -66,8 +66,8 @@ export const ServicePackageActionsGuide = () => {
     },
     {
       icon: Users,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Giới hạn phòng",
       description:
         "Quy định số lượng phòng tối đa mà chủ nhà có thể quản lý với gói dịch vụ này.",
@@ -76,13 +76,13 @@ export const ServicePackageActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -112,7 +112,7 @@ export const ServicePackageActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -128,7 +128,7 @@ export const ServicePackageActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

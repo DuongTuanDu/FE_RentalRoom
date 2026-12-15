@@ -32,8 +32,8 @@ export const StaffActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Thêm quản lý mới",
       description:
         "Tạo tài khoản quản lý mới và phân công phụ trách các tòa nhà cụ thể.",
@@ -41,8 +41,8 @@ export const StaffActionsGuide = () => {
     },
     {
       icon: Eye,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Xem chi tiết",
       description:
         "Xem thông tin cá nhân, liên hệ và danh sách các tòa nhà được phân công.",
@@ -50,8 +50,8 @@ export const StaffActionsGuide = () => {
     },
     {
       icon: Settings,
-      iconBg: "bg-slate-100",
-      iconColor: "text-slate-600",
+      iconBg: "bg-slate-100 dark:bg-slate-800",
+      iconColor: "text-slate-600 dark:text-slate-300",
       title: "Phân quyền",
       description:
         "Điều chỉnh quyền hạn truy cập và thao tác (Xem, Sửa, Xóa) cho từng chức năng.",
@@ -59,8 +59,8 @@ export const StaffActionsGuide = () => {
     },
     {
       icon: ToggleLeft, // Represents Activate/Deactivate Switch
-      iconBg: "bg-indigo-100",
-      iconColor: "text-indigo-600",
+      iconBg: "bg-indigo-100 dark:bg-indigo-900/40",
+      iconColor: "text-indigo-600 dark:text-indigo-400",
       title: "Kích hoạt / Vô hiệu hóa",
       description:
         "Bật hoặc tắt quyền truy cập hệ thống của tài khoản quản lý.",
@@ -68,16 +68,16 @@ export const StaffActionsGuide = () => {
     },
     {
       icon: Search,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
+      iconBg: "bg-orange-100 dark:bg-orange-900/40",
+      iconColor: "text-orange-600 dark:text-orange-400",
       title: "Tìm kiếm",
       description: "Tìm kiếm nhân viên theo tên, email hoặc số điện thoại.",
       availableWhen: "Luôn có sẵn",
     },
     {
       icon: Filter,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Lọc trạng thái",
       description:
         "Lọc danh sách nhân viên theo trạng thái hoạt động hoặc vô hiệu hóa.",
@@ -86,13 +86,13 @@ export const StaffActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -122,7 +122,7 @@ export const StaffActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -138,7 +138,7 @@ export const StaffActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

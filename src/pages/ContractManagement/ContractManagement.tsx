@@ -42,7 +42,7 @@ const ContractManagement = () => {
   const [pageLimit, setPageLimit] = useState(20);
   const [isDetailSheetOpen, setIsDetailSheetOpen] = useState(false);
   const [selectedContractId, setSelectedContractId] = useState<string | null>(
-    null
+    null,
   );
   const [isUpdateDialogOpen, setIsUpdateDialogOpen] = useState(false);
   const [isSignDialogOpen, setIsSignDialogOpen] = useState(false);
@@ -50,16 +50,16 @@ const ContractManagement = () => {
   const [sendConfirmPopoverOpen, setSendConfirmPopoverOpen] = useState<
     Record<string, boolean>
   >({});
-  const [approveTerminatePopoverOpen, setApproveTerminatePopoverOpen] = useState<
-    Record<string, boolean>
-  >({});
+  const [approveTerminatePopoverOpen, setApproveTerminatePopoverOpen] =
+    useState<Record<string, boolean>>({});
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [selectedDeleteContractId, setSelectedDeleteContractId] = useState<
     string | null
   >(null);
 
   // Renewal Requests State
-  const [renewalBuildingFilter, setRenewalBuildingFilter] = useState<string>("");
+  const [renewalBuildingFilter, setRenewalBuildingFilter] =
+    useState<string>("");
   const [renewalStatusFilter, setRenewalStatusFilter] = useState<string>("all");
   const [renewalCurrentPage, setRenewalCurrentPage] = useState(1);
   const [renewalPageLimit, setRenewalPageLimit] = useState(20);
@@ -73,14 +73,22 @@ const ContractManagement = () => {
   const [selectedRenewalContractId, setSelectedRenewalContractId] = useState<
     string | null
   >(null);
-  const [isConfirmMoveInDialogOpen, setIsConfirmMoveInDialogOpen] = useState(false);
-  const [selectedConfirmMoveInContractId, setSelectedConfirmMoveInContractId] = useState<string | null>(null);
+  const [isConfirmMoveInDialogOpen, setIsConfirmMoveInDialogOpen] =
+    useState(false);
+  const [selectedConfirmMoveInContractId, setSelectedConfirmMoveInContractId] =
+    useState<string | null>(null);
   const [isDisableDialogOpen, setIsDisableDialogOpen] = useState(false);
-  const [selectedDisableContractId, setSelectedDisableContractId] = useState<string | null>(null);
+  const [selectedDisableContractId, setSelectedDisableContractId] = useState<
+    string | null
+  >(null);
   const [disableReason, setDisableReason] = useState("");
-  const [isRejectTerminateDialogOpen, setIsRejectTerminateDialogOpen] = useState(false);
+  const [isRejectTerminateDialogOpen, setIsRejectTerminateDialogOpen] =
+    useState(false);
   const [rejectTerminateReason, setRejectTerminateReason] = useState("");
-  const [selectedTerminateRequestContractId, setSelectedTerminateRequestContractId] = useState<string | null>(null);
+  const [
+    selectedTerminateRequestContractId,
+    setSelectedTerminateRequestContractId,
+  ] = useState<string | null>(null);
 
   const { data, error, isLoading } = useGetContractsQuery({
     page: currentPage,
@@ -104,7 +112,11 @@ const ContractManagement = () => {
     buildingId: renewalBuildingFilter || undefined,
     status:
       renewalStatusFilter !== "all"
-        ? (renewalStatusFilter as "pending" | "approved" | "rejected" | "cancelled")
+        ? (renewalStatusFilter as
+            | "pending"
+            | "approved"
+            | "rejected"
+            | "cancelled")
         : undefined,
     page: renewalCurrentPage,
     limit: renewalPageLimit,
@@ -145,7 +157,7 @@ const ContractManagement = () => {
         setDebouncedSearch(value);
         setCurrentPage(1); // Reset về trang 1 khi search
       }, 700),
-    []
+    [],
   );
 
   const handleSearchChange = useCallback(
@@ -154,7 +166,7 @@ const ContractManagement = () => {
       setSearchQuery(value);
       debouncedSetSearch(value);
     },
-    [debouncedSetSearch]
+    [debouncedSetSearch],
   );
 
   const handleOpenDetailSheet = (contractId: string) => {
@@ -235,9 +247,7 @@ const ContractManagement = () => {
       setIsDeleteDialogOpen(false);
       setSelectedDeleteContractId(null);
     } catch (error: any) {
-      toast.error(
-        error?.message?.message || "Có lỗi xảy ra khi xóa hợp đồng"
-      );
+      toast.error(error?.message?.message || "Có lỗi xảy ra khi xóa hợp đồng");
     }
   };
 
@@ -275,7 +285,7 @@ const ContractManagement = () => {
       setApproveNote("");
     } catch (error: any) {
       toast.error(
-        error?.message?.message || "Có lỗi xảy ra khi phê duyệt yêu cầu"
+        error?.message?.message || "Có lỗi xảy ra khi phê duyệt yêu cầu",
       );
     }
   };
@@ -297,13 +307,17 @@ const ContractManagement = () => {
       setRejectReason("");
     } catch (error: any) {
       toast.error(
-        error?.message?.message || "Có lỗi xảy ra khi từ chối yêu cầu"
+        error?.message?.message || "Có lỗi xảy ra khi từ chối yêu cầu",
       );
     }
   };
 
   const handleTerminateContract = async () => {
-    if (!selectedRenewalContractId || !terminateReason.trim() || !terminatedAt) {
+    if (
+      !selectedRenewalContractId ||
+      !terminateReason.trim() ||
+      !terminatedAt
+    ) {
       toast.error("Vui lòng nhập đầy đủ lý do và ngày chấm dứt hợp đồng");
       return;
     }
@@ -320,7 +334,7 @@ const ContractManagement = () => {
       setTerminatedAt("");
     } catch (error: any) {
       toast.error(
-        error?.message?.message || "Có lỗi xảy ra khi chấm dứt hợp đồng"
+        error?.message?.message || "Có lỗi xảy ra khi chấm dứt hợp đồng",
       );
     }
   };
@@ -348,7 +362,7 @@ const ContractManagement = () => {
       setDisableReason("");
     } catch (error: any) {
       toast.error(
-        error?.message?.message || "Có lỗi xảy ra khi vô hiệu hóa hợp đồng"
+        error?.message?.message || "Có lỗi xảy ra khi vô hiệu hóa hợp đồng",
       );
     }
   };
@@ -356,7 +370,7 @@ const ContractManagement = () => {
   const handleDownloadContract = async (contractId: string) => {
     try {
       const blob = await downloadContract({ id: contractId }).unwrap();
-      
+
       // Tạo URL từ blob và tải file
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -370,7 +384,7 @@ const ContractManagement = () => {
       toast.success("Tải hợp đồng PDF thành công");
     } catch (error: any) {
       toast.error(
-        error?.message?.message || "Có lỗi xảy ra khi tải hợp đồng PDF"
+        error?.message?.message || "Có lỗi xảy ra khi tải hợp đồng PDF",
       );
     }
   };
@@ -381,7 +395,7 @@ const ContractManagement = () => {
       toast.success("Tạo hợp đồng mới từ hợp đồng cũ thành công");
     } catch (error: any) {
       toast.error(
-        error?.message?.message || "Có lỗi xảy ra khi tạo hợp đồng mới"
+        error?.message?.message || "Có lỗi xảy ra khi tạo hợp đồng mới",
       );
     }
   };
@@ -392,7 +406,7 @@ const ContractManagement = () => {
     } catch (error: any) {
       toast.error(
         error?.message?.message ||
-          "Có lỗi xảy ra khi duyệt yêu cầu chấm dứt hợp đồng"
+          "Có lỗi xảy ra khi duyệt yêu cầu chấm dứt hợp đồng",
       );
     }
   };
@@ -421,30 +435,21 @@ const ContractManagement = () => {
     } catch (error: any) {
       toast.error(
         error?.message?.message ||
-          "Có lỗi xảy ra khi từ chối yêu cầu chấm dứt hợp đồng"
+          "Có lỗi xảy ra khi từ chối yêu cầu chấm dứt hợp đồng",
       );
     }
   };
 
-
-
   return (
-    <div className="">
-      <div className="max-w-7xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-black rounded-lg">
-              <FileText className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-slate-900">
-                Quản lý Hợp đồng
-              </h1>
-              <p className="text-slate-600 mt-1">
-                Quản lý và theo dõi các hợp đồng thuê phòng
-              </p>
-            </div>
-          </div>
+    <div>
+      <div className="mx-auto space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">
+            Quản lý Hợp đồng
+          </h1>
+          <p className="text-slate-600 mt-1">
+            Quản lý và theo dõi các hợp đồng thuê phòng
+          </p>
         </div>
 
         <ContractActionsGuide />

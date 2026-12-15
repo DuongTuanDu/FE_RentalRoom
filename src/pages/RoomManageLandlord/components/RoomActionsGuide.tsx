@@ -31,8 +31,8 @@ export const RoomActionsGuide = () => {
   const actions = [
     {
       icon: Plus,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-green-100 dark:bg-green-900/40",
+      iconColor: "text-green-600 dark:text-green-400",
       title: "Thêm phòng",
       description:
         "Tạo mới một phòng với đầy đủ thông tin: số phòng, diện tích, giá, mô tả và hình ảnh.",
@@ -40,8 +40,8 @@ export const RoomActionsGuide = () => {
     },
     {
       icon: Zap,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      iconBg: "bg-yellow-100 dark:bg-yellow-900/40",
+      iconColor: "text-yellow-600 dark:text-yellow-400",
       title: "Thiết lập nhanh",
       description:
         "Tạo nhanh nhiều phòng cùng lúc cho một tầng cụ thể để tiết kiệm thời gian.",
@@ -49,8 +49,8 @@ export const RoomActionsGuide = () => {
     },
     {
       icon: Edit,
-      iconBg: "bg-amber-100",
-      iconColor: "text-amber-600",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      iconColor: "text-amber-600 dark:text-amber-400",
       title: "Chỉnh sửa",
       description:
         "Cập nhật thông tin phòng như giá, diện tích, trạng thái, mô tả và hình ảnh.",
@@ -58,8 +58,8 @@ export const RoomActionsGuide = () => {
     },
     {
       icon: Eye,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      iconColor: "text-blue-600 dark:text-blue-400",
       title: "Xem chi tiết",
       description:
         "Xem thông tin chi tiết của phòng, bao gồm hình ảnh, tiện ích và lịch sử thuê.",
@@ -67,8 +67,8 @@ export const RoomActionsGuide = () => {
     },
     {
       icon: ToggleLeft,
-      iconBg: "bg-slate-100",
-      iconColor: "text-slate-600",
+      iconBg: "bg-slate-100 dark:bg-slate-800",
+      iconColor: "text-slate-600 dark:text-slate-300",
       title: "Kích hoạt / Vô hiệu hóa",
       description:
         "Bật/tắt trạng thái hoạt động của phòng. Phòng vô hiệu hóa sẽ không hiển thị khi tạo hợp đồng.",
@@ -76,8 +76,8 @@ export const RoomActionsGuide = () => {
     },
     {
       icon: Filter,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      iconColor: "text-purple-600 dark:text-purple-400",
       title: "Bộ lọc",
       description:
         "Lọc danh sách phòng theo tầng hoặc trạng thái (Trống, Đã thuê, Đang sửa...).",
@@ -85,16 +85,16 @@ export const RoomActionsGuide = () => {
     },
     {
       icon: Search,
-      iconBg: "bg-slate-100",
-      iconColor: "text-slate-600",
+      iconBg: "bg-slate-100 dark:bg-slate-800",
+      iconColor: "text-slate-600 dark:text-slate-300",
       title: "Tìm kiếm",
       description: "Tìm kiếm nhanh phòng theo số phòng.",
       availableWhen: "Luôn có sẵn",
     },
     // {
     //   icon: Trash2,
-    //   iconBg: "bg-red-100",
-    //   iconColor: "text-red-600",
+    //   iconBg: "bg-red-100 dark:bg-red-900/40",
+    //   iconColor: "text-red-600 dark:text-red-400",
     //   title: "Xóa phòng",
     //   description: "Xóa phòng khỏi hệ thống (cần cân nhắc kỹ trước khi xóa).",
     //   availableWhen: "Tại mỗi thẻ phòng (cần quyền xóa)",
@@ -102,13 +102,13 @@ export const RoomActionsGuide = () => {
   ];
 
   return (
-    <Card className="border-blue-200 bg-blue-50/50 mb-6">
+    <Card className="border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/30 mb-6">
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <CardTitle className="text-lg">
@@ -138,7 +138,7 @@ export const RoomActionsGuide = () => {
                 return (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                    className="p-4 rounded-lg border bg-white dark:bg-slate-900/60 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -154,7 +154,7 @@ export const RoomActionsGuide = () => {
                           {action.description}
                         </p>
                         <div className="pt-2 border-t">
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
                             Có sẵn khi:
                           </p>
                           <p className="text-xs text-muted-foreground mt-1">

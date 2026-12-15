@@ -1,6 +1,7 @@
 import config from "@/config/config";
 import { getAccessToken } from "@/lib/token";
 import {
+  isSessionExpiredError,
   refreshAccessToken,
   registerAuthHandlers,
 } from "@/lib/api-client";
@@ -59,7 +60,11 @@ export const bootstrapAuth = async () => {
 
   try {
     await refreshAccessToken();
-  } catch {
-    store.dispatch(setLogout());
+  } catch (error) {
+    // Chỉ xoá phiên khi refresh token thật sự không còn hiệu lực (401/403).
+    // Lỗi mạng/5xx: giữ phiên, request sau sẽ tự refresh lại.
+    if (isSessionExpiredError(error)) {
+      store.dispatch(setLogout());
+    }
   }
 };

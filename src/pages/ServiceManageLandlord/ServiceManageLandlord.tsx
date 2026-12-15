@@ -56,7 +56,7 @@ const ServiceManageLandlord = () => {
   const hasActiveOrUpcoming = !!activeSubscription || !!upcomingSubscription;
   const [buySubscription, { isLoading: isBuying }] =
     useBuySubscriptionMutation();
-  const [useTrialSubscription, { isLoading: isStartingTrial }] =
+  const [startTrialSubscription, { isLoading: isStartingTrial }] =
     useStartTrialSubscriptionMutation();
   const [isRiskConfirmOpen, setIsRiskConfirmOpen] = useState(false);
 
@@ -90,7 +90,7 @@ const ServiceManageLandlord = () => {
     if (!selectedPackage) return;
 
     try {
-      const response = await useTrialSubscription().unwrap();
+      const response = await startTrialSubscription().unwrap();
       if (response.success) {
         toast.success("Kích hoạt gói dùng thử thành công!", {
           description: "Bạn có thể bắt đầu sử dụng các tính năng ngay bây giờ.",
@@ -151,7 +151,7 @@ const ServiceManageLandlord = () => {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       <div className="space-y-8">
         <div className="space-y-1">
           <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
@@ -182,7 +182,7 @@ const ServiceManageLandlord = () => {
         ) : (
           <>
             {trialPackage && !hasUsedTrial && !hasPaid && (
-              <Card className="border-2 border-dashed border-blue-300 bg-gradient-to-r from-blue-50 to-indigo-50">
+              <Card className="border-2 border-dashed border-blue-300 bg-gradient-to-r from-blue-50 to-indigo-50 dark:border-blue-800 dark:from-blue-950/40 dark:to-indigo-950/40">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between gap-4 flex-wrap">
                     <div className="flex items-start gap-4 flex-1">
@@ -191,32 +191,32 @@ const ServiceManageLandlord = () => {
                       </div>
                       <div className="space-y-2 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-xl font-bold text-gray-900">
+                          <h3 className="text-xl font-bold text-gray-900 dark:text-slate-100">
                             {trialPackage.name}
                           </h3>
                           <Badge className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
                             Miễn phí
                           </Badge>
                         </div>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-gray-600 dark:text-slate-300">
                           {trialPackage.description ||
                             "Dùng thử miễn phí các tính năng cơ bản"}
                         </p>
-                        <div className="flex items-center gap-4 flex-wrap text-sm text-gray-700">
+                        <div className="flex items-center gap-4 flex-wrap text-sm text-gray-700 dark:text-slate-300">
                           <div className="flex items-center gap-1">
-                            <Check className="h-4 w-4 text-blue-600" />
+                            <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                             <span>
                               Quản lý tối đa {trialPackage.roomLimit} phòng
                             </span>
                           </div>
                           <div className="flex items-center gap-1">
-                            <Check className="h-4 w-4 text-blue-600" />
+                            <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                             <span>
                               Sử dụng {trialPackage.durationDays} ngày
                             </span>
                           </div>
                           <div className="flex items-center gap-1">
-                            <Check className="h-4 w-4 text-blue-600" />
+                            <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                             <span>Không cần thanh toán</span>
                           </div>
                         </div>
@@ -244,12 +244,12 @@ const ServiceManageLandlord = () => {
                   </p>
                 </div>
 
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
+                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mx-auto">
                   {paidPackages.map((pkg) => {
                     return (
                       <Card
                         key={pkg._id}
-                        className="relative flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-4 hover:shadow-2xl hover:shadow-indigo-100 border border-gray-200 bg-white/80 backdrop-blur-sm rounded-2xl"
+                        className="relative flex flex-col justify-between transition-all duration-500 ease-out hover:-translate-y-4 hover:shadow-2xl hover:shadow-indigo-100 dark:hover:shadow-indigo-500/20 border border-gray-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 backdrop-blur-sm rounded-2xl"
                       >
                         <CardHeader className="space-y-4 pb-8">
                           <div className="space-y-2">
@@ -284,8 +284,8 @@ const ServiceManageLandlord = () => {
                         <CardContent className="flex-1 space-y-6">
                           <div className="space-y-3">
                             <div className="flex items-start gap-3">
-                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center mt-0.5">
-                                <Check className="h-3 w-3 text-blue-600" />
+                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mt-0.5">
+                                <Check className="h-3 w-3 text-blue-600 dark:text-blue-400" />
                               </div>
                               <div className="flex-1">
                                 <p className="text-sm font-medium">
@@ -298,8 +298,8 @@ const ServiceManageLandlord = () => {
                             </div>
 
                             <div className="flex items-start gap-3">
-                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center mt-0.5">
-                                <Check className="h-3 w-3 text-blue-600" />
+                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mt-0.5">
+                                <Check className="h-3 w-3 text-blue-600 dark:text-blue-400" />
                               </div>
                               <div className="flex-1">
                                 <p className="text-sm font-medium">
@@ -312,8 +312,8 @@ const ServiceManageLandlord = () => {
                             </div>
 
                             <div className="flex items-start gap-3">
-                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center mt-0.5">
-                                <Check className="h-3 w-3 text-blue-600" />
+                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mt-0.5">
+                                <Check className="h-3 w-3 text-blue-600 dark:text-blue-400" />
                               </div>
                               <div className="flex-1">
                                 <p className="text-sm font-medium">
@@ -326,8 +326,8 @@ const ServiceManageLandlord = () => {
                             </div>
 
                             <div className="flex items-start gap-3">
-                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center mt-0.5">
-                                <Check className="h-3 w-3 text-blue-600" />
+                              <div className="flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center mt-0.5">
+                                <Check className="h-3 w-3 text-blue-600 dark:text-blue-400" />
                               </div>
                               <div className="flex-1">
                                 <p className="text-sm font-medium">
@@ -378,13 +378,13 @@ const ServiceManageLandlord = () => {
 
           {selectedPackage && (
             <div className="space-y-6 py-4">
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg p-6 space-y-4 border border-blue-100">
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/40 rounded-lg p-6 space-y-4 border border-blue-100 dark:border-blue-900/60">
                 <div className="flex items-start justify-between">
                   <div className="space-y-1">
-                    <h3 className="text-xl font-bold text-gray-900">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-slate-100">
                       {selectedPackage.name}
                     </h3>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-gray-600 dark:text-slate-300">
                       {selectedPackage.description}
                     </p>
                   </div>
@@ -409,7 +409,7 @@ const ServiceManageLandlord = () => {
                       <span className="text-3xl font-bold bg-gradient-to-r from-sky-500 to-indigo-600 bg-clip-text text-transparent">
                         {formatPrice(selectedPackage.price)}
                       </span>
-                      <span className="text-gray-600">
+                      <span className="text-gray-600 dark:text-slate-300">
                         / {selectedPackage.durationDays} ngày
                       </span>
                     </>
@@ -418,13 +418,13 @@ const ServiceManageLandlord = () => {
               </div>
 
               <div className="space-y-3">
-                <h4 className="font-semibold text-gray-900">
+                <h4 className="font-semibold text-gray-900 dark:text-slate-100">
                   Quyền lợi của gói:
                 </h4>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                      <Check className="h-4 w-4 text-blue-600" />
+                  <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-slate-800/60 rounded-lg">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
+                      <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                     </div>
                     <div>
                       <p className="text-sm font-medium">
@@ -433,9 +433,9 @@ const ServiceManageLandlord = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                      <Check className="h-4 w-4 text-blue-600" />
+                  <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-slate-800/60 rounded-lg">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
+                      <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                     </div>
                     <div>
                       <p className="text-sm font-medium">
@@ -444,9 +444,9 @@ const ServiceManageLandlord = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                      <Check className="h-4 w-4 text-blue-600" />
+                  <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-slate-800/60 rounded-lg">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
+                      <Check className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                     </div>
                     <div>
                       <p className="text-sm font-medium">
@@ -458,8 +458,8 @@ const ServiceManageLandlord = () => {
               </div>
 
               {selectedPackage.price > 0 && (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                  <p className="text-sm text-yellow-800">
+                <div className="bg-yellow-50 dark:bg-yellow-950/30 border border-yellow-200 dark:border-yellow-900/60 rounded-lg p-4">
+                  <p className="text-sm text-yellow-800 dark:text-yellow-300">
                     <span className="font-semibold">Lưu ý:</span> Sau khi bấm
                     thanh toán, bạn sẽ được chuyển đến cổng thanh toán VNPay để
                     hoàn tất giao dịch.
@@ -473,7 +473,7 @@ const ServiceManageLandlord = () => {
             <Button
               variant="outline"
               onClick={handleCloseModal}
-              disabled={isBuying}
+              disabled={isBuying || isStartingTrial}
               className="w-full sm:w-auto mr-2"
             >
               <X className="h-4 w-4 mr-2" />
@@ -485,10 +485,10 @@ const ServiceManageLandlord = () => {
                   ? handleConfirmTrial
                   : handleConfirmPayment
               }
-              disabled={isBuying}
+              disabled={isBuying || isStartingTrial}
               className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
             >
-              {isBuying ? (
+              {isBuying || isStartingTrial ? (
                 <>
                   <Spinner className="h-4 w-4 mr-2" />
                   Đang xử lý...
@@ -527,22 +527,22 @@ const ServiceManageLandlord = () => {
 
           <div className="space-y-5 py-4">
             {activeSubscription && (
-              <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 space-y-3">
+              <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 rounded-lg p-4 space-y-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-amber-600" />
+                  <CheckCircle2 className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                   <span className="font-semibold">Gói đang hoạt động</span>
                 </div>
                 <div className="ml-7 space-y-1 text-sm">
                   <p>
                     <strong>{activeSubscription.packageId.name}</strong>
                   </p>
-                  <p className="text-amber-700">
+                  <p className="text-amber-700 dark:text-amber-300">
                     Bắt đầu:{" "}
                     {new Date(activeSubscription.startDate).toLocaleDateString(
                       "vi-VN"
                     )}
                   </p>
-                  <p className="text-amber-700">
+                  <p className="text-amber-700 dark:text-amber-300">
                     Hết hạn:{" "}
                     {new Date(activeSubscription.endDate).toLocaleDateString(
                       "vi-VN"
@@ -553,22 +553,22 @@ const ServiceManageLandlord = () => {
             )}
 
             {upcomingSubscription && (
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-3">
+              <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 rounded-lg p-4 space-y-3">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-blue-600" />
+                  <Sparkles className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                   <span className="font-semibold">Gói đã gia hạn</span>
                 </div>
                 <div className="ml-7 space-y-1 text-sm">
                   <p>
                     <strong>{upcomingSubscription.packageId.name}</strong>
                   </p>
-                  <p className="text-blue-700">
+                  <p className="text-blue-700 dark:text-blue-300">
                     Bắt đầu:{" "}
                     {new Date(
                       upcomingSubscription.startDate
                     ).toLocaleDateString("vi-VN")}
                   </p>
-                  <p className="text-blue-700">
+                  <p className="text-blue-700 dark:text-blue-300">
                     Hết hạn:{" "}
                     {new Date(upcomingSubscription.endDate).toLocaleDateString(
                       "vi-VN"
@@ -578,10 +578,10 @@ const ServiceManageLandlord = () => {
               </div>
             )}
 
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+            <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 rounded-lg p-4">
               <div className="flex items-start gap-3">
-                <XCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
-                <div className="text-sm text-red-800">
+                <XCircle className="h-5 w-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                <div className="text-sm text-red-800 dark:text-red-300">
                   <p className="font-semibold mb-1">Yêu cầu:</p>
                   <p>
                     Để mua gói dịch vụ mới, bạn cần{" "}

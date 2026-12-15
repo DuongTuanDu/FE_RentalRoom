@@ -178,7 +178,7 @@ const RegulationManageLandlord = () => {
   };
 
   return (
-    <div className="container mx-auto space-y-6">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">
@@ -205,13 +205,12 @@ const RegulationManageLandlord = () => {
       {/* Building Selection */}
       <Card>
         <CardHeader>
-          <CardTitle>Chọn tòa nhà</CardTitle>
-          <CardDescription>Chọn tòa nhà để xem quy định</CardDescription>
+          <CardTitle>Thông tin tìm kiếm</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-wrap gap-4 items-end">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             {/* Building Select */}
-            <div className="space-y-2 w-full md:w-[300px]">
+            <div className="space-y-2">
               <label className="text-sm font-medium">Tòa nhà</label>
               <BuildingSelectCombobox
                 value={selectedBuildingId}
