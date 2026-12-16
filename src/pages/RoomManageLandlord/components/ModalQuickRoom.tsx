@@ -5,7 +5,6 @@ import * as z from "zod";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -195,9 +194,6 @@ export const ModalQuickRoom = ({
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Thiết lập nhanh phòng</DialogTitle>
-          <DialogDescription>
-            Tạo nhiều phòng cùng lúc với các thông số mặc định
-          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -213,7 +209,7 @@ export const ModalQuickRoom = ({
                   name="buildingId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Tòa nhà *</FormLabel>
+                      <FormLabel>Tòa nhà <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <BuildingSelectCombobox
                           value={field.value}
@@ -236,18 +232,18 @@ export const ModalQuickRoom = ({
                   name="floorId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Tầng *</FormLabel>
+                      <FormLabel>Tầng <span className="text-red-500">*</span></FormLabel>
                       <Select
                         value={field.value}
                         onValueChange={field.onChange}
                         disabled={!selectedBuildingId || isFloorsLoading}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-full">
                             <SelectValue
                               placeholder={
                                 selectedBuildingId
-                                  ? "Chọn tầng..."
+                                  ? "Chọn tầng"
                                   : "Chọn tòa nhà trước"
                               }
                             />
@@ -274,7 +270,7 @@ export const ModalQuickRoom = ({
                   name="perFloor"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Số phòng mỗi tầng *</FormLabel>
+                      <FormLabel>Số phòng mỗi tầng <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -301,7 +297,7 @@ export const ModalQuickRoom = ({
                   name="seqStart"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Số bắt đầu *</FormLabel>
+                      <FormLabel>Số bắt đầu <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -333,7 +329,7 @@ export const ModalQuickRoom = ({
                   name="defaults.price"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Giá thuê (VNĐ) *</FormLabel>
+                      <FormLabel>Giá thuê (VNĐ) <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -358,7 +354,7 @@ export const ModalQuickRoom = ({
                   name="defaults.area"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Diện tích (m²) *</FormLabel>
+                      <FormLabel>Diện tích (m²) <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -384,7 +380,7 @@ export const ModalQuickRoom = ({
                   name="defaults.maxTenants"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Sức chứa (người) *</FormLabel>
+                      <FormLabel>Sức chứa (người) <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -409,13 +405,13 @@ export const ModalQuickRoom = ({
                   name="defaults.status"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Trạng thái *</FormLabel>
+                      <FormLabel>Trạng thái <span className="text-red-500">*</span></FormLabel>
                       <Select
                         value={field.value}
                         onValueChange={field.onChange}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="w-full">
                             <SelectValue />
                           </SelectTrigger>
                         </FormControl>

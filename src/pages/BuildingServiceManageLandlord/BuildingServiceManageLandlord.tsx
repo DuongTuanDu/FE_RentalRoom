@@ -1,6 +1,12 @@
 import { useState, useEffect } from "react";
 import { Plus, Filter, Edit, Trash2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -306,26 +312,29 @@ const BuildingServiceManageLandlord = () => {
                 : "Chưa có dịch vụ hoạt động nào"}
             </div>
           ) : (
+            <div className="rounded-lg border overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow>
-                  <TableHead>Loại dịch vụ</TableHead>
-                  <TableHead>Tên dịch vụ</TableHead>
-                  <TableHead>Mô tả</TableHead>
-                  <TableHead>Loại phí</TableHead>
-                  <TableHead>Phí</TableHead>
-                  <TableHead>Trạng thái</TableHead>
-                  <TableHead>Thao tác</TableHead>
+                <TableRow className="bg-slate-50">
+                  <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                  <TableHead className="font-semibold">Loại dịch vụ</TableHead>
+                  <TableHead className="font-semibold">Tên dịch vụ</TableHead>
+                  <TableHead className="font-semibold">Mô tả</TableHead>
+                  <TableHead className="font-semibold">Loại phí</TableHead>
+                  <TableHead className="font-semibold">Phí</TableHead>
+                  <TableHead className="font-semibold">Trạng thái</TableHead>
+                  <TableHead className="text-center font-semibold">Thao tác</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {(services || [])
                   .filter((service) => includeDeleted || !service.isDeleted)
-                  .map((service) => (
+                  .map((service, index) => (
                     <TableRow
                       key={service._id}
-                      className={service.isDeleted ? "opacity-60" : ""}
+                      className={`hover:bg-slate-50 ${service.isDeleted ? "opacity-60" : ""}`}
                     >
+                      <TableCell className="text-slate-600">{index + 1}</TableCell>
                       <TableCell>
                         <Badge
                           variant={
@@ -338,7 +347,7 @@ const BuildingServiceManageLandlord = () => {
                       <TableCell className="font-medium">
                         {service.label || "-"}
                       </TableCell>
-                      <TableCell className="max-w-[200px] truncate">
+                      <TableCell className="max-w-[200px] truncate text-slate-600">
                         {service.description || "-"}
                       </TableCell>
                       <TableCell>
@@ -353,11 +362,16 @@ const BuildingServiceManageLandlord = () => {
                         {service.isDeleted ? (
                           <Badge variant="destructive">Đã xóa</Badge>
                         ) : (
-                          <Badge variant="default">Hoạt động</Badge>
+                          <Badge
+                            variant="default"
+                            className="bg-emerald-100 text-emerald-800 border-emerald-200 font-medium"
+                          >
+                            Đang hoạt động
+                          </Badge>
                         )}
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center justify-center gap-2">
                           {service.isDeleted ? (
                             <Button
                               variant="outline"
@@ -371,24 +385,44 @@ const BuildingServiceManageLandlord = () => {
                           ) : (
                             <>
                               <Permission permission="service:edit">
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  disabled={isUpdating}
-                                  onClick={() => openEditModal(service)}
-                                >
-                                  <Edit className="h-4 w-4" />
-                                </Button>
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        disabled={isUpdating}
+                                        onClick={() => openEditModal(service)}
+                                      >
+                                        <Edit className="h-4 w-4 text-amber-600" />
+                                      </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                      <p>Chỉnh sửa</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
                               </Permission>
                               <Permission permission="service:delete">
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  disabled={isDeleting}
-                                  onClick={() => openDeletePopup(service)}
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        disabled={isDeleting}
+                                        onClick={() => openDeletePopup(service)}
+                                      >
+                                        <Trash2 className="h-4 w-4 text-red-600" />
+                                      </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                      <p>Xóa</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
                               </Permission>
                             </>
                           )}
@@ -398,6 +432,7 @@ const BuildingServiceManageLandlord = () => {
                   ))}
               </TableBody>
             </Table>
+            </div>
           )}
         </CardContent>
       </Card>

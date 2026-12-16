@@ -112,6 +112,7 @@ export const RenewalRequestsTable = ({
             <Table>
               <TableHeader>
                 <TableRow className="bg-slate-50">
+                  <TableHead className="w-[60px] font-semibold">STT</TableHead>
                   <TableHead className="font-semibold">
                     Số hợp đồng
                   </TableHead>
@@ -141,13 +142,16 @@ export const RenewalRequestsTable = ({
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {data.items.map((contract) => {
+                {data.items.map((contract, index) => {
                   const renewalContract = contract as any; // Type assertion vì API trả về contract có renewalRequest
                   return (
                     <TableRow
                       key={contract._id}
                       className="hover:bg-slate-50"
                     >
+                      <TableCell className="text-slate-600">
+                        {(currentPage - 1) * pageLimit + index + 1}
+                      </TableCell>
                       <TableCell className="text-slate-600 font-medium">
                         {contract.contract?.no || "—"}
                       </TableCell>
@@ -197,11 +201,11 @@ export const RenewalRequestsTable = ({
                               <TooltipTrigger asChild>
                                 <Button
                                   variant="ghost"
-                                  size="icon"
-                                  className="h-8 w-8"
+                                  size="sm"
+                                  className="h-8 w-8 p-0"
                                   onClick={() => onViewDetail(contract._id)}
                                 >
-                                  <Eye className="w-4 h-4 text-blue-600" />
+                                  <Eye className="h-4 w-4 text-blue-600" />
                                 </Button>
                               </TooltipTrigger>
                               <TooltipContent>

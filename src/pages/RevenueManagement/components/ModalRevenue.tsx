@@ -5,7 +5,6 @@ import { z } from "zod";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -179,11 +178,6 @@ export const ModalRevenue = ({
           <DialogTitle>
             {isEditMode ? "Cập nhật thu chi" : "Thêm thu chi mới"}
           </DialogTitle>
-          <DialogDescription>
-            {isEditMode
-              ? "Cập nhật thông tin thu chi"
-              : "Ghi nhận khoản thu hoặc chi mới cho tòa nhà"}
-          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -194,7 +188,7 @@ export const ModalRevenue = ({
                 name="buildingId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tòa nhà *</FormLabel>
+                    <FormLabel>Tòa nhà <span className="text-red-500">*</span></FormLabel>
                     <FormControl>
                       <BuildingSelectCombobox
                         value={field.value}
@@ -212,7 +206,7 @@ export const ModalRevenue = ({
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Tiêu đề *</FormLabel>
+                  <FormLabel>Tiêu đề <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input placeholder="Nhập tiêu đề" {...field} />
                   </FormControl>
@@ -245,7 +239,7 @@ export const ModalRevenue = ({
                 name="type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Loại *</FormLabel>
+                    <FormLabel>Loại <span className="text-red-500">*</span></FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
@@ -270,7 +264,7 @@ export const ModalRevenue = ({
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Số tiền *</FormLabel>
+                    <FormLabel>Số tiền <span className="text-red-500">*</span></FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -292,7 +286,7 @@ export const ModalRevenue = ({
               name="recordedAt"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Ngày ghi nhận *</FormLabel>
+                  <FormLabel>Ngày ghi nhận <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input
                       type="datetime-local"

@@ -4,7 +4,6 @@ import { useGetPostRoomDetailsQuery } from "@/services/post/post.service";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -246,13 +245,9 @@ export const CreateMaintenanceModal = ({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Wrench className="h-5 w-5 text-primary" />
+          <DialogTitle>
             Tạo yêu cầu bảo trì mới
           </DialogTitle>
-          <DialogDescription>
-            Điền thông tin để tạo yêu cầu bảo trì cho đồ đạc trong phòng
-          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -263,7 +258,7 @@ export const CreateMaintenanceModal = ({
               name="roomId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phòng *</FormLabel>
+                  <FormLabel>Phòng <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     {roomId && roomDetailData?.data ? (
                       // Read-only input when roomId prop is provided (from MyRoom.tsx)
@@ -317,7 +312,7 @@ export const CreateMaintenanceModal = ({
               name="category"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Danh mục *</FormLabel>
+                  <FormLabel>Danh mục <span className="text-red-500">*</span></FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     value={field.value}
@@ -371,7 +366,7 @@ export const CreateMaintenanceModal = ({
 
                   return (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Đồ đạc *</FormLabel>
+                      <FormLabel>Đồ đạc <span className="text-red-500">*</span></FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Input
@@ -479,7 +474,7 @@ export const CreateMaintenanceModal = ({
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Tiêu đề *</FormLabel>
+                  <FormLabel>Tiêu đề <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input placeholder="Nhập tiêu đề yêu cầu" {...field} />
                   </FormControl>
@@ -494,7 +489,7 @@ export const CreateMaintenanceModal = ({
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Mô tả *</FormLabel>
+                  <FormLabel>Mô tả <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="Mô tả chi tiết vấn đề cần bảo trì..."
@@ -513,7 +508,7 @@ export const CreateMaintenanceModal = ({
               name="affectedQuantity"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Số lượng *</FormLabel>
+                  <FormLabel>Số lượng <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input
                       type="number"

@@ -322,20 +322,22 @@ const Washer = () => {
                 </p>
               </div>
             ) : (
-              <div className="border rounded-lg overflow-hidden">
+              <div className="rounded-lg border overflow-hidden">
                 <Table>
                   <TableHeader>
-                    <TableRow>
-                      <TableHead>Tên thiết bị</TableHead>
-                      <TableHead>Loại</TableHead>
-                      <TableHead>Tầng</TableHead>
-                      <TableHead>Công suất</TableHead>
-                      <TableHead>Trạng thái</TableHead>
+                    <TableRow className="bg-slate-50">
+                      <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                      <TableHead className="font-semibold">Tên thiết bị</TableHead>
+                      <TableHead className="font-semibold">Loại</TableHead>
+                      <TableHead className="font-semibold">Tầng</TableHead>
+                      <TableHead className="font-semibold">Công suất</TableHead>
+                      <TableHead className="font-semibold">Trạng thái</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {laundryDevices.map((device) => (
-                      <TableRow key={device.deviceId}>
+                    {laundryDevices.map((device, index) => (
+                      <TableRow key={device.deviceId} className="hover:bg-slate-50">
+                        <TableCell className="text-slate-600">{index + 1}</TableCell>
                         <TableCell className="font-medium">
                           {device.name}
                         </TableCell>

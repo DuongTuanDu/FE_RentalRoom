@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -384,11 +383,6 @@ export const ModalPost = ({
           <DialogTitle>
             {isEditMode ? "Chỉnh sửa Bài đăng" : "Tạo Bài đăng Mới"}
           </DialogTitle>
-          <DialogDescription>
-            {isEditMode
-              ? "Cập nhật thông tin bài đăng"
-              : "Tạo bài đăng mới cho phòng trọ"}
-          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -403,7 +397,7 @@ export const ModalPost = ({
                 name="title"
                 render={({ field }) => (
                   <FormItem className="md:col-span-2">
-                    <FormLabel>Tiêu đề *</FormLabel>
+                    <FormLabel>Tiêu đề <span className="text-red-500">*</span></FormLabel>
                     <FormControl>
                       <Input placeholder="Nhập tiêu đề bài đăng" {...field} />
                     </FormControl>
@@ -418,7 +412,7 @@ export const ModalPost = ({
                 name="buildingId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tòa nhà *</FormLabel>
+                    <FormLabel>Tòa nhà <span className="text-red-500">*</span></FormLabel>
                     <FormControl>
                       <BuildingSelectCombobox
                         value={field.value}
@@ -456,7 +450,7 @@ export const ModalPost = ({
                 name="address"
                 render={({ field }) => (
                   <FormItem className="md:col-span-2">
-                    <FormLabel>Địa chỉ *</FormLabel>
+                    <FormLabel>Địa chỉ <span className="text-red-500">*</span></FormLabel>
                     <FormControl>
                       <Input
                         placeholder={
@@ -503,7 +497,7 @@ export const ModalPost = ({
 
                   return (
                     <FormItem className="md:col-span-2">
-                      <FormLabel>Khoảng giá thuê (VNĐ) *</FormLabel>
+                      <FormLabel>Khoảng giá thuê (VNĐ) <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <div className="space-y-3">
                           {/* <Slider
@@ -611,7 +605,7 @@ export const ModalPost = ({
 
                   return (
                     <FormItem className="md:col-span-2">
-                      <FormLabel>Khoảng diện tích (m²) *</FormLabel>
+                      <FormLabel>Khoảng diện tích (m²) <span className="text-red-500">*</span></FormLabel>
                       <FormControl>
                         <div className="space-y-3">
                           {/* <Slider
@@ -702,7 +696,7 @@ export const ModalPost = ({
             {/* Description with AI Generate */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <FormLabel>Mô tả *</FormLabel>
+                <FormLabel>Mô tả <span className="text-red-500">*</span></FormLabel>
                 <Button
                   type="button"
                   variant="outline"

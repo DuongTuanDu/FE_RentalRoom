@@ -9,6 +9,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
@@ -219,7 +225,7 @@ const BuildingFurnitureLandlord = () => {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle>
-              Danh sách nội thất ({data?.length || 0} loại nội thất)
+              Danh sách nội thất
             </CardTitle>
 
             {/* Nút Áp dụng */}
@@ -315,21 +321,23 @@ const BuildingFurnitureLandlord = () => {
             <div className="rounded-lg border overflow-hidden">
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>Tòa nhà</TableHead>
-                    <TableHead>Tên nội thất</TableHead>
-                    <TableHead>Số lượng/phòng</TableHead>
-                    <TableHead>Tổng số lượng</TableHead>
-                    <TableHead>Trạng thái</TableHead>
-                    <TableHead>Ghi chú</TableHead>
-                    <TableHead>Ngày tạo</TableHead>
-                    <TableHead className="text-right">Thao tác</TableHead>
+                  <TableRow className="bg-slate-50">
+                    <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                    <TableHead className="font-semibold">Tòa nhà</TableHead>
+                    <TableHead className="font-semibold">Tên nội thất</TableHead>
+                    <TableHead className="font-semibold text-center">Số lượng/phòng</TableHead>
+                    <TableHead className="font-semibold text-center">Tổng số lượng</TableHead>
+                    <TableHead className="font-semibold">Trạng thái</TableHead>
+                    <TableHead className="font-semibold">Ghi chú</TableHead>
+                    <TableHead className="font-semibold">Ngày tạo</TableHead>
+                    <TableHead className="text-center font-semibold">Thao tác</TableHead>
                   </TableRow>
                 </TableHeader>
 
                 <TableBody>
-                  {data.map((item: IFurnitureBuilding) => (
-                    <TableRow key={item._id}>
+                  {data.map((item: IFurnitureBuilding, index: number) => (
+                    <TableRow key={item._id} className="hover:bg-slate-50">
+                      <TableCell className="text-slate-600">{index + 1}</TableCell>
                       {/* Tòa nhà */}
                       <TableCell className="font-medium">
                         <div className="flex flex-col font-semibold">
@@ -369,12 +377,14 @@ const BuildingFurnitureLandlord = () => {
                       {/* Trạng thái */}
                       <TableCell>
                         <Badge
-                          variant="outline"
-                          className={
-                            item.status === "active"
-                              ? "bg-green-50 text-green-700 border-green-200"
-                              : "bg-gray-50 text-gray-700 border-gray-200"
+                          variant={
+                            item.status === "active" ? "default" : "secondary"
                           }
+                          className={`${
+                            item.status === "active"
+                              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+                              : "bg-slate-100 text-slate-600 border-slate-200"
+                          } font-medium`}
                         >
                           {item.status === "active"
                             ? "Đang hoạt động"
@@ -383,34 +393,50 @@ const BuildingFurnitureLandlord = () => {
                       </TableCell>
 
                       {/* Ghi chú */}
-                      <TableCell className="max-w-[200px] truncate">
+                      <TableCell className="max-w-[200px] truncate text-slate-600">
                         {item.notes || "—"}
                       </TableCell>
 
                       {/* Ngày tạo */}
-                      <TableCell className="text-sm">
+                      <TableCell className="text-slate-600 text-sm">
                         {formatDate(item.createdAt)}
                       </TableCell>
 
                       {/* Thao tác */}
                       <TableCell>
-                        <div className="flex justify-end gap-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 p-0"
-                            onClick={() => handleOpenEditModal(item)}
-                          >
-                            <Edit className="h-4 w-4 text-amber-600" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 p-0"
-                            onClick={() => handleOpenDeleteDialog(item)}
-                          >
-                            <Trash2 className="h-4 w-4 text-red-600" />
-                          </Button>
+                        <div className="flex items-center justify-center gap-2">
+                          <TooltipProvider>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-8 w-8 p-0"
+                                  onClick={() => handleOpenEditModal(item)}
+                                >
+                                  <Edit className="h-4 w-4 text-amber-600" />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Chỉnh sửa</p>
+                              </TooltipContent>
+                            </Tooltip>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-8 w-8 p-0"
+                                  onClick={() => handleOpenDeleteDialog(item)}
+                                >
+                                  <Trash2 className="h-4 w-4 text-red-600" />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Xóa</p>
+                              </TooltipContent>
+                            </Tooltip>
+                          </TooltipProvider>
                         </div>
                       </TableCell>
                     </TableRow>

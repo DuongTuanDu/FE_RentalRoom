@@ -202,8 +202,7 @@ const AppointmentManageLandlord = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Clock className="w-5 h-5" />
+            <CardTitle>
               Danh sách lịch hẹn
             </CardTitle>
           </CardHeader>
@@ -239,6 +238,7 @@ const AppointmentManageLandlord = () => {
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
                         <TableHead className="font-semibold">
                           Khách thuê
                         </TableHead>
@@ -259,11 +259,14 @@ const AppointmentManageLandlord = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {filteredData.map((appointment) => (
+                      {filteredData.map((appointment, index) => (
                         <TableRow
                           key={appointment._id}
                           className="hover:bg-slate-50"
                         >
+                          <TableCell className="text-slate-600">
+                            {(currentPage - 1) * pageLimit + index + 1}
+                          </TableCell>
                           <TableCell>
                             <div>
                               <p className="font-medium text-slate-900">
@@ -277,16 +280,14 @@ const AppointmentManageLandlord = () => {
                               : "—"}
                           </TableCell>
                           <TableCell>
-                            <div className="flex items-center gap-2">
-                              <Calendar className="w-4 h-4 text-slate-400" />
+                            <div>
                               <span className="text-slate-900">
                                 {formatAppointmentDate(appointment.date)}
                               </span>
                             </div>
                           </TableCell>
                           <TableCell>
-                            <div className="flex items-center gap-2">
-                              <Clock className="w-4 h-4 text-slate-400" />
+                            <div>
                               <span className="font-medium text-blue-600">
                                 {appointment.timeSlot}
                               </span>
@@ -305,13 +306,13 @@ const AppointmentManageLandlord = () => {
                                   <TooltipTrigger asChild>
                                     <Button
                                       variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
                                       onClick={() =>
                                         handleOpenDetailModal(appointment._id)
                                       }
                                     >
-                                      <Eye className="w-4 h-4 text-blue-600" />
+                                      <Eye className="h-4 w-4 text-blue-600" />
                                     </Button>
                                   </TooltipTrigger>
                                   <TooltipContent>

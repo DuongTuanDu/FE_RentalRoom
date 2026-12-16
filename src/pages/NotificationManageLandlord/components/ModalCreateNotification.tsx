@@ -3,8 +3,7 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-  DialogDescription,
+  DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -271,10 +270,7 @@ const ModalCreateNotification = ({
         <DialogHeader>
           <DialogTitle className="text-2xl">
             {editingNotification ? "Chỉnh sửa thông báo" : "Tạo thông báo mới"}
-          </DialogTitle>
-          <DialogDescription>
-            Gửi thông báo kèm hình ảnh đến cư dân
-          </DialogDescription>
+          </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6 py-4">

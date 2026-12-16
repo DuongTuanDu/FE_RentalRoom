@@ -10,6 +10,12 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   Card,
   CardContent,
   CardDescription,
@@ -203,8 +209,7 @@ const RoomFurnitureLandlord = () => {
       {/* Table */}
       <Card>
         <CardHeader className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <Sofa className="h-5 w-5" />
+          <CardTitle>
             Danh sách nội thất phòng
           </CardTitle>
           <CardDescription>
@@ -225,21 +230,22 @@ const RoomFurnitureLandlord = () => {
                 : "Không có nội thất nào trong tòa nhà này"}
             </div>
           ) : (
-            <div className="rounded-md border">
+            <div className="rounded-lg border overflow-hidden">
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>Phòng</TableHead>
-                    <TableHead>Nội thất</TableHead>
-                    <TableHead>Số lượng</TableHead>
-                    <TableHead>Tình trạng</TableHead>
-                    <TableHead>Ghi chú</TableHead>
-                    <TableHead>Ngày tạo</TableHead>
-                    <TableHead className="text-right">Thao tác</TableHead>
+                  <TableRow className="bg-slate-50">
+                    <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                    <TableHead className="font-semibold">Phòng</TableHead>
+                    <TableHead className="font-semibold">Nội thất</TableHead>
+                    <TableHead className="font-semibold">Số lượng</TableHead>
+                    <TableHead className="font-semibold">Tình trạng</TableHead>
+                    <TableHead className="font-semibold">Ghi chú</TableHead>
+                    <TableHead className="font-semibold">Ngày tạo</TableHead>
+                    <TableHead className="text-center font-semibold">Thao tác</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredRoomFurnitures.map((roomFurniture) => {
+                  {filteredRoomFurnitures.map((roomFurniture, index) => {
                     const roomInfo = roomFurniture.roomId as any;
                     const roomName = roomInfo?.roomNumber
                       ? `Phòng ${roomInfo.roomNumber}`
@@ -252,7 +258,8 @@ const RoomFurnitureLandlord = () => {
                     const furnitureName = furnitureInfo?.name || "Nội thất";
 
                     return (
-                      <TableRow key={roomFurniture._id}>
+                      <TableRow key={roomFurniture._id} className="hover:bg-slate-50">
+                        <TableCell className="text-slate-600">{index + 1}</TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
                             <DoorOpen className="h-4 w-4 text-muted-foreground" />
@@ -298,24 +305,34 @@ const RoomFurnitureLandlord = () => {
                           </Badge>
                         </TableCell>
                         <TableCell>
-                          <span className="text-sm text-muted-foreground">
+                          <span className="text-sm text-slate-600">
                             {roomFurniture.notes || "-"}
                           </span>
                         </TableCell>
                         <TableCell>
-                          <span className="text-sm text-muted-foreground">
+                          <span className="text-sm text-slate-600">
                             {formatDate(roomFurniture.createdAt)}
                           </span>
                         </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-2">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => handleOpenEditModal(roomFurniture)}
-                            >
-                              <Edit className="h-4 w-4" />
-                            </Button>
+                        <TableCell>
+                          <div className="flex items-center justify-center gap-2">
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0"
+                                    onClick={() => handleOpenEditModal(roomFurniture)}
+                                  >
+                                    <Edit className="h-4 w-4 text-amber-600" />
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Chỉnh sửa</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                             <DeleteRoomFurniturePopover
                               roomFurniture={roomFurniture}
                               onConfirm={() =>

@@ -376,22 +376,24 @@ const LaundryManagement = () => {
                 </div>
               </div>
             ) : (
-              <div className="border rounded-lg">
+              <div className="rounded-lg border overflow-hidden">
                 <Table>
                   <TableHeader>
-                    <TableRow>
-                      <TableHead>Tuya Device ID</TableHead>
-                      <TableHead>Tên thiết bị</TableHead>
-                      <TableHead>Loại</TableHead>
-                      <TableHead>Tầng</TableHead>
-                      <TableHead>Công suất</TableHead>
-                      <TableHead>Trạng thái</TableHead>
-                      <TableHead className="text-right">Thao tác</TableHead>
+                    <TableRow className="bg-slate-50">
+                      <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                      <TableHead className="font-semibold">Tuya Device ID</TableHead>
+                      <TableHead className="font-semibold">Tên thiết bị</TableHead>
+                      <TableHead className="font-semibold">Loại</TableHead>
+                      <TableHead className="font-semibold">Tầng</TableHead>
+                      <TableHead className="font-semibold">Công suất</TableHead>
+                      <TableHead className="font-semibold">Trạng thái</TableHead>
+                      <TableHead className="text-center font-semibold">Thao tác</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {laundryDevices.map((device) => (
-                      <TableRow key={device.deviceId}>
+                    {laundryDevices.map((device, index) => (
+                      <TableRow key={device.deviceId} className="hover:bg-slate-50">
+                        <TableCell className="text-slate-600">{index + 1}</TableCell>
                         <TableCell>
                           <code className="text-xs bg-muted px-2 py-1 rounded">
                             {device.tuyaDeviceId}
@@ -440,17 +442,17 @@ const LaundryManagement = () => {
                           </Badge>
                         </TableCell>
 
-                        <TableCell className="text-right">
-                          <div className="flex justify-end gap-2">
+                        <TableCell>
+                          <div className="flex items-center justify-center gap-2">
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <Button
-                                  variant="outline"
+                                  variant="ghost"
                                   size="sm"
                                   className="h-8 w-8 p-0"
                                   onClick={() => handleOpenEditModal(device)}
                                 >
-                                  <Edit className="h-4 w-4" />
+                                  <Edit className="h-4 w-4 text-amber-600" />
                                 </Button>
                               </TooltipTrigger>
                               <TooltipContent>
@@ -460,13 +462,13 @@ const LaundryManagement = () => {
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <Button
-                                  variant="outline"
+                                  variant="ghost"
                                   size="sm"
-                                  className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                                  className="h-8 w-8 p-0"
                                   onClick={() => handleOpenDeleteDialog(device)}
                                   disabled={isDeleting}
                                 >
-                                  <Trash2 className="h-4 w-4" />
+                                  <Trash2 className="h-4 w-4 text-red-600" />
                                 </Button>
                               </TooltipTrigger>
                               <TooltipContent>

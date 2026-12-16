@@ -51,6 +51,12 @@ import ModalCreateNotification from "./components/ModalCreateNotification";
 import ModalViewNotification from "./components/ModalViewNotification";
 import { NotificationActionsGuide } from "./components/NotificationActionsGuide";
 import Permission from "@/layouts/Permission";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const NotificationManagement = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -242,6 +248,7 @@ const NotificationManagement = () => {
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
                         <TableHead className="font-semibold">Tiêu đề</TableHead>
                         <TableHead className="font-semibold">Loại</TableHead>
                         <TableHead className="font-semibold">
@@ -256,8 +263,9 @@ const NotificationManagement = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {paginatedData.map((noti) => (
+                      {paginatedData.map((noti, index) => (
                         <TableRow key={noti._id} className="hover:bg-slate-50">
+                          <TableCell className="text-slate-600">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
                           <TableCell className="font-medium max-w-xs">
                             <span className="truncate block">{noti.title}</span>
                           </TableCell>
@@ -292,38 +300,65 @@ const NotificationManagement = () => {
                               </div>
                             </div>
                           </TableCell>
-                          <TableCell className="text-sm">
+                          <TableCell className="text-slate-600 text-sm">
                             {formatDate(noti.createdAt)}
                           </TableCell>
                           <TableCell>
-                            <div className="flex justify-center gap-1">
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-8 w-8"
-                                onClick={() => handleOpenViewModal(noti)}
-                              >
-                                <Eye className="w-4 h-4 text-blue-600" />
-                              </Button>
+                            <div className="flex items-center justify-center gap-2">
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        onClick={() => handleOpenViewModal(noti)}
+                                      >
+                                        <Eye className="h-4 w-4 text-blue-600" />
+                                      </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Xem chi tiết</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                               <Permission permission="notification:edit">
-                                     <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8"
-                                      onClick={() => handleOpenEditModal(noti)}
-                                    >
-                                      <Edit className="w-4 h-4 text-amber-600" />
-                                    </Button>
+                                     <TooltipProvider>
+                                       <Tooltip>
+                                         <TooltipTrigger asChild>
+                                           <Button
+                                              variant="ghost"
+                                              size="sm"
+                                              className="h-8 w-8 p-0"
+                                              onClick={() => handleOpenEditModal(noti)}
+                                            >
+                                              <Edit className="h-4 w-4 text-amber-600" />
+                                            </Button>
+                                         </TooltipTrigger>
+                                         <TooltipContent>
+                                           <p>Chỉnh sửa</p>
+                                         </TooltipContent>
+                                       </Tooltip>
+                                     </TooltipProvider>
                               </Permission>
                              <Permission permission="notification:delete">
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-8 w-8"
-                                onClick={() => handleOpenDeleteDialog(noti)}
-                              >
-                                <Trash2 className="w-4 h-4 text-red-600" />
-                              </Button>
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        onClick={() => handleOpenDeleteDialog(noti)}
+                                      >
+                                        <Trash2 className="h-4 w-4 text-red-600" />
+                                      </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Xóa</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                              </Permission>
                             </div>
                           </TableCell>
@@ -333,16 +368,43 @@ const NotificationManagement = () => {
                   </Table>
                 </div>
 
-                <div className="flex items-center justify-between mt-6">
+                <div className="flex items-center justify-between pt-4">
                   <p className="text-sm text-slate-600">
-                    Hiển thị {(currentPage - 1) * pageLimit + 1} -{" "}
-                    {Math.min(
-                      currentPage * pageLimit,
-                      filteredNotifications.length
-                    )}{" "}
-                    trong {filteredNotifications.length} thông báo
+                    Hiển thị{" "}
+                    <span className="font-medium">
+                      {(currentPage - 1) * pageLimit + 1}
+                    </span>{" "}
+                    đến{" "}
+                    <span className="font-medium">
+                      {Math.min(
+                        currentPage * pageLimit,
+                        filteredNotifications.length
+                      )}
+                    </span>{" "}
+                    trong tổng số{" "}
+                    <span className="font-medium">
+                      {filteredNotifications.length}
+                    </span>{" "}
+                    thông báo
                   </p>
-                  <div className="flex gap-2">
+                  <div className="flex items-center gap-2">
+                    <Select
+                      value={pageLimit.toString()}
+                      onValueChange={(value) => {
+                        setPageLimit(Number(value));
+                        setCurrentPage(1);
+                      }}
+                    >
+                      <SelectTrigger className="w-[130px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="10">10 thông báo</SelectItem>
+                        <SelectItem value="20">20 thông báo</SelectItem>
+                        <SelectItem value="50">50 thông báo</SelectItem>
+                        <SelectItem value="100">100 thông báo</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <Button
                       variant="outline"
                       size="sm"
@@ -352,7 +414,7 @@ const NotificationManagement = () => {
                       Trước
                     </Button>
                     {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                      let pageNum =
+                      const pageNum =
                         totalPages <= 5
                           ? i + 1
                           : currentPage <= 3
@@ -368,6 +430,7 @@ const NotificationManagement = () => {
                           }
                           size="sm"
                           onClick={() => setCurrentPage(pageNum)}
+                          className="w-9"
                         >
                           {pageNum}
                         </Button>

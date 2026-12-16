@@ -39,6 +39,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 
@@ -248,19 +254,20 @@ export const HistorySubscription = () => {
                 <div className="rounded-lg border overflow-hidden">
                   <Table>
                     <TableHeader>
-                      <TableRow>
-                        <TableHead>Tên gói</TableHead>
-                        <TableHead>Giá</TableHead>
-                        <TableHead>Phòng và thời hạn</TableHead>
-                        <TableHead>Ngày bắt đầu</TableHead>
-                        <TableHead>Ngày kết thúc</TableHead>
-                        <TableHead>Còn lại</TableHead>
-                        <TableHead>Trạng thái</TableHead>
-                        <TableHead className="text-right">Hành động</TableHead>
+                      <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                        <TableHead className="font-semibold">Tên gói</TableHead>
+                        <TableHead className="font-semibold">Giá</TableHead>
+                        <TableHead className="font-semibold">Phòng và thời hạn</TableHead>
+                        <TableHead className="font-semibold">Ngày bắt đầu</TableHead>
+                        <TableHead className="font-semibold">Ngày kết thúc</TableHead>
+                        <TableHead className="font-semibold">Còn lại</TableHead>
+                        <TableHead className="font-semibold">Trạng thái</TableHead>
+                        <TableHead className="text-center font-semibold">Hành động</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {paginatedSubscriptions.map((sub) => {
+                      {paginatedSubscriptions.map((sub, index) => {
                         const daysLeft = calculateDaysRemaining(sub.endDate);
                         const isActive = sub.status === "active";
                         const isUpcoming = sub.status === "upcoming";
@@ -271,15 +278,14 @@ export const HistorySubscription = () => {
                           <TableRow
                             key={sub._id}
                             className={`
-                              transition-all duration-200
+                              hover:bg-slate-50 transition-all duration-200
                               ${isActive ? 'bg-blue-50/50 border-l-4 border-l-blue-500 shadow-sm' : ''}
                               ${isUpcoming ? 'bg-amber-50/30 border-l-4 border-l-amber-400' : ''}
                             `}
                           >
+                            <TableCell className="text-slate-600">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
                             <TableCell className="font-medium">
                               <div className="flex items-center gap-3">
-                                <Package className={`h-5 w-5 flex-shrink-0 ${isActive ? 'text-blue-600' : 'text-muted-foreground'
-                                  }`} />
                                 <div>
                                   <div className="font-medium flex items-center gap-2">
                                     {sub.packageId.name}
@@ -294,11 +300,6 @@ export const HistorySubscription = () => {
                                       </Badge>
                                     )}
                                   </div>
-                                  {sub.packageId.description && (
-                                    <p className="text-xs text-muted-foreground truncate max-w-[200px]">
-                                      {sub.packageId.description}
-                                    </p>
-                                  )}
                                 </div>
                               </div>
                             </TableCell>
@@ -314,15 +315,13 @@ export const HistorySubscription = () => {
                             </TableCell>
 
                             <TableCell>
-                              <div className="flex items-center gap-1 text-sm">
-                                <Calendar className="h-3.5 w-3.5" />
+                              <div className="text-sm">
                                 {formatDate(sub.startDate)}
                               </div>
                             </TableCell>
 
                             <TableCell>
-                              <div className="flex items-center gap-1 text-sm">
-                                <Calendar className="h-3.5 w-3.5" />
+                              <div className="text-sm">
                                 {formatDate(sub.endDate)}
                               </div>
                             </TableCell>
@@ -363,9 +362,9 @@ export const HistorySubscription = () => {
                               </Badge>
                             </TableCell>
 
-                            <TableCell className="text-right">
+                            <TableCell className="text-center">
                               {(isActive || isUpcoming) ? (
-                                <div className="flex justify-end gap-2">
+                                <div className="flex items-center justify-center gap-2">
                                   {isActive && !hasExistingRenewal && daysLeft <= 7 && (
                                     <Button
                                       size="sm"
@@ -386,24 +385,31 @@ export const HistorySubscription = () => {
                                   )}
 
                                   {canCancel && (
-                                    <Button
-                                      size="sm"
-                                      variant="destructive"
-                                      onClick={() => {
-                                        setCancelDialogOpen(true);
-                                        setSubscriptionToCancel(sub);
-                                      }}
-                                      disabled={isRenewing || isCancelling}
-                                    >
-                                      {isCancelling ? (
-                                        <>
-                                          <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                                          Đang hủy...
-                                        </>
-                                      ) : (
-                                        "Hủy gói"
-                                      )}
-                                    </Button>
+                                    <TooltipProvider>
+                                      <Tooltip>
+                                        <TooltipTrigger asChild>
+                                          <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            className="h-8 w-8 p-0"
+                                            onClick={() => {
+                                              setCancelDialogOpen(true);
+                                              setSubscriptionToCancel(sub);
+                                            }}
+                                            disabled={isRenewing || isCancelling}
+                                          >
+                                            {isCancelling ? (
+                                              <Loader2 className="h-4 w-4 animate-spin text-red-600" />
+                                            ) : (
+                                              <XCircle className="h-4 w-4 text-red-600" />
+                                            )}
+                                          </Button>
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                          <p>Hủy gói</p>
+                                        </TooltipContent>
+                                      </Tooltip>
+                                    </TooltipProvider>
                                   )}
                                 </div>
                               ) : (
@@ -417,8 +423,8 @@ export const HistorySubscription = () => {
                   </Table>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6">
-                  <p className="text-sm text-muted-foreground">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+                  <p className="text-sm text-slate-600">
                     Hiển thị <span className="font-medium">{startIndex + 1}</span> -{" "}
                     <span className="font-medium">
                       {Math.min(endIndex, filteredSubscriptions.length)}
@@ -426,7 +432,7 @@ export const HistorySubscription = () => {
                     trong tổng <span className="font-medium">{filteredSubscriptions.length}</span> gói
                   </p>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
                     <Select
                       value={pageLimit.toString()}
                       onValueChange={(v) => {
@@ -445,7 +451,7 @@ export const HistorySubscription = () => {
                       </SelectContent>
                     </Select>
 
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-2">
                       <Button
                         variant="outline"
                         size="sm"
@@ -468,7 +474,7 @@ export const HistorySubscription = () => {
                             variant={currentPage === pageNum ? "default" : "outline"}
                             size="sm"
                             onClick={() => setCurrentPage(pageNum)}
-                            className="w-10"
+                            className="w-9"
                           >
                             {pageNum}
                           </Button>

@@ -122,7 +122,7 @@ export const RequestExtendDialog = ({
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="months">Số tháng gia hạn *</Label>
+            <Label htmlFor="months">Số tháng gia hạn <span className="text-red-500">*</span></Label>
             <Input
               id="months"
               type="number"
@@ -139,7 +139,7 @@ export const RequestExtendDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="note">Ghi chú *</Label>
+            <Label htmlFor="note">Ghi chú <span className="text-red-500">*</span></Label>
             <Textarea
               id="note"
               value={note}

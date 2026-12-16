@@ -299,7 +299,7 @@ export const TenantPayInvoiceDialog = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Payment Method */}
               <div className="space-y-2">
-                <Label htmlFor="paymentMethod">Phương thức thanh toán *</Label>
+                <Label htmlFor="paymentMethod">Phương thức thanh toán <span className="text-red-500">*</span></Label>
                 <Select
                   value={paymentMethod || ""}
                   onValueChange={(v) =>

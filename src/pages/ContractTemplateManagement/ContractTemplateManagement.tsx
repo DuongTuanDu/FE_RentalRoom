@@ -3,6 +3,13 @@ import { Plus, Edit, Trash2, Download } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   Card,
   CardContent,
@@ -195,16 +202,16 @@ const ContractTemplateManagement = () => {
           <CardTitle className="text-lg">Danh sách mẫu hợp đồng</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border overflow-hidden">
+          <div className="rounded-lg border overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[40px]">#</TableHead>
-                  <TableHead>Tên mẫu</TableHead>
-                  <TableHead>Tòa nhà</TableHead>
-                  <TableHead>Trạng thái</TableHead>
-                  <TableHead>Ngày cập nhật</TableHead>
-                  <TableHead className="w-[200px] text-right">
+                <TableRow className="bg-slate-50">
+                  <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                  <TableHead className="font-semibold">Tên mẫu</TableHead>
+                  <TableHead className="font-semibold">Tòa nhà</TableHead>
+                  <TableHead className="font-semibold">Trạng thái</TableHead>
+                  <TableHead className="font-semibold">Ngày cập nhật</TableHead>
+                  <TableHead className="w-[200px] text-center font-semibold">
                     Hành động
                   </TableHead>
                 </TableRow>
@@ -227,49 +234,83 @@ const ContractTemplateManagement = () => {
                   </TableRow>
                 ) : (
                   filteredTemplates.map((t, idx) => (
-                    <TableRow key={t._id}>
+                    <TableRow key={t._id} className="hover:bg-slate-50">
                       <TableCell>{idx + 1}</TableCell>
                       <TableCell className="font-medium">{t.name}</TableCell>
-                      <TableCell>{t.buildingId.name}</TableCell>
+                      <TableCell className="text-slate-600">{t.buildingId.name}</TableCell>
                       <TableCell>
-                        {t.status === "active"
-                          ? "Hoạt động"
-                          : "Ngừng hoạt động"}
+                        <Badge
+                          variant={t.status === "active" ? "default" : "secondary"}
+                          className={`${
+                            t.status === "active"
+                              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+                              : "bg-slate-100 text-slate-600 border-slate-200"
+                          } font-medium`}
+                        >
+                          {t.status === "active"
+                            ? "Đang hoạt động"
+                            : "Ngừng hoạt động"}
+                        </Badge>
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="text-slate-600 text-sm">
                         {new Date(t.updatedAt).toLocaleString()}
                       </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          {/* Nút tải PDF */}
-                          <Button
-                            variant="outline"
-                            size="icon"
-                            onClick={() => handleDownload(t)}
-                            disabled={isDownloading}
-                            title="Tải file PDF xem trước"
-                          >
-                            <Download className="h-4 w-4" />
-                          </Button>
+                      <TableCell>
+                        <div className="flex items-center justify-center gap-2">
+                          <TooltipProvider>
+                            {/* Nút tải PDF */}
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-8 w-8 p-0"
+                                  onClick={() => handleDownload(t)}
+                                  disabled={isDownloading}
+                                >
+                                  <Download className="h-4 w-4 text-blue-600" />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Tải xuống</p>
+                              </TooltipContent>
+                            </Tooltip>
 
-                          {/* Nút sửa */}
-                          <Button
-                            variant="outline"
-                            size="icon"
-                            onClick={() => handleOpenEdit(t)}
-                          >
-                            <Edit className="h-4 w-4" />
-                          </Button>
+                            {/* Nút sửa */}
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-8 w-8 p-0"
+                                  onClick={() => handleOpenEdit(t)}
+                                >
+                                  <Edit className="h-4 w-4 text-amber-600" />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Chỉnh sửa</p>
+                              </TooltipContent>
+                            </Tooltip>
 
-                          {/* Nút xóa */}
-                          <Button
-                            variant="destructive"
-                            size="icon"
-                            onClick={() => handleOpenDelete(t)}
-                            disabled={isDeleting}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                            {/* Nút xóa */}
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-8 w-8 p-0"
+                                  onClick={() => handleOpenDelete(t)}
+                                  disabled={isDeleting}
+                                >
+                                  <Trash2 className="h-4 w-4 text-red-600" />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Xóa</p>
+                              </TooltipContent>
+                            </Tooltip>
+                          </TooltipProvider>
                         </div>
                       </TableCell>
                     </TableRow>

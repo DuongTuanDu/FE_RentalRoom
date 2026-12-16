@@ -374,10 +374,11 @@ const UtilityManagement = () => {
               </div>
             ) : (
               <div>
-                <div className="rounded-lg border overflow-x-auto">
+                <div className="rounded-lg border overflow-hidden">
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
                         <TableHead className="font-semibold sticky left-0 bg-slate-50 z-10">
                           Phòng
                         </TableHead>
@@ -406,7 +407,7 @@ const UtilityManagement = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {data.items.map((item) => {
+                      {data.items.map((item, index) => {
                         const totalAmount =
                           (item.eAmount || 0) + (item.wAmount || 0);
 
@@ -415,6 +416,7 @@ const UtilityManagement = () => {
                             key={item._id}
                             className="hover:bg-slate-50"
                           >
+                            <TableCell className="text-slate-600">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
                             <TableCell className="text-slate-600 sticky left-0 bg-white z-10 font-medium">
                               Phòng {item.roomId?.roomNumber || "—"}
                             </TableCell>
@@ -471,13 +473,13 @@ const UtilityManagement = () => {
                                     <TooltipTrigger asChild>
                                       <Button
                                         variant="ghost"
-                                        size="icon"
-                                        className="h-8 w-8"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
                                         onClick={() =>
                                           handleOpenDetailSheet(item)
                                         }
                                       >
-                                        <Eye className="w-4 h-4 text-blue-600" />
+                                        <Eye className="h-4 w-4 text-blue-600" />
                                       </Button>
                                     </TooltipTrigger>
                                     <TooltipContent>
@@ -494,13 +496,13 @@ const UtilityManagement = () => {
                                       <TooltipTrigger asChild>
                                         <Button
                                           variant="ghost"
-                                          size="icon"
-                                          className="h-8 w-8"
+                                          size="sm"
+                                          className="h-8 w-8 p-0"
                                           onClick={() =>
                                             handleOpenEditDialog(item)
                                           }
                                         >
-                                          <Edit className="w-4 h-4 text-green-600" />
+                                          <Edit className="h-4 w-4 text-amber-600" />
                                         </Button>
                                       </TooltipTrigger>
                                       <TooltipContent>
@@ -538,13 +540,13 @@ const UtilityManagement = () => {
                                         <TooltipTrigger asChild>
                                           <Button
                                             variant="ghost"
-                                            size="icon"
-                                            className="h-8 w-8"
+                                            size="sm"
+                                            className="h-8 w-8 p-0"
                                             onClick={() =>
                                               handleOpenDeleteDialog(item)
                                             }
                                           >
-                                            <Trash2 className="w-4 h-4 text-red-600" />
+                                            <Trash2 className="h-4 w-4 text-red-600" />
                                           </Button>
                                         </TooltipTrigger>
                                         <TooltipContent>
@@ -580,25 +582,23 @@ const UtilityManagement = () => {
                       <span className="font-medium">{data.total}</span> chỉ số
                     </p>
                     <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-2">
-                        <Select
+                      <Select
                           value={pageLimit.toString()}
                           onValueChange={(value) => {
                             setPageLimit(Number(value));
                             setCurrentPage(1);
                           }}
                         >
-                          <SelectTrigger className="w-32">
+                          <SelectTrigger className="w-[130px]">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="10">10</SelectItem>
-                            <SelectItem value="20">20</SelectItem>
-                            <SelectItem value="50">50</SelectItem>
-                            <SelectItem value="100">100</SelectItem>
+                            <SelectItem value="10">10 chỉ số</SelectItem>
+                            <SelectItem value="20">20 chỉ số</SelectItem>
+                            <SelectItem value="50">50 chỉ số</SelectItem>
+                            <SelectItem value="100">100 chỉ số</SelectItem>
                           </SelectContent>
                         </Select>
-                      </div>
                       <Button
                         variant="outline"
                         size="sm"

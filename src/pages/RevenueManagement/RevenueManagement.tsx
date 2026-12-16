@@ -59,6 +59,12 @@ import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { useFormatDate } from "@/hooks/useFormatDate";
 import type { ChartConfig } from "@/components/ui/chart";
 import Permission from "@/layouts/Permission";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const RevenueManagement = () => {
   const formatPrice = useFormatPrice();
@@ -482,22 +488,6 @@ const RevenueManagement = () => {
                   So sánh
                 </Button>
               </div>
-              {tableView === "list" && (
-                <Select
-                  value={String(pageLimit)}
-                  onValueChange={(v) => setPageLimit(Number(v))}
-                >
-                  <SelectTrigger className="w-[120px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="10">10 / trang</SelectItem>
-                    <SelectItem value="20">20 / trang</SelectItem>
-                    <SelectItem value="50">50 / trang</SelectItem>
-                    <SelectItem value="100">100 / trang</SelectItem>
-                  </SelectContent>
-                </Select>
-              )}
             </div>
           </div>
         </CardHeader>
@@ -544,19 +534,19 @@ const RevenueManagement = () => {
 
           {tableView === "list" ? (
             <>
-              <div className="rounded-md border overflow-hidden">
+              <div className="rounded-lg border overflow-hidden">
                 <Table>
                   <TableHeader>
-                    <TableRow>
-                      <TableHead className="w-[40px]">#</TableHead>
-                      <TableHead>Tòa nhà</TableHead>
-                      <TableHead>Tiêu đề</TableHead>
-                      <TableHead>Loại</TableHead>
-                      <TableHead>Số tiền</TableHead>
-                      <TableHead>Hình ảnh</TableHead>
-                      <TableHead>Ngày ghi nhận</TableHead>
-                      <TableHead>Ngày tạo</TableHead>
-                      <TableHead className="w-[140px] text-right">
+                    <TableRow className="bg-slate-50">
+                      <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                      <TableHead className="font-semibold">Tòa nhà</TableHead>
+                      <TableHead className="font-semibold">Tiêu đề</TableHead>
+                      <TableHead className="font-semibold">Loại</TableHead>
+                      <TableHead className="font-semibold">Số tiền</TableHead>
+                      <TableHead className="font-semibold">Hình ảnh</TableHead>
+                      <TableHead className="font-semibold">Ngày ghi nhận</TableHead>
+                      <TableHead className="font-semibold">Ngày tạo</TableHead>
+                      <TableHead className="w-[140px] text-center font-semibold">
                         Hành động
                       </TableHead>
                     </TableRow>
@@ -582,7 +572,7 @@ const RevenueManagement = () => {
                       </TableRow>
                     ) : (
                       revenuesData.data.map((revenue, idx) => (
-                        <TableRow key={revenue._id}>
+                        <TableRow key={revenue._id} className="hover:bg-slate-50">
                           <TableCell>
                             {(currentPage - 1) * pageLimit + idx + 1}
                           </TableCell>
@@ -630,40 +620,71 @@ const RevenueManagement = () => {
                               </div>
                             )}
                           </TableCell>
-                          <TableCell>
+                          <TableCell className="text-slate-600 text-sm">
                             {formatDate(revenue.recordedAt)}
                           </TableCell>
-                          <TableCell>{formatDate(revenue.createdAt)}</TableCell>
-                          <TableCell className="text-right">
-                            <div className="flex items-center justify-end gap-2">
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() =>
-                                  handleOpenDetailSheet(revenue._id)
-                                }
-                                title="Xem chi tiết"
-                              >
-                                <Eye className="h-4 w-4" />
-                              </Button>
+                          <TableCell className="text-slate-600 text-sm">
+                            {formatDate(revenue.createdAt)}
+                          </TableCell>
+                          <TableCell className="text-center">
+                            <div className="flex items-center justify-center gap-2">
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        onClick={() =>
+                                          handleOpenDetailSheet(revenue._id)
+                                        }
+                                      >
+                                        <Eye className="h-4 w-4 text-blue-600" />
+                                      </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Xem chi tiết</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                               <Permission permission="revenue-expenditure:edit">
-                                <Button
-                                  variant="outline"
-                                  size="icon"
-                                  onClick={() => handleOpenEditModal(revenue)}
-                                >
-                                  <Edit className="h-4 w-4" />
-                                </Button>
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                          variant="ghost"
+                                          size="sm"
+                                          className="h-8 w-8 p-0"
+                                          onClick={() => handleOpenEditModal(revenue)}
+                                        >
+                                          <Edit className="h-4 w-4 text-amber-600" />
+                                        </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                      <p>Chỉnh sửa</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
                               </Permission>
                               <Permission permission="revenue-expenditure:delete">
-                                <Button
-                                  variant="destructive"
-                                  size="icon"
-                                  onClick={() => handleOpenDeleteDialog(revenue)}
-                                  disabled={isDeleting}
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                          variant="ghost"
+                                          size="sm"
+                                          className="h-8 w-8 p-0"
+                                          onClick={() => handleOpenDeleteDialog(revenue)}
+                                          disabled={isDeleting}
+                                        >
+                                          <Trash2 className="h-4 w-4 text-red-600" />
+                                        </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                      <p>Xóa</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
                               </Permission>
                             </div>
                           </TableCell>
@@ -676,7 +697,7 @@ const RevenueManagement = () => {
 
               {/* Pagination */}
               <div className="flex items-center justify-between pt-4">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-slate-600">
                   Hiển thị{" "}
                   <span className="font-medium">
                     {totalItems === 0 ? 0 : (currentPage - 1) * pageLimit + 1}
@@ -689,17 +710,48 @@ const RevenueManagement = () => {
                   <span className="font-medium">{totalItems}</span> bản ghi
                 </p>
                 <div className="flex items-center gap-2">
+                  <Select
+                    value={String(pageLimit)}
+                    onValueChange={(v) => setPageLimit(Number(v))}
+                  >
+                    <SelectTrigger className="w-[130px]">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="10">10 bản ghi</SelectItem>
+                      <SelectItem value="20">20 bản ghi</SelectItem>
+                      <SelectItem value="50">50 bản ghi</SelectItem>
+                      <SelectItem value="100">100 bản ghi</SelectItem>
+                    </SelectContent>
+                  </Select>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage <= 1 || isRevenuesFetching}
                   >
-                    Trang trước
+                    Trước
                   </Button>
-                  <div className="text-sm text-muted-foreground">
-                    Trang {totalPages ? currentPage : 0} / {totalPages}
-                  </div>
+                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                    let pageNum: number;
+                    if (totalPages <= 5) pageNum = i + 1;
+                    else if (currentPage <= 3) pageNum = i + 1;
+                    else if (currentPage >= totalPages - 2)
+                      pageNum = totalPages - 4 + i;
+                    else pageNum = currentPage - 2 + i;
+                    return (
+                      <Button
+                        key={pageNum}
+                        variant={currentPage === pageNum ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setCurrentPage(pageNum)}
+                        disabled={isRevenuesFetching}
+                        className="w-9"
+                      >
+                        {pageNum}
+                      </Button>
+                    );
+                  })}
                   <Button
                     variant="outline"
                     size="sm"
@@ -714,7 +766,7 @@ const RevenueManagement = () => {
                       isRevenuesFetching
                     }
                   >
-                    Trang sau
+                    Sau
                   </Button>
                 </div>
               </div>

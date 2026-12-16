@@ -399,20 +399,24 @@ const RoomManageLandlord = () => {
               <div className="rounded-lg border overflow-hidden">
                 <Table>
                   <TableHeader>
-                    <TableRow>
-                      <TableHead>Số phòng</TableHead>
-                      <TableHead>Hình ảnh</TableHead>
-                      <TableHead>Diện tích</TableHead>
-                      <TableHead>Giá thuê</TableHead>
-                      <TableHead>Sức chứa</TableHead>
-                      <TableHead>Trạng thái</TableHead>
-                      <TableHead>Ngày tạo</TableHead>
-                      <TableHead>Thao tác</TableHead>
+                    <TableRow className="bg-slate-50">
+                      <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                      <TableHead className="font-semibold">Số phòng</TableHead>
+                      <TableHead className="font-semibold">Hình ảnh</TableHead>
+                      <TableHead className="font-semibold">Diện tích</TableHead>
+                      <TableHead className="font-semibold">Giá thuê</TableHead>
+                      <TableHead className="font-semibold">Sức chứa</TableHead>
+                      <TableHead className="font-semibold">Trạng thái</TableHead>
+                      <TableHead className="font-semibold">Ngày tạo</TableHead>
+                      <TableHead className="text-center font-semibold">Thao tác</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {roomsData.data.map((room) => (
-                      <TableRow key={room._id}>
+                    {roomsData.data.map((room, index) => (
+                      <TableRow key={room._id} className="hover:bg-slate-50">
+                        <TableCell className="text-slate-600">
+                          {(currentPage - 1) * pageLimit + index + 1}
+                        </TableCell>
                         <TableCell className="font-medium">
                           <div className="flex items-center gap-2">
                             <DoorOpen className="h-4 w-4 text-muted-foreground" />
@@ -447,11 +451,11 @@ const RoomManageLandlord = () => {
                             )}
                           </div>
                         </TableCell>
-                        <TableCell>{room.area} m²</TableCell>
-                        <TableCell className="font-mono">
+                        <TableCell className="text-slate-600">{room.area} m²</TableCell>
+                        <TableCell className="font-mono text-slate-600">
                           {formatPrice(room.price)}
                         </TableCell>
-                        <TableCell>{room.maxTenants} người</TableCell>
+                        <TableCell className="text-slate-600">{room.maxTenants} người</TableCell>
                         <TableCell>
                           <Badge
                             variant="outline"
@@ -460,30 +464,46 @@ const RoomManageLandlord = () => {
                             {STATUS_LABELS[room.status]}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-sm">
+                        <TableCell className="text-slate-600 text-sm">
                           {formatDate(room.createdAt)}
                         </TableCell>
                         <TableCell>
-                          <div className="flex gap-2">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-8 w-8 p-0"
-                              onClick={() => handleOpenRoomDetail(room)}
-                              title="Xem chi tiết"
-                            >
-                              <Eye className="h-4 w-4 text-blue-600" />
-                            </Button>
+                          <div className="flex items-center justify-center gap-2">
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0"
+                                    onClick={() => handleOpenRoomDetail(room)}
+                                  >
+                                    <Eye className="h-4 w-4 text-blue-600" />
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Xem chi tiết</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                             <Permission permission="room:edit">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="h-8 w-8 p-0"
-                                onClick={() => handleOpenEditModal(room)}
-                                title="Chỉnh sửa"
-                              >
-                                <Edit className="h-4 w-4 text-amber-600" />
-                              </Button>
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                      onClick={() => handleOpenEditModal(room)}
+                                    >
+                                      <Edit className="h-4 w-4 text-amber-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Chỉnh sửa</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                             </Permission>
                             <Permission permission="room:delete">
                               <div className="flex items-center">
@@ -521,7 +541,7 @@ const RoomManageLandlord = () => {
 
               <div className="flex items-center justify-between pt-4">
                 <div className="flex items-center gap-2">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-slate-600">
                     Hiển thị{" "}
                     <span className="font-medium">
                       {(currentPage - 1) * pageLimit + 1}

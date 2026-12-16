@@ -4,8 +4,6 @@ import {
   Plus,
   Edit,
   Layers,
-  ChevronLeft,
-  ChevronRight,
   Zap,
 } from "lucide-react";
 import {
@@ -261,26 +259,32 @@ const FloorManageLandlord = () => {
               </div>
             ) : floorsData && floorsData.data.length > 0 ? (
               <>
-                <div className="border rounded-lg">
+                <div className="rounded-lg border overflow-hidden">
                   <Table>
                     <TableHeader>
-                      <TableRow>
-                        <TableHead>Tầng</TableHead>
-                        <TableHead>Mô tả</TableHead>
-                        <TableHead>Trạng thái</TableHead>
-                        <TableHead>Ngày tạo</TableHead>
-                        <TableHead>Thao tác</TableHead>
+                      <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                        <TableHead className="font-semibold">Tầng</TableHead>
+                        <TableHead className="font-semibold">Mô tả</TableHead>
+                        <TableHead className="font-semibold">Trạng thái</TableHead>
+                        <TableHead className="font-semibold">Ngày tạo</TableHead>
+                        <TableHead className="text-center font-semibold">
+                          Thao tác
+                        </TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {floorsData.data.map((floor) => (
-                        <TableRow key={floor._id}>
+                      {floorsData.data.map((floor, index) => (
+                        <TableRow key={floor._id} className="hover:bg-slate-50">
+                          <TableCell className="text-slate-600">
+                            {(currentPage - 1) * pageSize + index + 1}
+                          </TableCell>
                           <TableCell>
                             <Badge variant="outline" className="font-mono">
                               Tầng {floor.level}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-muted-foreground">
+                          <TableCell className="text-slate-600">
                             {floor.description || "—"}
                           </TableCell>
                           <TableCell>
@@ -292,18 +296,20 @@ const FloorManageLandlord = () => {
                               }
                               className={
                                 floor.status === "active"
-                                  ? "bg-green-100 text-green-800 hover:bg-green-100"
-                                  : "bg-gray-100 text-gray-800 hover:bg-gray-100"
+                                  ? "bg-emerald-100 text-emerald-800 border-emerald-200 font-medium"
+                                  : "bg-slate-100 text-slate-600 border-slate-200 font-medium"
                               }
                             >
                               {floor.status === "active"
-                                ? "Hoạt động"
+                                ? "Đang hoạt động"
                                 : "Ngừng hoạt động"}
                             </Badge>
                           </TableCell>
-                          <TableCell>{formatDate(floor.createdAt)}</TableCell>
+                          <TableCell className="text-slate-600 text-sm">
+                            {formatDate(floor.createdAt)}
+                          </TableCell>
                           <TableCell>
-                            <div className="flex gap-2">
+                            <div className="flex items-center justify-center gap-2">
                               <Permission permission="floor:edit">
                                 <div className="flex items-center">
                                   <TooltipProvider>
@@ -329,15 +335,23 @@ const FloorManageLandlord = () => {
                                     </Tooltip>
                                   </TooltipProvider>
                                 </div>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="h-8 w-8 p-0"
-                                  onClick={() => handleOpenEditModal(floor)}
-                                  title="Chỉnh sửa"
-                                >
-                                  <Edit className="h-4 w-4 text-amber-600" />
-                                </Button>
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        onClick={() => handleOpenEditModal(floor)}
+                                      >
+                                        <Edit className="h-4 w-4 text-amber-600" />
+                                      </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                      <p>Chỉnh sửa</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
                               </Permission>
 
                               {/* <Permission permission="floor:delete">
@@ -360,92 +374,90 @@ const FloorManageLandlord = () => {
                 </div>
 
                 {/* Pagination */}
-                {totalPages > 1 && (
-                  <div className="flex items-center justify-between mt-4">
-                    <div className="flex items-center space-x-4">
-                      <p className="text-sm text-muted-foreground">
-                        Hiển thị {(currentPage - 1) * pageSize + 1} -{" "}
-                        {Math.min(
-                          currentPage * pageSize,
-                          floorsData?.pagination.total || 0
-                        )}{" "}
-                        trong tổng số {floorsData?.pagination.total || 0} tầng
-                      </p>
-                      <div className="flex items-center space-x-2">
-                        <span className="text-sm text-muted-foreground">
-                          Hiển thị:
-                        </span>
-                        <Select
-                          value={pageSize.toString()}
-                          onValueChange={(value) =>
-                            handlePageSizeChange(Number(value))
+                <div className="flex items-center justify-between pt-4">
+                  <p className="text-sm text-slate-600">
+                    Hiển thị{" "}
+                    <span className="font-medium">
+                      {(currentPage - 1) * pageSize + 1}
+                    </span>{" "}
+                    đến{" "}
+                    <span className="font-medium">
+                      {Math.min(
+                        currentPage * pageSize,
+                        floorsData?.pagination.total || 0
+                      )}
+                    </span>{" "}
+                    trong tổng số{" "}
+                    <span className="font-medium">
+                      {floorsData?.pagination.total || 0}
+                    </span>{" "}
+                    tầng
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Select
+                      value={pageSize.toString()}
+                      onValueChange={(value) =>
+                        handlePageSizeChange(Number(value))
+                      }
+                    >
+                      <SelectTrigger className="w-[130px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="10">10 tầng</SelectItem>
+                        <SelectItem value="20">20 tầng</SelectItem>
+                        <SelectItem value="50">50 tầng</SelectItem>
+                        <SelectItem value="100">100 tầng</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      disabled={currentPage <= 1}
+                    >
+                      Trước
+                    </Button>
+                    <div className="flex items-center gap-1">
+                      {Array.from(
+                        { length: Math.min(5, totalPages) },
+                        (_, i) => {
+                          let pageNum;
+                          if (totalPages <= 5) {
+                            pageNum = i + 1;
+                          } else if (currentPage <= 3) {
+                            pageNum = i + 1;
+                          } else if (currentPage >= totalPages - 2) {
+                            pageNum = totalPages - 4 + i;
+                          } else {
+                            pageNum = currentPage - 2 + i;
                           }
-                        >
-                          <SelectTrigger className="w-20">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="5">5</SelectItem>
-                            <SelectItem value="10">10</SelectItem>
-                            <SelectItem value="20">20</SelectItem>
-                            <SelectItem value="50">50</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
+                          return (
+                            <Button
+                              key={pageNum}
+                              variant={
+                                currentPage === pageNum ? "default" : "outline"
+                              }
+                              size="sm"
+                              onClick={() => handlePageChange(pageNum)}
+                              className="w-9"
+                            >
+                              {pageNum}
+                            </Button>
+                          );
+                        }
+                      )}
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        disabled={currentPage <= 1}
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                        Trước
-                      </Button>
-
-                      <div className="flex items-center space-x-1">
-                        {Array.from(
-                          { length: Math.min(5, totalPages) },
-                          (_, i) => {
-                            const pageNumber =
-                              Math.max(
-                                1,
-                                Math.min(totalPages - 4, currentPage - 2)
-                              ) + i;
-                            if (pageNumber > totalPages) return null;
-
-                            return (
-                              <Button
-                                key={pageNumber}
-                                variant={
-                                  currentPage === pageNumber
-                                    ? "default"
-                                    : "outline"
-                                }
-                                size="sm"
-                                onClick={() => handlePageChange(pageNumber)}
-                                className="w-8 h-8 p-0"
-                              >
-                                {pageNumber}
-                              </Button>
-                            );
-                          }
-                        )}
-                      </div>
-
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        disabled={currentPage >= totalPages}
-                      >
-                        Sau
-                        <ChevronRight className="h-4 w-4" />
-                      </Button>
-                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage >= totalPages}
+                    >
+                      Sau
+                    </Button>
                   </div>
-                )}
+                </div>
               </>
             ) : (
               <div className="text-center py-12 space-y-3">

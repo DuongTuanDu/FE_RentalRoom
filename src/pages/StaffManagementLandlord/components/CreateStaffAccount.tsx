@@ -43,7 +43,7 @@ const ModalCreateStaffAccount = ({
     fullName: "",
     phoneNumber: "",
     dob: "",
-    gender: "Nam",
+    gender: "male",
     address: "",
   });
 
@@ -69,7 +69,7 @@ const ModalCreateStaffAccount = ({
         fullName: "",
         phoneNumber: "",
         dob: "",
-        gender: "Nam",
+        gender: "male",
         address: "",
       });
       setSelectedPermissions([]);
@@ -301,15 +301,11 @@ const ModalCreateStaffAccount = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="!max-w-5xl !max-h-[90vh] overflow-hidden flex flex-col">
+      <DialogContent className="sm:max-w-3xl !max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold flex items-center gap-2">
-            <UserPlus className="w-5 h-5 " />
             Tạo tài khoản nhân viên mới
           </DialogTitle>
-          <p className="text-sm text-slate-600 mt-1">
-            Điền thông tin để tạo tài khoản và phân quyền cho nhân viên
-          </p>
         </DialogHeader>
 
         <div className="flex flex-col flex-1 overflow-hidden">
@@ -406,7 +402,7 @@ const ModalCreateStaffAccount = ({
                         handleInputChange("gender", value)
                       }
                     >
-                      <SelectTrigger>
+                      <SelectTrigger className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -594,7 +590,7 @@ const ModalCreateStaffAccount = ({
             )}
           </div>
 
-          <div className="border-t pt-4 mt-4 bg-white">
+          <div className="border-t pt-4 mt-4">
             <div className="flex items-center justify-between">
               <div className="text-sm text-slate-600">
                 Đã chọn:{" "}

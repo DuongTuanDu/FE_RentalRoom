@@ -4,8 +4,7 @@ import * as z from "zod";
 import { useEffect } from "react";
 import {
   Dialog,
-  DialogContent,
-  DialogDescription,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -106,23 +105,9 @@ export const ModalPackage = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="flex items-center gap-3">
-            <div
-              className={`p-2.5 ${isEditMode ? "bg-amber-500" : "bg-blue-500"} rounded-lg`}
-            >
-              <Package className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <DialogTitle className="text-xl font-bold">
-                {isEditMode ? "Cập nhật gói dịch vụ" : "Thêm gói dịch vụ mới"}
-              </DialogTitle>
-              <DialogDescription className="text-sm">
-                {isEditMode
-                  ? "Chỉnh sửa thông tin gói dịch vụ"
-                  : "Điền thông tin để tạo gói dịch vụ mới"}
-              </DialogDescription>
-            </div>
-          </div>
+          <DialogTitle className="text-xl font-bold">
+          {isEditMode ? "Cập nhật gói dịch vụ" : "Thêm gói dịch vụ mới"}
+        </DialogTitle>
         </DialogHeader>
 
         <Form {...form}>

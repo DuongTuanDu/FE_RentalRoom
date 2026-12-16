@@ -224,10 +224,7 @@ const PostManageLandlord = () => {
       {/* Search */}
       <Card>
         <CardHeader>
-          <CardTitle>Tìm kiếm</CardTitle>
-          <CardDescription>
-            Tìm kiếm bài đăng theo tiêu đề, địa chỉ hoặc mô tả
-          </CardDescription>
+          <CardTitle>Thông tin tìm kiếm</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex gap-4 items-end">

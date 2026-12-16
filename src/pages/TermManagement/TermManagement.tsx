@@ -41,6 +41,12 @@ import {
 import type { ITerm } from "@/types/term";
 import { TermActionsGuide } from "./components/TermActionsGuide";
 import Permission from "@/layouts/Permission";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 // Helper function để strip HTML tags và lấy text thuần (dùng cho tooltip)
 const stripHtmlTags = (html: string): string => {
@@ -219,33 +225,18 @@ const TermManagement = () => {
       <Card>
         <CardHeader className="flex items-center justify-between">
           <CardTitle className="text-lg">Danh sách điều khoản</CardTitle>
-          <div className="flex items-center gap-2">
-            <Select
-              value={String(pageLimit)}
-              onValueChange={(v) => setPageLimit(Number(v))}
-            >
-              <SelectTrigger className="w-[120px]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="10">10 / trang</SelectItem>
-                <SelectItem value="20">20 / trang</SelectItem>
-                <SelectItem value="50">50 / trang</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border overflow-hidden">
+          <div className="rounded-lg border overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[40px]">#</TableHead>
-                  <TableHead>Tên</TableHead>
-                  <TableHead>Mô tả</TableHead>
-                  <TableHead>Trạng thái</TableHead>
-                  <TableHead>Ngày tạo</TableHead>
-                  <TableHead className="w-[140px] text-right">
+                <TableRow className="bg-slate-50">
+                  <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                  <TableHead className="font-semibold">Tên</TableHead>
+                  <TableHead className="font-semibold">Mô tả</TableHead>
+                  <TableHead className="font-semibold">Trạng thái</TableHead>
+                  <TableHead className="font-semibold">Ngày tạo</TableHead>
+                  <TableHead className="w-[140px] text-center font-semibold">
                     Hành động
                   </TableHead>
                 </TableRow>
@@ -284,15 +275,15 @@ const TermManagement = () => {
                       term.description || ""
                     );
                     return (
-                      <TableRow key={term._id}>
-                        <TableCell>
+                      <TableRow key={term._id} className="hover:bg-slate-50">
+                        <TableCell className="text-slate-600">
                           {(currentPage - 1) * pageLimit + idx + 1}
                         </TableCell>
                         <TableCell className="font-medium">
                           {term.name}
                         </TableCell>
                         <TableCell
-                          className="max-w-[500px]"
+                          className="max-w-[500px] text-slate-600"
                           title={plainDescription}
                         >
                           {term.description ? (
@@ -313,44 +304,78 @@ const TermManagement = () => {
                             variant={
                               term.status === "active" ? "default" : "secondary"
                             }
+                            className={`${
+                              term.status === "active"
+                                ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+                                : "bg-slate-100 text-slate-600 border-slate-200"
+                            } font-medium`}
                           >
                             {term.status === "active"
-                              ? "Hoạt động"
+                              ? "Đang hoạt động"
                               : "Ngừng hoạt động"}
                           </Badge>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="text-slate-600 text-sm">
                           {new Date(term.createdAt).toLocaleString()}
                         </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-2">
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => handleOpenDetailSheet(term._id)}
-                              title="Xem chi tiết"
-                            >
-                              <Eye className="h-4 w-4" />
-                            </Button>
+                        <TableCell>
+                          <div className="flex items-center justify-center gap-2">
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                      onClick={() => handleOpenDetailSheet(term._id)}
+                                    >
+                                      <Eye className="h-4 w-4 text-blue-600" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Xem chi tiết</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                             <Permission permission = "term:edit">
-                               <Button
-                                variant="outline"
-                                size="icon"
-                                onClick={() => handleOpenEditModal(term)}
-                              >
-                                <Edit className="h-4 w-4" />
-                              </Button>
+                               <TooltipProvider>
+                                 <Tooltip>
+                                   <TooltipTrigger asChild>
+                                     <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
+                                        onClick={() => handleOpenEditModal(term)}
+                                      >
+                                        <Edit className="h-4 w-4 text-amber-600" />
+                                      </Button>
+                                   </TooltipTrigger>
+                                   <TooltipContent>
+                                     <p>Chỉnh sửa</p>
+                                   </TooltipContent>
+                                 </Tooltip>
+                               </TooltipProvider>
                             </Permission>
                               
                             <Permission permission = "term:delete">  
-                            <Button
-                              variant="destructive"
-                              size="icon"
-                              onClick={() => handleOpenDeleteDialog(term)}
-                              disabled={isDeleting}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                      onClick={() => handleOpenDeleteDialog(term)}
+                                      disabled={isDeleting}
+                                    >
+                                      <Trash2 className="h-4 w-4 text-red-600" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Xóa</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                             </Permission>
                           </div>
                         </TableCell>
@@ -364,30 +389,66 @@ const TermManagement = () => {
 
           {/* Pagination */}
           <div className="flex items-center justify-between pt-4">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-slate-600">
               Hiển thị{" "}
               <span className="font-medium">
                 {totalItems === 0 ? 0 : (currentPage - 1) * pageLimit + 1}
               </span>{" "}
-              đến
+              đến{" "}
               <span className="font-medium">
-                {" "}
                 {Math.min(currentPage * pageLimit, totalItems)}
               </span>{" "}
-              trong tổng số
-              <span className="font-medium"> {totalItems}</span> điều khoản
+              trong tổng số{" "}
+              <span className="font-medium">{totalItems}</span> điều khoản
             </p>
             <div className="flex items-center gap-2">
+              <Select
+                value={String(pageLimit)}
+                onValueChange={(v) => setPageLimit(Number(v))}
+              >
+                <SelectTrigger className="w-[130px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="10">10 điều khoản</SelectItem>
+                  <SelectItem value="20">20 điều khoản</SelectItem>
+                  <SelectItem value="50">50 điều khoản</SelectItem>
+                  <SelectItem value="100">100 điều khoản</SelectItem>
+                </SelectContent>
+              </Select>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage <= 1 || isTermsFetching}
               >
-                Trang trước
+                Trước
               </Button>
-              <div className="text-sm text-muted-foreground">
-                Trang {totalPages ? currentPage : 0} / {totalPages}
+              <div className="flex items-center gap-1">
+                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                  let pageNum;
+                  if (totalPages <= 5) {
+                    pageNum = i + 1;
+                  } else if (currentPage <= 3) {
+                    pageNum = i + 1;
+                  } else if (currentPage >= totalPages - 2) {
+                    pageNum = totalPages - 4 + i;
+                  } else {
+                    pageNum = currentPage - 2 + i;
+                  }
+                  return (
+                    <Button
+                      key={pageNum}
+                      variant={currentPage === pageNum ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setCurrentPage(pageNum)}
+                      disabled={isTermsFetching}
+                      className="w-9"
+                    >
+                      {pageNum}
+                    </Button>
+                  );
+                })}
               </div>
               <Button
                 variant="outline"
@@ -403,7 +464,7 @@ const TermManagement = () => {
                   isTermsFetching
                 }
               >
-                Trang sau
+                Sau
               </Button>
             </div>
           </div>

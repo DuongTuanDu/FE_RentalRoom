@@ -45,14 +45,14 @@ export const ModalBuildingService = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Chỉnh sửa dịch vụ" : "Thêm dịch vụ mới"}
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-5 py-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
           {/* Loại dịch vụ */}
           <div className="space-y-2">
             <Label htmlFor="name">Loại dịch vụ</Label>
@@ -63,7 +63,7 @@ export const ModalBuildingService = ({
               }
               disabled={isLoading || (isEdit && isWaterService)}
             >
-              <SelectTrigger id="name">
+              <SelectTrigger id="name" className="w-full">
                 <SelectValue placeholder="Chọn loại dịch vụ" />
               </SelectTrigger>
               <SelectContent>
@@ -94,7 +94,7 @@ export const ModalBuildingService = ({
             />
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2 sm:col-span-2">
             <Label htmlFor="description">Mô tả (tùy chọn)</Label>
             <Textarea
               id="description"
@@ -108,30 +108,30 @@ export const ModalBuildingService = ({
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="chargeType">Loại phí</Label>
-            {isWaterService ? (
-              <Input value="Theo người" disabled />
-            ) : (
-              <Select
-                value={formData.chargeType}
-                onValueChange={(value) =>
-                  setFormData({ ...formData, chargeType: value as any })
-                }
-                disabled={isLoading}
-              >
-                <SelectTrigger id="chargeType">
-                  <SelectValue placeholder="Chọn loại phí" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="perRoom">Theo phòng</SelectItem>
-                  <SelectItem value="perPerson">Theo người</SelectItem>
-                </SelectContent>
-              </Select>
-            )}
-          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:col-span-2">
+            <div className="space-y-2">
+              <Label htmlFor="chargeType">Loại phí</Label>
+              {isWaterService ? (
+                <Input value="Theo người" disabled />
+              ) : (
+                <Select
+                  value={formData.chargeType}
+                  onValueChange={(value) =>
+                    setFormData({ ...formData, chargeType: value as any })
+                  }
+                  disabled={isLoading}
+                >
+                  <SelectTrigger id="chargeType" className="w-full">
+                    <SelectValue placeholder="Chọn loại phí" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="perRoom">Theo phòng</SelectItem>
+                    <SelectItem value="perPerson">Theo người</SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            </div>
 
-          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="fee">
                 Phí dịch vụ <span className="text-red-500">*</span>
