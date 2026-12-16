@@ -275,7 +275,7 @@ export const GenerateMonthlyInvoiceDialog = ({
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>#</TableHead>
+                          <TableHead>STT</TableHead>
                           <TableHead>Tên dịch vụ</TableHead>
                           <TableHead>Mô tả</TableHead>
                           <TableHead>Loại tính phí</TableHead>
@@ -477,7 +477,7 @@ export const GenerateMonthlyInvoiceDialog = ({
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label>Tên chi phí *</Label>
+                      <Label>Tên chi phí <span className="text-red-500">*</span></Label>
                       <Input
                         value={item.label}
                         onChange={(e) =>
@@ -506,7 +506,7 @@ export const GenerateMonthlyInvoiceDialog = ({
 
                   <div className="grid grid-cols-3 gap-3">
                     <div className="space-y-2">
-                      <Label>Số lượng *</Label>
+                      <Label>Số lượng <span className="text-red-500">*</span></Label>
                       <Input
                         type="number"
                         min="0"
@@ -524,7 +524,7 @@ export const GenerateMonthlyInvoiceDialog = ({
                     </div>
 
                     <div className="space-y-2">
-                      <Label>Đơn giá *</Label>
+                      <Label>Đơn giá <span className="text-red-500">*</span></Label>
                       <Input
                         type="number"
                         min="0"

@@ -1,4 +1,12 @@
 import { useState, useMemo, useCallback } from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Search, Eye, User, UserCheck } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -347,35 +355,39 @@ const AccountManagement = () => {
             ) : (
               <div>
                 <div className="rounded-lg border overflow-hidden">
-                  <table className="w-full">
-                    <thead className="bg-slate-50 border-b">
-                      <tr>
-                        <th className="text-left py-3 px-4 font-semibold text-slate-700">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                        <TableHead className="font-semibold">
                           Email
-                        </th>
-                        <th className="text-left py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="font-semibold">
                           Vai trò
-                        </th>
-                        <th className="text-left py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="font-semibold">
                           Ngày tạo
-                        </th>
-                        <th className="text-center py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="text-center font-semibold">
                           Trạng thái
-                        </th>
-                        <th className="text-center py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="text-center font-semibold">
                           Thao tác
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {paginatedAccounts.map((account) => {
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {paginatedAccounts.map((account, index) => {
                         const roleIcon = getRoleIcon(account.role);
                         return (
-                          <tr
+                          <TableRow
                             key={account._id}
-                            className="border-b hover:bg-slate-50 transition-colors"
+                            className="hover:bg-slate-50"
                           >
-                            <td className="py-3 px-4">
+                            <TableCell className="text-slate-600">
+                              {(currentPage - 1) * pageLimit + index + 1}
+                            </TableCell>
+                            <TableCell>
                               <div className="flex items-center gap-2">
                                 <div
                                   className={`w-8 h-8 ${roleIcon.bg} rounded-lg flex items-center justify-center`}
@@ -388,19 +400,19 @@ const AccountManagement = () => {
                                   {account.email}
                                 </span>
                               </div>
-                            </td>
-                            <td className="py-3 px-4">
+                            </TableCell>
+                            <TableCell>
                               <Badge
                                 variant="outline"
                                 className={getRoleBadgeStyle(account.role)}
                               >
                                 {getRoleLabel(account.role)}
                               </Badge>
-                            </td>
-                            <td className="py-3 px-4 text-slate-600 text-sm">
+                            </TableCell>
+                            <TableCell className="text-slate-600 text-sm">
                               {formatDate(account.createdAt)}
-                            </td>
-                            <td className="py-3 px-4">
+                            </TableCell>
+                            <TableCell>
                               <div className="flex items-center justify-center gap-3">
                                 <Badge
                                   variant={
@@ -410,28 +422,37 @@ const AccountManagement = () => {
                                   }
                                   className={`${
                                     account.isActivated
-                                      ? "bg-green-100 text-green-800 border-green-200"
-                                      : "bg-gray-100 text-gray-600 border-gray-200"
+                                      ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+                                      : "bg-slate-100 text-slate-600 border-slate-200"
                                   } font-medium`}
                                 >
                                   {account.isActivated
-                                    ? "Hoạt động"
+                                    ? "Đang hoạt động"
                                     : "Vô hiệu hóa"}
                                 </Badge>
                               </div>
-                            </td>
-                            <td className="py-3 px-4">
+                            </TableCell>
+                            <TableCell>
                               <div className="flex items-center justify-center gap-2">
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="h-8 w-8"
-                                  onClick={() =>
-                                    handleOpenAccountDetail(account)
-                                  }
-                                >
-                                  <Eye className="w-4 h-4 text-blue-600" />
-                                </Button>
+                                <TooltipProvider>
+                                  <Tooltip>
+                                    <TooltipTrigger asChild>
+                                      <Button
+                                          variant="ghost"
+                                          size="sm"
+                                          className="h-8 w-8 p-0"
+                                          onClick={() =>
+                                            handleOpenAccountDetail(account)
+                                          }
+                                        >
+                                          <Eye className="h-4 w-4 text-blue-600" />
+                                        </Button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                      <p>Xem chi tiết</p>
+                                    </TooltipContent>
+                                  </Tooltip>
+                                </TooltipProvider>
                                 <TooltipProvider>
                                   <Tooltip>
                                     <TooltipTrigger asChild>
@@ -456,12 +477,12 @@ const AccountManagement = () => {
                                   </Tooltip>
                                 </TooltipProvider>
                               </div>
-                            </td>
-                          </tr>
+                            </TableCell>
+                          </TableRow>
                         );
                       })}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
 
                 <div className="flex items-center justify-between pt-4">

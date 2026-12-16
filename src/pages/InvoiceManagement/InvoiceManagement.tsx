@@ -638,38 +638,22 @@ const InvoiceManagement = () => {
       <Card>
         <CardHeader className="flex items-center justify-between">
           <CardTitle className="text-lg">Danh sách hóa đơn</CardTitle>
-          <div className="flex items-center gap-2">
-            <Select
-              value={String(pageLimit)}
-              onValueChange={(v) => setPageLimit(Number(v))}
-            >
-              <SelectTrigger className="w-[120px]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="10">10 / trang</SelectItem>
-                <SelectItem value="20">20 / trang</SelectItem>
-                <SelectItem value="50">50 / trang</SelectItem>
-                <SelectItem value="100">100 / trang</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border overflow-hidden">
+          <div className="rounded-lg border overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[40px]">#</TableHead>
-                  <TableHead>Số hóa đơn</TableHead>
-                  <TableHead>Loại hóa đơn</TableHead>
-                  <TableHead>Người thuê</TableHead>
-                  <TableHead>Tòa nhà</TableHead>
-                  <TableHead>Phòng</TableHead>
-                  <TableHead>Kỳ</TableHead>
-                  <TableHead>Tổng tiền</TableHead>
-                  <TableHead>Trạng thái</TableHead>
-                  <TableHead className="text-center">Hành động</TableHead>
+                <TableRow className="bg-slate-50">
+                  <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                  <TableHead className="font-semibold">Số hóa đơn</TableHead>
+                  <TableHead className="font-semibold">Loại hóa đơn</TableHead>
+                  <TableHead className="font-semibold">Người thuê</TableHead>
+                  <TableHead className="font-semibold">Tòa nhà</TableHead>
+                  <TableHead className="font-semibold">Phòng</TableHead>
+                  <TableHead className="font-semibold">Kỳ</TableHead>
+                  <TableHead className="font-semibold">Tổng tiền</TableHead>
+                  <TableHead className="font-semibold">Trạng thái</TableHead>
+                  <TableHead className="text-center font-semibold">Hành động</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -693,7 +677,7 @@ const InvoiceManagement = () => {
                   </TableRow>
                 ) : (
                   invoicesData.data.map((invoice, idx) => (
-                    <TableRow key={invoice._id}>
+                    <TableRow key={invoice._id} className="hover:bg-slate-50">
                       <TableCell>
                         {(currentPage - 1) * pageLimit + idx + 1}
                       </TableCell>
@@ -742,7 +726,8 @@ const InvoiceManagement = () => {
                               <TooltipTrigger asChild>
                                 <Button
                                   variant="ghost"
-                                  size="icon"
+                                  size="sm"
+                                  className="h-8 w-8 p-0"
                                   onClick={() =>
                                     handleOpenDetailSheet(invoice._id)
                                   }
@@ -764,15 +749,16 @@ const InvoiceManagement = () => {
                                     <Tooltip>
                                       <TooltipTrigger asChild>
                                         <Button
-                                          variant="outline"
-                                          size="icon"
+                                          variant="ghost"
+                                          size="sm"
+                                          className="h-8 w-8 p-0"
                                           onClick={() => {
                                             setUpdatingInvoiceId(invoice._id);
                                             setIsUpdateDialogOpen(true);
                                           }}
                                           disabled={isUpdating}
                                         >
-                                          <Edit className="h-4 w-4 text-green-600" />
+                                          <Edit className="h-4 w-4 text-amber-600" />
                                         </Button>
                                       </TooltipTrigger>
                                       <TooltipContent>
@@ -788,7 +774,7 @@ const InvoiceManagement = () => {
                                       <Tooltip>
                                         <TooltipTrigger asChild>
                                           <Button
-                                            variant="outline"
+                                            variant="ghost"
                                             size="icon"
                                             onClick={() => {
                                               setReplacingInvoiceId(invoice._id);
@@ -808,14 +794,14 @@ const InvoiceManagement = () => {
                                       <Tooltip>
                                         <TooltipTrigger asChild>
                                           <Button
-                                            variant="outline"
+                                            variant="ghost"
                                             size="icon"
                                             onClick={() =>
                                               handleOpenPayDialog(invoice._id)
                                             }
                                             disabled={isPaying}
                                           >
-                                            <CreditCard className="h-4 w-4" />
+                                            <CreditCard className="h-4 w-4 text-blue-600" />
                                           </Button>
                                         </TooltipTrigger>
                                         <TooltipContent>
@@ -962,14 +948,23 @@ const InvoiceManagement = () => {
                                         <Tooltip>
                                           <TooltipTrigger asChild>
                                             <PopoverTrigger asChild>
-                                              <Button
-                                                variant="outline"
-                                                size="icon"
-                                                disabled={isDeleting}
-                                                className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                                              >
-                                                <Trash2 className="h-4 w-4" />
-                                              </Button>
+                                              <TooltipProvider>
+                                                <Tooltip>
+                                                  <TooltipTrigger asChild>
+                                                    <Button
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        disabled={isDeleting}
+                                                        className="h-8 w-8 p-0"
+                                                      >
+                                                        <Trash2 className="h-4 w-4 text-red-600" />
+                                                      </Button>
+                                                  </TooltipTrigger>
+                                                  <TooltipContent>
+                                                    <p>Xóa</p>
+                                                  </TooltipContent>
+                                                </Tooltip>
+                                              </TooltipProvider>
                                             </PopoverTrigger>
                                           </TooltipTrigger>
                                           <TooltipContent>
@@ -1049,7 +1044,7 @@ const InvoiceManagement = () => {
 
           {/* Pagination */}
           <div className="flex items-center justify-between pt-4">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-slate-600">
               Hiển thị{" "}
               <span className="font-medium">
                 {totalItems === 0 ? 0 : (currentPage - 1) * pageLimit + 1}
@@ -1059,20 +1054,51 @@ const InvoiceManagement = () => {
                 {Math.min(currentPage * pageLimit, totalItems)}
               </span>{" "}
               trong tổng số <span className="font-medium">{totalItems}</span>{" "}
-              bản ghi
+              hóa đơn
             </p>
             <div className="flex items-center gap-2">
+              <Select
+                value={String(pageLimit)}
+                onValueChange={(v) => setPageLimit(Number(v))}
+              >
+                <SelectTrigger className="w-[130px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="10">10 hóa đơn</SelectItem>
+                  <SelectItem value="20">20 hóa đơn</SelectItem>
+                  <SelectItem value="50">50 hóa đơn</SelectItem>
+                  <SelectItem value="100">100 hóa đơn</SelectItem>
+                </SelectContent>
+              </Select>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage <= 1 || isFetching}
               >
-                Trang trước
+                Trước
               </Button>
-              <div className="text-sm text-muted-foreground">
-                Trang {totalPages ? currentPage : 0} / {totalPages}
-              </div>
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum: number;
+                if (totalPages <= 5) pageNum = i + 1;
+                else if (currentPage <= 3) pageNum = i + 1;
+                else if (currentPage >= totalPages - 2)
+                  pageNum = totalPages - 4 + i;
+                else pageNum = currentPage - 2 + i;
+                return (
+                  <Button
+                    key={pageNum}
+                    variant={currentPage === pageNum ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setCurrentPage(pageNum)}
+                    disabled={isFetching}
+                    className="w-9"
+                  >
+                    {pageNum}
+                  </Button>
+                );
+              })}
               <Button
                 variant="outline"
                 size="sm"
@@ -1085,7 +1111,7 @@ const InvoiceManagement = () => {
                   totalPages === 0 || currentPage >= totalPages || isFetching
                 }
               >
-                Trang sau
+                Sau
               </Button>
             </div>
           </div>

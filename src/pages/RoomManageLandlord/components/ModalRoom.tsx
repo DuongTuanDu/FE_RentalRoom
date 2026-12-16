@@ -4,8 +4,7 @@ import * as z from "zod";
 import { useEffect, useState } from "react";
 import {
   Dialog,
-  DialogContent,
-  DialogDescription,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -189,25 +188,9 @@ export const ModalRoom = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="flex items-center gap-3">
-            <div
-              className={`p-2.5 ${
-                isEditMode ? "bg-amber-500" : "bg-black"
-              } rounded-lg`}
-            >
-              <DoorOpen className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <DialogTitle className="text-xl font-bold">
-                {isEditMode ? "Cập nhật phòng" : "Thêm phòng mới"}
-              </DialogTitle>
-              <DialogDescription className="text-sm">
-                {isEditMode
-                  ? "Chỉnh sửa thông tin phòng"
-                  : "Điền thông tin để thêm phòng vào hệ thống"}
-              </DialogDescription>
-            </div>
-          </div>
+          <DialogTitle className="text-xl font-bold">
+          {isEditMode ? "Cập nhật phòng" : "Thêm phòng mới"}
+        </DialogTitle>
         </DialogHeader>
 
         <Form {...form}>

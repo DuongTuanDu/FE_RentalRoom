@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
   Dialog,
-  DialogContent,
-  DialogDescription,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -216,12 +215,7 @@ export const ModalBuildingFurniture = ({
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Cập nhật Nội Thất Tòa Nhà" : "Thêm Nội Thất Cho Tòa Nhà"}
-          </DialogTitle>
-          <DialogDescription>
-            {isEdit
-              ? "Cập nhật thông tin nội thất cho tòa nhà"
-              : "Chọn và cấu hình nội thất cho tòa nhà"}
-          </DialogDescription>
+          </DialogTitle>
         </DialogHeader>
 
         {isEdit ? (

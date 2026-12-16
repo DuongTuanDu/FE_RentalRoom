@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
 import { useGetMaintenancesQuery } from "@/services/maintenance/maintenance.service";
-import { Wrench, Search, Eye, Edit2, Loader2 } from "lucide-react";
+import { Wrench, Search, Eye, Edit, Loader2 } from "lucide-react";
 import _ from "lodash";
 import {
   Table,
@@ -232,6 +232,7 @@ const MaintenanceManagement = () => {
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
                         <TableHead className="font-semibold">Tiêu đề</TableHead>
                         <TableHead className="font-semibold">Phòng</TableHead>
                         <TableHead className="font-semibold">
@@ -255,11 +256,12 @@ const MaintenanceManagement = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {data.data.map((maintenance) => (
+                      {data.data.map((maintenance, index) => (
                         <TableRow
                           key={maintenance._id}
                           className="hover:bg-slate-50"
                         >
+                          <TableCell className="text-slate-600">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
                           <TableCell className="font-medium">
                             <div className="flex items-center gap-2">
                               {maintenance.title}
@@ -304,13 +306,13 @@ const MaintenanceManagement = () => {
                                   <TooltipTrigger asChild>
                                     <Button
                                       variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
                                       onClick={() =>
                                         handleOpenDetailSheet(maintenance)
                                       }
                                     >
-                                      <Eye className="w-4 h-4 text-blue-600" />
+                                      <Eye className="h-4 w-4 text-blue-600" />
                                     </Button>
                                   </TooltipTrigger>
                                   <TooltipContent>
@@ -324,13 +326,13 @@ const MaintenanceManagement = () => {
                                     <TooltipTrigger asChild>
                                       <Button
                                         variant="ghost"
-                                        size="icon"
-                                        className="h-8 w-8"
+                                        size="sm"
+                                        className="h-8 w-8 p-0"
                                         onClick={() =>
                                           handleOpenUpdateDialog(maintenance)
                                         }
                                       >
-                                        <Edit2 className="w-4 h-4 text-orange-600" />
+                                        <Edit className="h-4 w-4 text-amber-600" />
                                       </Button>
                                     </TooltipTrigger>
                                     <TooltipContent>

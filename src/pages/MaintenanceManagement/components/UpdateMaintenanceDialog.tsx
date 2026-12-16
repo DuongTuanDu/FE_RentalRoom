@@ -137,7 +137,7 @@ export const UpdateMaintenanceDialog = ({
               name="status"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Trạng thái *</FormLabel>
+                  <FormLabel>Trạng thái <span className="text-red-500">*</span></FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
@@ -164,7 +164,7 @@ export const UpdateMaintenanceDialog = ({
               name="repairCost"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Chi phí sửa chữa *</FormLabel>
+                  <FormLabel>Chi phí sửa chữa <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input
                       type="number"

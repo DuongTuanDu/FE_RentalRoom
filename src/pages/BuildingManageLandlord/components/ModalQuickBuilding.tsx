@@ -2,7 +2,6 @@ import { useForm } from "react-hook-form";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -27,7 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Building2, Zap } from "lucide-react";
+import {  } from "lucide-react";
 
 // Type definition
 interface QuickBuildingFormData {
@@ -106,15 +105,11 @@ const ModalQuickBuilding = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-amber-600" />
+          <DialogTitle>
             Thiết lập nhanh tòa nhà
           </DialogTitle>
-          <DialogDescription>
-            Tạo tòa nhà với các tầng và phòng tự động theo cấu hình
-          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -126,7 +121,6 @@ const ModalQuickBuilding = ({
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Building2 className="w-5 h-5 text-blue-600" />
                   Thông tin tòa nhà
                 </CardTitle>
               </CardHeader>
@@ -137,7 +131,7 @@ const ModalQuickBuilding = ({
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Tên tòa nhà *</FormLabel>
+                        <FormLabel>Tên tòa nhà <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
                           <Input placeholder="Nhập tên tòa nhà" {...field} />
                         </FormControl>
@@ -150,7 +144,7 @@ const ModalQuickBuilding = ({
                     name="address"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Địa chỉ *</FormLabel>
+                        <FormLabel>Địa chỉ <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
                           <Input placeholder="Nhập địa chỉ" {...field} />
                         </FormControl>
@@ -174,25 +168,11 @@ const ModalQuickBuilding = ({
                     name="eIndexType"
                     render={() => (
                       <FormItem>
-                        <FormLabel>Hình thức tính điện *</FormLabel>
-                        <Select
-                          // luôn cố định Theo số (kWh)
-                          value="byNumber"
-                          onValueChange={() => {}}
-                          disabled
-                        >
-                          <FormControl>
-                            <SelectTrigger className="cursor-not-allowed">
-                              <SelectValue placeholder="Chọn hình thức" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="byNumber">
-                              Theo số (kWh)
-                            </SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
+                        <FormLabel>Hình thức tính điện <span className="text-red-500">*</span></FormLabel>
+                        {/* luôn cố định Theo số (kWh) */}
+                        <div className="flex h-9 items-center rounded-md border bg-muted/50 px-3 text-sm text-muted-foreground">
+                          Theo số (kWh)
+                        </div>
                       </FormItem>
                     )}
                   />
@@ -201,7 +181,7 @@ const ModalQuickBuilding = ({
                     name="ePrice"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Đơn giá điện *</FormLabel>
+                        <FormLabel>Đơn giá điện <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
                           <Input
                             type="number"
@@ -222,13 +202,13 @@ const ModalQuickBuilding = ({
                     name="wIndexType"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Hình thức tính nước *</FormLabel>
+                        <FormLabel>Hình thức tính nước <span className="text-red-500">*</span></FormLabel>
                         <Select
                           value={field.value}
                           onValueChange={field.onChange}
                         >
                           <FormControl>
-                            <SelectTrigger>
+                            <SelectTrigger className="w-full">
                               <SelectValue placeholder="Chọn hình thức" />
                             </SelectTrigger>
                           </FormControl>
@@ -248,7 +228,7 @@ const ModalQuickBuilding = ({
                     name="wPrice"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Đơn giá nước *</FormLabel>
+                        <FormLabel>Đơn giá nước <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
                           <Input
                             type="number"
@@ -270,51 +250,48 @@ const ModalQuickBuilding = ({
               <CardHeader>
                 <CardTitle className="text-lg">Cấu hình tầng</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                  <FormField
-                    control={form.control as any}
-                    name="floors.count"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Số tầng *</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            min="1"
-                            placeholder="Số tầng"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control as any}
-                    name="floors.startLevel"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Tầng bắt đầu (chữ số đầu) *</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            min="0"
-                            placeholder="VD: 1 (cho phòng 121, 122...)"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormDescription>
-                          Chữ số đầu tiên tầng
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+              <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control as any}
+                  name="floors.count"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Số tầng <span className="text-red-500">*</span></FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          min="1"
+                          placeholder="Số tầng"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control as any}
+                  name="floors.startLevel"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Tầng bắt đầu (chữ số đầu) <span className="text-red-500">*</span></FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          min="0"
+                          placeholder="VD: 1 (cho phòng 121, 122...)"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <FormField
                   control={form.control as any}
                   name="floors.description"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="md:col-span-2">
                       <FormLabel>Mô tả tầng</FormLabel>
                       <FormControl>
                         <Textarea
@@ -335,47 +312,46 @@ const ModalQuickBuilding = ({
                 <CardTitle className="text-lg">Cấu hình phòng</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                  <FormField
-                    control={form.control as any}
-                    name="rooms.perFloor"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Số phòng mỗi tầng *</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            min="1"
-                            placeholder="Số phòng mỗi tầng"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control as any}
-                    name="rooms.seqStart"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Số thứ tự bắt đầu (chữ số giữa) *</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            min="0"
-                            placeholder="VD: 2 (cho phòng 121, 122...)"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormDescription>
-                          Chữ số thứ 2 trong số phòng. Ví dụ: phòng 121 thì nhập
-                          2, phòng 201 thì nhập 0. Số cuối sẽ tự tăng (1, 2,
-                          3...)
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                <FormField
+                  control={form.control as any}
+                  name="rooms.perFloor"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Số phòng mỗi tầng <span className="text-red-500">*</span></FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          min="1"
+                          placeholder="Số phòng mỗi tầng"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control as any}
+                  name="rooms.seqStart"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Số thứ tự bắt đầu (chữ số giữa) <span className="text-red-500">*</span></FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          min="0"
+                          placeholder="VD: 2 (cho phòng 121, 122...)"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormDescription>
+                        Chữ số thứ 2 trong số phòng. Ví dụ: phòng 121 thì nhập
+                        2, phòng 201 thì nhập 0. Số cuối sẽ tự tăng (1, 2, 3...)
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 <Separator />
 
@@ -389,7 +365,7 @@ const ModalQuickBuilding = ({
                       name="rooms.defaults.area"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Diện tích (m²) *</FormLabel>
+                          <FormLabel>Diện tích (m²) <span className="text-red-500">*</span></FormLabel>
                           <FormControl>
                             <Input
                               type="number"
@@ -407,7 +383,7 @@ const ModalQuickBuilding = ({
                       name="rooms.defaults.price"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Giá thuê (VNĐ) *</FormLabel>
+                          <FormLabel>Giá thuê (VNĐ) <span className="text-red-500">*</span></FormLabel>
                           <FormControl>
                             <Input
                               type="number"
@@ -428,7 +404,7 @@ const ModalQuickBuilding = ({
                       name="rooms.defaults.maxTenants"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Số người tối đa *</FormLabel>
+                          <FormLabel>Số người tối đa <span className="text-red-500">*</span></FormLabel>
                           <FormControl>
                             <Input
                               type="number"

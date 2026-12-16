@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -127,9 +126,6 @@ export const WasherModal = ({
               ? "Chỉnh sửa thiết bị giặt sấy"
               : "Thêm thiết bị giặt sấy"}
           </DialogTitle>
-          <DialogDescription>
-            Quản lý thiết bị máy giặt / máy sấy tại từng tầng.
-          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -142,7 +138,7 @@ export const WasherModal = ({
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Tên thiết bị *</FormLabel>
+                  <FormLabel>Tên thiết bị <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -159,7 +155,7 @@ export const WasherModal = ({
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Loại thiết bị *</FormLabel>
+                  <FormLabel>Loại thiết bị <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Select value={field.value} onValueChange={field.onChange}>
                       <SelectTrigger className="w-full">
@@ -181,7 +177,7 @@ export const WasherModal = ({
               name="tuyaDeviceId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Tuya Device ID *</FormLabel>
+                  <FormLabel>Tuya Device ID <span className="text-red-500">*</span></FormLabel>
                   <FormControl>
                     <Input
                       {...field}

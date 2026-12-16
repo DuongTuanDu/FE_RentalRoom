@@ -5,7 +5,6 @@ import { useEffect } from "react";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -119,25 +118,9 @@ const ModalBuilding = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto !bg-white dark:!bg-slate-900">
         <DialogHeader>
-          <div className="flex items-center gap-3">
-            <div
-              className={`p-2.5 ${
-                isEditMode ? "bg-amber-500" : "bg-blue-500"
-              } rounded-lg`}
-            >
-              <Building2 className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <DialogTitle className="text-xl font-bold">
-                {isEditMode ? "Cập nhật tòa nhà" : "Thêm tòa nhà mới"}
-              </DialogTitle>
-              <DialogDescription className="text-sm">
-                {isEditMode
-                  ? "Chỉnh sửa thông tin tòa nhà"
-                  : "Điền thông tin chi tiết để thêm tòa nhà vào hệ thống"}
-              </DialogDescription>
-            </div>
-          </div>
+          <DialogTitle className="text-xl font-bold">
+            {isEditMode ? "Cập nhật tòa nhà" : "Thêm tòa nhà mới"}
+          </DialogTitle>
         </DialogHeader>
 
         <Form {...form}>

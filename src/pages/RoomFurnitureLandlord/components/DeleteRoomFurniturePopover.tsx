@@ -6,6 +6,12 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type { IFurnitureRoom } from "@/types/room-furniture";
 
 interface DeleteRoomFurniturePopoverProps {
@@ -36,11 +42,20 @@ export const DeleteRoomFurniturePopover = ({
 
   return (
     <Popover open={internalOpen} onOpenChange={handleOpenChange}>
-      <PopoverTrigger asChild>
-        <Button variant="ghost" size="sm">
-          <Trash2 className="h-4 w-4" />
-        </Button>
-      </PopoverTrigger>
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                <Trash2 className="h-4 w-4 text-red-600" />
+              </Button>
+            </PopoverTrigger>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Xóa</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
       <PopoverContent className="w-80" align="end">
         <div className="space-y-4">
           <div className="space-y-2">

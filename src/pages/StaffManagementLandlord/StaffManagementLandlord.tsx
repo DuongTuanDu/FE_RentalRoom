@@ -1,4 +1,12 @@
 // StaffManagementLandlord.tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { useState, useMemo, useCallback } from "react";
 import {
   Search,
@@ -6,7 +14,6 @@ import {
   Eye,
   Users,
   Shield,
-  MoreVertical,
   Settings,
 } from "lucide-react";
 import _ from "lodash";
@@ -14,13 +21,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -309,44 +316,41 @@ const StaffManagementLandlord = () => {
             ) : (
               <div>
                 <div className="rounded-lg border overflow-hidden">
-                  <table className="w-full">
-                    <thead className="bg-slate-50 border-b">
-                      <tr>
-                        <th className="text-left py-3 px-4 font-semibold text-slate-700">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-slate-50">
+                        <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                        <TableHead className="font-semibold">
                           Người quản lý
-                        </th>
-                        <th className="text-left py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="font-semibold">
                           Liên hệ
-                        </th>
-                        <th className="text-left py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="font-semibold">
                           Tòa nhà
-                        </th>
-                        <th className="text-left py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="font-semibold">
                           Ngày tạo
-                        </th>
-                        <th className="text-center py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="text-center font-semibold">
                           Trạng thái
-                        </th>
-                        <th className="text-center py-3 px-4 font-semibold text-slate-700">
+                        </TableHead>
+                        <TableHead className="text-center font-semibold">
                           Thao tác
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {paginatedStaff.map((staff) => (
-                        <tr
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {paginatedStaff.map((staff, index) => (
+                        <TableRow
                           key={staff._id}
-                          className="border-b hover:bg-slate-50 transition-colors"
+                          className="hover:bg-slate-50"
                         >
-                          <td className="py-4 px-4">
+                          <TableCell className="text-slate-600">
+                            {(currentPage - 1) * pageLimit + index + 1}
+                          </TableCell>
+                          <TableCell>
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                                <span className="text-white font-semibold text-sm">
-                                  {staff.accountId.userInfo.fullName
-                                    .charAt(0)
-                                    .toUpperCase()}
-                                </span>
-                              </div>
                               <div>
                                 <p className="font-medium text-slate-900">
                                   {staff.accountId.userInfo.fullName}
@@ -356,13 +360,13 @@ const StaffManagementLandlord = () => {
                                 </p>
                               </div>
                             </div>
-                          </td>
-                          <td className="py-4 px-4">
+                          </TableCell>
+                          <TableCell>
                             <p className="text-sm text-slate-600">
                               {staff.accountId.userInfo.phoneNumber}
                             </p>
-                          </td>
-                          <td className="py-4 px-4">
+                          </TableCell>
+                          <TableCell>
                             {staff.assignedBuildings.length > 0 ? (
                               <div className="flex flex-col gap-1">
                                 {staff.assignedBuildings
@@ -390,11 +394,11 @@ const StaffManagementLandlord = () => {
                                 Chưa phân công
                               </span>
                             )}
-                          </td>
-                          <td className="py-4 px-4 text-slate-600 text-sm">
+                          </TableCell>
+                          <TableCell className="text-slate-600 text-sm">
                             {formatDate(staff.createdAt)}
-                          </td>
-                          <td className="py-4 px-4">
+                          </TableCell>
+                          <TableCell>
                             <div className="flex justify-center">
                               <Badge
                                 variant={
@@ -409,62 +413,69 @@ const StaffManagementLandlord = () => {
                                 } font-medium`}
                               >
                                 {staff.accountId.isActivated
-                                  ? "Hoạt động"
+                                  ? "Đang hoạt động"
                                   : "Vô hiệu hóa"}
                               </Badge>
                             </div>
-                          </td>
-                          <td className="py-4 px-4">
+                          </TableCell>
+                          <TableCell>
                             <div className="flex items-center justify-center gap-2">
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-8 w-8 hover:bg-blue-50"
-                                onClick={() => handleOpenDetailModal(staff)}
-                              >
-                                <Eye className="w-4 h-4 text-blue-600" />
-                              </Button>
-                              <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                  <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="h-8 w-8 hover:bg-slate-100"
-                                  >
-                                    <MoreVertical className="w-4 h-4 text-slate-600" />
-                                  </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                  <DropdownMenuItem
-                                    onClick={() =>
-                                      handleOpenEditPermissionsModal(staff)
-                                    }
-                                  >
-                                    <Settings className="!w-8 h-4" />
-                                    Phân quyền
-                                  </DropdownMenuItem>
-                                  <DropdownMenuItem
-                                    onClick={() =>
-                                      handleOpenActivatedModal(staff)
-                                    }
-                                    disabled={isUpdatingStatus}
-                                  >
-                                    <Switch
-                                      checked={staff.accountId.isActivated}
-                                      className="data-[state=checked]:bg-green-600"
-                                    />
-                                    {staff.accountId.isActivated
-                                      ? "Vô hiệu hóa"
-                                      : "Kích hoạt"}
-                                  </DropdownMenuItem>
-                                </DropdownMenuContent>
-                              </DropdownMenu>
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <div className="flex items-center">
+                                      <Switch
+                                        checked={staff.accountId.isActivated}
+                                        onCheckedChange={() => handleOpenActivatedModal(staff)}
+                                        disabled={isUpdatingStatus}
+                                      />
+                                    </div>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>
+                                      {staff.accountId.isActivated
+                                        ? "Click để vô hiệu hóa quản lý"
+                                        : "Click để kích hoạt quản lý"}
+                                    </p>
+                                  </TooltipContent>
+                                </Tooltip>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                      onClick={() => handleOpenDetailModal(staff)}
+                                    >
+                                      <Eye className="h-4 w-4 text-blue-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Xem chi tiết</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                      onClick={() => handleOpenEditPermissionsModal(staff)}
+                                    >
+                                      <Settings className="h-4 w-4 text-amber-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Phân quyền</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                             </div>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
 
                 <div className="flex items-center justify-between pt-4">

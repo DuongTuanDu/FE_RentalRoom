@@ -9,6 +9,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
@@ -174,23 +180,24 @@ const FurnitureManageLandlord = () => {
             <div className="rounded-lg border overflow-hidden">
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>Tên nội thất</TableHead>
+                  <TableRow className="bg-slate-50">
+                    <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                    <TableHead className="font-semibold">Tên nội thất</TableHead>
 
-                    <TableHead>Giá</TableHead>
+                    <TableHead className="font-semibold">Giá</TableHead>
 
-                    <TableHead>Mô tả</TableHead>
-                    <TableHead>Trạng thái</TableHead>
-                    <TableHead>Ngày tạo</TableHead>
-                    <TableHead className="text-right">Thao tác</TableHead>
+                    <TableHead className="font-semibold">Mô tả</TableHead>
+                    <TableHead className="font-semibold">Trạng thái</TableHead>
+                    <TableHead className="font-semibold">Ngày tạo</TableHead>
+                    <TableHead className="text-center font-semibold">Thao tác</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {data.map((furniture: IFurniture) => (
-                    <TableRow key={furniture._id}>
+                  {data.map((furniture: IFurniture, index: number) => (
+                    <TableRow key={furniture._id} className="hover:bg-slate-50">
+                      <TableCell className="text-slate-600">{index + 1}</TableCell>
                       <TableCell className="font-medium">
-                        <div className="flex items-center gap-2">
-                          <Sofa className="h-4 w-4 text-muted-foreground" />
+                        <div>
                           {furniture.name}
                         </div>
                       </TableCell>
@@ -199,47 +206,67 @@ const FurnitureManageLandlord = () => {
                         {furniture.price ? formatPrice(furniture.price) : "—"}
                       </TableCell>
 
-                      <TableCell className="max-w-[200px] truncate">
+                      <TableCell className="max-w-[200px] truncate text-slate-600">
                         {furniture.description || "—"}
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant="outline"
-                          className={
-                            furniture.status === "active"
-                              ? "bg-green-50 text-green-700 border-green-200"
-                              : "bg-gray-50 text-gray-700 border-gray-200"
+                          variant={
+                            furniture.status === "active" ? "default" : "secondary"
                           }
+                          className={`${
+                            furniture.status === "active"
+                              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+                              : "bg-slate-100 text-slate-600 border-slate-200"
+                          } font-medium`}
                         >
                           {furniture.status === "active"
                             ? "Đang hoạt động"
                             : "Ngừng hoạt động"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-sm">
+                      <TableCell className="text-slate-600 text-sm">
                         {formatDate(furniture.createdAt)}
                       </TableCell>
                       <TableCell>
-                        <div className="flex justify-end gap-2">
+                        <div className="flex items-center justify-center gap-2">
                           <Permission permission="furniture:edit">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-8 w-8 p-0"
-                              onClick={() => handleOpenEditModal(furniture)}
-                            >
-                              <Edit className="h-4 w-4 text-amber-600" />
-                            </Button>
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0"
+                                    onClick={() => handleOpenEditModal(furniture)}
+                                  >
+                                    <Edit className="h-4 w-4 text-amber-600" />
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Chỉnh sửa</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                           </Permission>
                           <Permission permission="furniture:delete">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="h-8 w-8 p-0"
-                              onClick={() => handleOpenDeleteDialog(furniture)}
-                            >
-                              <Trash2 className="h-4 w-4 text-red-600" />
-                            </Button>
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0"
+                                    onClick={() => handleOpenDeleteDialog(furniture)}
+                                  >
+                                    <Trash2 className="h-4 w-4 text-red-600" />
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Xóa</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
                           </Permission>
                         </div>
                       </TableCell>

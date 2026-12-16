@@ -538,7 +538,7 @@ export const GenerateInvoiceDialog = ({
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead className="w-[40px]">#</TableHead>
+                          <TableHead className="w-[60px]">STT</TableHead>
                           <TableHead>Tên dịch vụ</TableHead>
                           <TableHead>Mô tả</TableHead>
                           <TableHead>Loại tính phí</TableHead>
@@ -916,7 +916,7 @@ export const GenerateInvoiceDialog = ({
 
                   <div className="grid grid-cols-3 gap-3">
                     <div className="space-y-2">
-                      <Label>Số lượng *</Label>
+                      <Label>Số lượng <span className="text-red-500">*</span></Label>
                       <Input
                         type="number"
                         min="0"
@@ -934,7 +934,7 @@ export const GenerateInvoiceDialog = ({
                     </div>
 
                     <div className="space-y-2">
-                      <Label>Đơn giá *</Label>
+                      <Label>Đơn giá <span className="text-red-500">*</span></Label>
                       <Input
                         type="number"
                         min="0"

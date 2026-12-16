@@ -49,6 +49,12 @@ import { toast } from "sonner";
 import type { IRegulation, IRegulationRequest } from "@/types/regulation";
 import { RegulationActionsGuide } from "./components/RegulationActionsGuide";
 import Permission from "@/layouts/Permission";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const RegulationManageLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
@@ -84,7 +90,7 @@ const RegulationManageLandlord = () => {
   const { data: regulationsData, isLoading: isRegulationsLoading } =
     useGetRegulationsQuery(
       { buildingId: selectedBuildingId },
-      { skip: !selectedBuildingId }
+      { skip: !selectedBuildingId },
     );
 
   // Mutations
@@ -100,7 +106,7 @@ const RegulationManageLandlord = () => {
   const paginatedRegulations =
     regulationsData?.slice(
       (currentPage - 1) * pageLimit,
-      currentPage * pageLimit
+      currentPage * pageLimit,
     ) || [];
 
   // Handlers
@@ -142,7 +148,7 @@ const RegulationManageLandlord = () => {
       toast.error(
         editingRegulation
           ? "Cập nhật quy định thất bại!"
-          : "Thêm quy định mới thất bại!"
+          : "Thêm quy định mới thất bại!",
       );
       console.error(error);
     }
@@ -246,24 +252,32 @@ const RegulationManageLandlord = () => {
               <div className="rounded-lg border overflow-hidden">
                 <Table>
                   <TableHeader>
-                    <TableRow>
-                      <TableHead>Tiêu đề</TableHead>
-                      <TableHead>Trạng thái</TableHead>
-                      <TableHead>Hiệu lực từ</TableHead>
-                      <TableHead>Ngày tạo</TableHead>
-                      <TableHead className="text-right">Thao tác</TableHead>
+                    <TableRow className="bg-slate-50">
+                      <TableHead className="w-[60px] font-semibold">STT</TableHead>
+                      <TableHead className="font-semibold">Tiêu đề</TableHead>
+                      <TableHead className="font-semibold">
+                        Trạng thái
+                      </TableHead>
+                      <TableHead className="font-semibold">
+                        Hiệu lực từ
+                      </TableHead>
+                      <TableHead className="font-semibold">Ngày tạo</TableHead>
+                      <TableHead className="text-center font-semibold">
+                        Thao tác
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {paginatedRegulations.map((regulation) => (
-                      <TableRow key={regulation._id}>
+                    {paginatedRegulations.map((regulation, index) => (
+                      <TableRow
+                        key={regulation._id}
+                        className="hover:bg-slate-50"
+                      >
+                        <TableCell className="text-slate-600">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
                         <TableCell className="font-medium">
-                          <div className="flex items-center gap-2">
-                            <FileText className="h-4 w-4 text-muted-foreground" />
-                            <div className="min-w-0 flex-1">
-                              <div className="font-medium truncate">
-                                {regulation.title}
-                              </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-medium truncate">
+                              {regulation.title}
                             </div>
                           </div>
                         </TableCell>
@@ -276,47 +290,77 @@ const RegulationManageLandlord = () => {
                             {STATUS_LABELS[regulation.status]}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-sm">
+                        <TableCell className="text-slate-600 text-sm">
                           <div className="flex items-center gap-1">
                             <Calendar className="h-3 w-3 text-muted-foreground" />
                             {formatDate(regulation.effectiveFrom)}
                           </div>
                         </TableCell>
-                        <TableCell className="text-sm">
+                        <TableCell className="text-slate-600 text-sm">
                           {formatDate(regulation.createdAt)}
                         </TableCell>
                         <TableCell>
-                          <div className="flex justify-end gap-2">
+                          <div className="flex items-center justify-center gap-2">
                             <RegulationDetailSheet regulation={regulation}>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="h-8 w-8 p-0"
-                              >
-                                <Eye className="h-4 w-4 text-blue-600" />
-                              </Button>
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                    >
+                                      <Eye className="h-4 w-4 text-blue-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Xem chi tiết</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                             </RegulationDetailSheet>
                             <Permission permission="regulation:edit">
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="h-8 w-8 p-0"
-                                  onClick={() => handleOpenEditModal(regulation)}
-                                >
-                                  <Edit className="h-4 w-4 text-amber-600" />
-                                </Button>
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                      onClick={() =>
+                                        handleOpenEditModal(regulation)
+                                      }
+                                    >
+                                      <Edit className="h-4 w-4 text-amber-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Chỉnh sửa</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                             </Permission>
                             <Permission permission="regulation:delete">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="h-8 w-8 p-0"
-                                onClick={() => handleOpenDeleteDialog(regulation)}
-                              >
-                                <Trash2 className="h-4 w-4 text-red-600" />
-                              </Button>
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0"
+                                      onClick={() =>
+                                        handleOpenDeleteDialog(regulation)
+                                      }
+                                    >
+                                      <Trash2 className="h-4 w-4 text-red-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Xóa</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                             </Permission>
-
                           </div>
                         </TableCell>
                       </TableRow>
@@ -326,99 +370,94 @@ const RegulationManageLandlord = () => {
               </div>
 
               {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-between pt-4">
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm text-muted-foreground">
-                      Hiển thị{" "}
-                      <span className="font-medium">
-                        {(currentPage - 1) * pageLimit + 1}
-                      </span>{" "}
-                      đến{" "}
-                      <span className="font-medium">
-                        {Math.min(
-                          currentPage * pageLimit,
-                          regulationsData?.length || 0
-                        )}
-                      </span>{" "}
-                      trong tổng số{" "}
-                      <span className="font-medium">
-                        {regulationsData?.length || 0}
-                      </span>{" "}
-                      quy định
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Select
-                      value={pageLimit.toString()}
-                      onValueChange={(value) => {
-                        setPageLimit(Number(value));
-                        setCurrentPage(1);
-                      }}
-                    >
-                      <SelectTrigger className="w-[130px]">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="10">10 quy định</SelectItem>
-                        <SelectItem value="20">20 quy định</SelectItem>
-                        <SelectItem value="50">50 quy định</SelectItem>
-                        <SelectItem value="100">100 quy định</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.max(1, prev - 1))
-                      }
-                      disabled={currentPage === 1}
-                    >
-                      Trước
-                    </Button>
-                    <div className="flex items-center gap-1">
-                      {Array.from(
-                        { length: Math.min(5, totalPages) },
-                        (_, i) => {
-                          let pageNum;
-                          if (totalPages <= 5) {
-                            pageNum = i + 1;
-                          } else if (currentPage <= 3) {
-                            pageNum = i + 1;
-                          } else if (currentPage >= totalPages - 2) {
-                            pageNum = totalPages - 4 + i;
-                          } else {
-                            pageNum = currentPage - 2 + i;
-                          }
-                          return (
-                            <Button
-                              key={pageNum}
-                              variant={
-                                currentPage === pageNum ? "default" : "outline"
-                              }
-                              size="sm"
-                              onClick={() => setCurrentPage(pageNum)}
-                              className="w-9"
-                            >
-                              {pageNum}
-                            </Button>
-                          );
-                        }
+              <div className="flex items-center justify-between pt-4">
+                <div className="flex items-center gap-2">
+                  <p className="text-sm text-slate-600">
+                    Hiển thị{" "}
+                    <span className="font-medium">
+                      {(currentPage - 1) * pageLimit + 1}
+                    </span>{" "}
+                    đến{" "}
+                    <span className="font-medium">
+                      {Math.min(
+                        currentPage * pageLimit,
+                        regulationsData?.length || 0,
                       )}
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.min(totalPages, prev + 1))
-                      }
-                      disabled={currentPage === totalPages}
-                    >
-                      Sau
-                    </Button>
-                  </div>
+                    </span>{" "}
+                    trong tổng số{" "}
+                    <span className="font-medium">
+                      {regulationsData?.length || 0}
+                    </span>{" "}
+                    quy định
+                  </p>
                 </div>
-              )}
+                <div className="flex items-center gap-2">
+                  <Select
+                    value={pageLimit.toString()}
+                    onValueChange={(value) => {
+                      setPageLimit(Number(value));
+                      setCurrentPage(1);
+                    }}
+                  >
+                    <SelectTrigger className="w-[130px]">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="10">10 quy định</SelectItem>
+                      <SelectItem value="20">20 quy định</SelectItem>
+                      <SelectItem value="50">50 quy định</SelectItem>
+                      <SelectItem value="100">100 quy định</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setCurrentPage((prev) => Math.max(1, prev - 1))
+                    }
+                    disabled={currentPage === 1}
+                  >
+                    Trước
+                  </Button>
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                      let pageNum;
+                      if (totalPages <= 5) {
+                        pageNum = i + 1;
+                      } else if (currentPage <= 3) {
+                        pageNum = i + 1;
+                      } else if (currentPage >= totalPages - 2) {
+                        pageNum = totalPages - 4 + i;
+                      } else {
+                        pageNum = currentPage - 2 + i;
+                      }
+                      return (
+                        <Button
+                          key={pageNum}
+                          variant={
+                            currentPage === pageNum ? "default" : "outline"
+                          }
+                          size="sm"
+                          onClick={() => setCurrentPage(pageNum)}
+                          className="w-9"
+                        >
+                          {pageNum}
+                        </Button>
+                      );
+                    })}
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setCurrentPage((prev) => Math.min(totalPages, prev + 1))
+                    }
+                    disabled={currentPage === totalPages}
+                  >
+                    Sau
+                  </Button>
+                </div>
+              </div>
             </div>
           )}
         </CardContent>

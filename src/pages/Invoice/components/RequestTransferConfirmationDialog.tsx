@@ -356,7 +356,7 @@ export const RequestTransferConfirmationDialog = ({
 
           {/* Proof Image Upload */}
           <div className="space-y-2">
-            <Label htmlFor="proofImage">Ảnh chứng từ chuyển khoản *</Label>
+            <Label htmlFor="proofImage">Ảnh chứng từ chuyển khoản <span className="text-red-500">*</span></Label>
             <div className="space-y-2">
               {proofImagePreview ? (
                 <div className="relative">

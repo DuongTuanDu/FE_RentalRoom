@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogContent,
-  DialogDescription,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -135,10 +134,7 @@ export const ModalQuickFloor = ({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle>Thiết lập nhanh tầng</DialogTitle>
-          <DialogDescription>
-            Tạo nhiều tầng cùng lúc với cấu hình đơn giản
-          </DialogDescription>
+          <DialogTitle>Thiết lập nhanh tầng</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">

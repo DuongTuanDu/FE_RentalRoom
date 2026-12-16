@@ -180,6 +180,7 @@ export const ContractTable = ({
               <Table>
                 <TableHeader>
                   <TableRow className="bg-slate-50">
+                    <TableHead className="w-[60px] font-semibold">STT</TableHead>
                     <TableHead className="font-semibold">
                       Số hợp đồng
                     </TableHead>
@@ -200,11 +201,14 @@ export const ContractTable = ({
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {data.items.map((contract) => (
+                  {data.items.map((contract, index) => (
                     <TableRow
                       key={contract._id}
                       className="hover:bg-slate-50"
                     >
+                      <TableCell className="text-slate-600">
+                        {(currentPage - 1) * pageLimit + index + 1}
+                      </TableCell>
                       <TableCell className="text-slate-600 font-medium">
                         {contract.contract?.no || "—"}
                       </TableCell>

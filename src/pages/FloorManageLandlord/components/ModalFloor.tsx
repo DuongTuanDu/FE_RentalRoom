@@ -2,8 +2,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import {
   Dialog,
-  DialogContent,
-  DialogDescription,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -83,12 +82,7 @@ export const ModalFloor = ({
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Cập nhật Tầng" : "Thêm Tầng Mới"}
-          </DialogTitle>
-          <DialogDescription>
-            {isEdit
-              ? "Cập nhật thông tin tầng trong tòa nhà"
-              : "Thêm tầng mới vào tòa nhà"}
-          </DialogDescription>
+          </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">

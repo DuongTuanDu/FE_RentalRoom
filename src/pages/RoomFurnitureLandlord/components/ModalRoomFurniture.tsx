@@ -157,7 +157,7 @@ export const ModalRoomFurniture = ({
           <div className="grid grid-cols-2 gap-4">
             {/* Room Selection */}
             <div className="space-y-2">
-              <Label htmlFor="roomId">Phòng *</Label>
+              <Label htmlFor="roomId">Phòng <span className="text-red-500">*</span></Label>
               <RoomSelectCombobox
                 value={watchedRoomId}
                 onValueChange={(value) => setValue("roomId", value)}
@@ -171,7 +171,7 @@ export const ModalRoomFurniture = ({
 
             {/* Furniture Selection */}
             <div className="space-y-2">
-              <Label htmlFor="furnitureId">Nội thất *</Label>
+              <Label htmlFor="furnitureId">Nội thất <span className="text-red-500">*</span></Label>
               <Select
                 value={watchedFurnitureId}
                 onValueChange={(value) => setValue("furnitureId", value)}
@@ -213,7 +213,7 @@ export const ModalRoomFurniture = ({
 
           {/* Quantity */}
           <div className="space-y-2">
-            <Label htmlFor="quantity">Số lượng *</Label>
+            <Label htmlFor="quantity">Số lượng <span className="text-red-500">*</span></Label>
             <Input
               id="quantity"
               type="number"
@@ -228,7 +228,7 @@ export const ModalRoomFurniture = ({
 
           {/* Condition */}
           <div className="space-y-2">
-            <Label htmlFor="condition">Tình trạng *</Label>
+            <Label htmlFor="condition">Tình trạng <span className="text-red-500">*</span></Label>
             <Select
               value={watch("condition")}
               onValueChange={(value) => setValue("condition", value as any)}

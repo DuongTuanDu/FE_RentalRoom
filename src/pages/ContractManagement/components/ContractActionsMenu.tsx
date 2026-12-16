@@ -89,11 +89,11 @@ export const ContractActionsMenu = ({
           <TooltipTrigger asChild>
             <Button
               variant="ghost"
-              size="icon"
-              className="h-8 w-8"
+              size="sm"
+              className="h-8 w-8 p-0"
               onClick={() => onViewDetail(contractId)}
             >
-              <Eye className="w-4 h-4 text-blue-600" />
+              <Eye className="h-4 w-4 text-blue-600" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
