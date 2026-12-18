@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useFormatDate } from "@/hooks/useFormatDate";
 import type { IContract } from "@/types/contract";
+import TableLoading from "@/components/TableLoading";
 
 interface RenewalRequestsTableProps {
   data: { items: IContract[]; total: number } | undefined;
@@ -87,9 +88,7 @@ export const RenewalRequestsTable = ({
   return (
     <>
       {isLoading ? (
-        <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-        </div>
+        <TableLoading />
       ) : error ? (
         <div className="text-center py-12">
           <p className="text-red-600 font-medium">

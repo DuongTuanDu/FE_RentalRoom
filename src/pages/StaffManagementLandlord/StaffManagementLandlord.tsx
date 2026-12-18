@@ -46,6 +46,7 @@ import ModalStaffDetail from "./components/ModalStaffDetail";
 import ModalCreateStaffAccount from "./components/CreateStaffAccount";
 import ModalEditStaffPermissions from "./components/ModalEditStaffPermissions";
 import { StaffActionsGuide } from "./components/StaffActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const StaffManagementLandlord = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -298,9 +299,7 @@ const StaffManagementLandlord = () => {
           </CardHeader>
           <CardContent>
             {isLoading || isFetching ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-              </div>
+              <TableLoading />
             ) : paginatedStaff.length === 0 ? (
               <div className="text-center py-12">
                 <Users className="w-16 h-16 text-slate-300 mx-auto mb-4" />

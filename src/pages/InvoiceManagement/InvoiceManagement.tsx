@@ -85,6 +85,7 @@ import { ReplaceInvoiceDialog } from "./components/ReplaceInvoiceDialog";
 import _ from "lodash";
 import { InvoiceActionsGuide } from "./components/InvoiceActionsGuide";
 import { useNavigate } from "react-router-dom";
+import TableLoading from "@/components/TableLoading";
 
 const InvoiceManagement = () => {
   const formatPrice = useFormatPrice();
@@ -661,10 +662,8 @@ const InvoiceManagement = () => {
                   <TableRow>
                     <TableCell
                       colSpan={12}
-                      className="text-center py-8 text-muted-foreground"
-                    >
-                      Đang tải...
-                    </TableCell>
+                      className="p-0"
+                    ><TableLoading /></TableCell>
                   </TableRow>
                 ) : !invoicesData || invoicesData.data.length === 0 ? (
                   <TableRow>

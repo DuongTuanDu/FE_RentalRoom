@@ -57,6 +57,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import TableLoading from "@/components/TableLoading";
 
 const NotificationManagement = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -228,9 +229,7 @@ const NotificationManagement = () => {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" />
-              </div>
+              <TableLoading />
             ) : error ? (
               <div className="text-center py-12 text-red-600">
                 Có lỗi xảy ra khi tải dữ liệu

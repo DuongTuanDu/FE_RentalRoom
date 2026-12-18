@@ -4,7 +4,6 @@ import {
   DoorOpen,
   FileText,
   Building2,
-  Loader2,
   TrendingUp,
   Calendar,
 } from "lucide-react";
@@ -15,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -105,17 +105,6 @@ const DashboardLandlord = () => {
     }));
   }, [activityRes]);
 
-  if (isOverviewLoading) {
-    return (
-      <div className="flex h-[50vh] items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-primary" />
-          <p className="text-sm text-muted-foreground">Đang tải dữ liệu...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="mx-auto space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -145,6 +134,7 @@ const DashboardLandlord = () => {
               <Select
                 value={selectedBuildingId}
                 onValueChange={setSelectedBuildingId}
+                disabled={isOverviewLoading}
               >
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Chọn tòa nhà" />
@@ -181,9 +171,13 @@ const DashboardLandlord = () => {
                   Phòng đang thuê
                 </p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-bold text-slate-900">
-                    {overviewStats?.stats.totalRoomsRented || 0}
-                  </span>
+                  {isOverviewLoading ? (
+                    <Skeleton className="h-9 w-16" />
+                  ) : (
+                    <span className="text-3xl font-bold text-slate-900">
+                      {overviewStats?.stats.totalRoomsRented || 0}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-1 text-xs text-green-600 font-medium">
                   <TrendingUp className="h-3 w-3" />
@@ -206,9 +200,13 @@ const DashboardLandlord = () => {
                   Phòng trống
                 </p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-bold text-orange-600">
-                    {overviewStats?.stats.totalRoomsAvailable || 0}
-                  </span>
+                  {isOverviewLoading ? (
+                    <Skeleton className="h-9 w-16" />
+                  ) : (
+                    <span className="text-3xl font-bold text-orange-600">
+                      {overviewStats?.stats.totalRoomsAvailable || 0}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-1 text-xs text-orange-600 font-medium">
                   <span>Cần tìm khách thuê</span>
@@ -230,9 +228,13 @@ const DashboardLandlord = () => {
                   Tổng cư dân
                 </p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-bold text-indigo-600">
-                    {overviewStats?.stats.totalPeople || 0}
-                  </span>
+                  {isOverviewLoading ? (
+                    <Skeleton className="h-9 w-16" />
+                  ) : (
+                    <span className="text-3xl font-bold text-indigo-600">
+                      {overviewStats?.stats.totalPeople || 0}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-1 text-xs text-indigo-600 font-medium">
                   <Users className="h-3 w-3" />
@@ -255,9 +257,13 @@ const DashboardLandlord = () => {
                   Hợp đồng hiệu lực
                 </p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-bold text-green-600">
-                    {overviewStats?.stats.activeContracts || 0}
-                  </span>
+                  {isOverviewLoading ? (
+                    <Skeleton className="h-9 w-16" />
+                  ) : (
+                    <span className="text-3xl font-bold text-green-600">
+                      {overviewStats?.stats.activeContracts || 0}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-1 text-xs text-green-600 font-medium">
                   <TrendingUp className="h-3 w-3" />
@@ -287,12 +293,8 @@ const DashboardLandlord = () => {
         </CardHeader>
         <CardContent className="pl-0">
           {isActivityLoading ? (
-            <div className="flex h-[400px] flex-col items-center justify-center gap-4">
-              <div className="relative">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                <div className="absolute inset-0 animate-ping rounded-full bg-primary/20"></div>
-              </div>
-              <p className="text-sm text-slate-500">Đang tải biểu đồ...</p>
+            <div className="h-[400px] w-full pl-6 pr-4">
+              <Skeleton className="h-full w-full" />
             </div>
           ) : (
             <div className="h-[400px] w-full pr-4">

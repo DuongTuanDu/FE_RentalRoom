@@ -52,6 +52,7 @@ import { RequestExtendDialog } from "./components/RequestExtendDialog";
 import { RequestTerminateDialog } from "./components/RequestTerminateDialog";
 import { TenantActionsGuide } from "./components/TenantActionsGuide";
 import { VerifyIdentityDialog } from "./components/VerifyIdentityDialog";
+import TableLoading from "@/components/TableLoading";
 
 const Contract = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -310,9 +311,7 @@ const Contract = () => {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-              </div>
+              <TableLoading />
             ) : error ? (
               <div className="text-center py-12">
                 <p className="text-red-600 font-medium">

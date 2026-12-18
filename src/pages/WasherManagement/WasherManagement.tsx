@@ -44,6 +44,7 @@ import type { IWasherItem, ILaundryDeviceRequest } from "@/types/laundry";
 import { WasherModal } from "./components/WasherModal";
 import { DeleteLaundryPopover } from "./components/DeleteLaundryPopover";
 import { LaundryActionsGuide } from "./components/LaundryActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const LaundryManagement = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
@@ -342,9 +343,7 @@ const LaundryManagement = () => {
           </CardHeader>
           <CardContent>
             {isLoadingLaundryDevices ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Đang tải danh sách thiết bị...
-              </div>
+              <TableLoading />
             ) : laundryDevices.length === 0 ? (
               <div className="text-center py-12 space-y-4">
                 <WashingMachine className="h-12 w-12 mx-auto text-muted-foreground/50" />

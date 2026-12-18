@@ -36,6 +36,7 @@ import AlertInactiveAccount from "./components/AlertInactiveAccount";
 import AccountDetailModal from "./components/ModalAccountDetail";
 import _ from "lodash";
 import { AccountActionsGuide } from "./components/AccountActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const AccountManagement = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -337,9 +338,7 @@ const AccountManagement = () => {
           </CardHeader>
           <CardContent>
             {isLoading || isFetching ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-              </div>
+              <TableLoading />
             ) : paginatedAccounts.length === 0 ? (
               <div className="text-center py-12">
                 <User className="w-16 h-16 text-slate-300 mx-auto mb-4" />
