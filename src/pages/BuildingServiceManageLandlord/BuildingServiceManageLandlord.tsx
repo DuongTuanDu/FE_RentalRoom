@@ -39,6 +39,7 @@ import { DeleteBuildingServicePopup } from "./components/DeleteBuildingServicePo
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import Permission from "@/layouts/Permission";
 import { BuildingServiceActionsGuide } from "./components/BuildingServiceActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const BuildingServiceManageLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
@@ -299,10 +300,7 @@ const BuildingServiceManageLandlord = () => {
               Vui lòng chọn tòa nhà để xem dịch vụ
             </div>
           ) : isLoading ? (
-            <div className="text-center py-8">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-              <p className="mt-2 text-muted-foreground">Đang tải...</p>
-            </div>
+            <TableLoading />
           ) : (services || []).filter(
               (service) => includeDeleted || !service.isDeleted
             ).length === 0 ? (

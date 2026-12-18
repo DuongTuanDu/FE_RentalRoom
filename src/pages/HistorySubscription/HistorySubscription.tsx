@@ -60,6 +60,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import moment from 'moment';
 import type { ISubscription } from "@/types/package-subscription";
+import TableLoading from "@/components/TableLoading";
 
 export const HistorySubscription = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -237,9 +238,7 @@ export const HistorySubscription = () => {
 
           <CardContent>
             {isLoading ? (
-              <div className="flex items-center justify-center py-16">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              </div>
+              <TableLoading />
             ) : filteredSubscriptions.length === 0 ? (
               <div className="text-center py-16 space-y-4">
                 <Package className="h-16 w-16 mx-auto text-muted-foreground/40" />

@@ -55,6 +55,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import TableLoading from "@/components/TableLoading";
 const BuildingFurnitureLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -299,9 +300,7 @@ const BuildingFurnitureLandlord = () => {
               </p>
             </div>
           ) : isLoading ? (
-            <div className="flex items-center justify-center py-12">
-              <Spinner />
-            </div>
+            <TableLoading />
           ) : !data || data.length === 0 ? (
             <div className="text-center py-12 space-y-3">
               <Building2 className="h-12 w-12 mx-auto text-muted-foreground/50" />

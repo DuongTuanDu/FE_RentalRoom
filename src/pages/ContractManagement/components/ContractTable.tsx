@@ -20,6 +20,7 @@ import {
 import { useFormatDate } from "@/hooks/useFormatDate";
 import type { IContract, IContractStatus } from "@/types/contract";
 import { ContractActionsMenu } from "./ContractActionsMenu";
+import TableLoading from "@/components/TableLoading";
 
 interface ContractTableProps {
   data: { items: IContract[]; total: number } | undefined;
@@ -152,9 +153,7 @@ export const ContractTable = ({
       </CardHeader>
       <CardContent>
         {isLoading ? (
-          <div className="flex items-center justify-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-          </div>
+          <TableLoading />
         ) : error ? (
           <div className="text-center py-12">
             <p className="text-red-600 font-medium">

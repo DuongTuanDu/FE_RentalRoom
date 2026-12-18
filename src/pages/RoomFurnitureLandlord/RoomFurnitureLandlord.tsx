@@ -42,6 +42,7 @@ import type {
   IFurnitureRoomRequest,
 } from "@/types/room-furniture";
 import { RoomFurnitureActionsGuide } from "./components/RoomFurnitureActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const CONDITION_LABELS = {
   good: "Tốt",
@@ -218,10 +219,7 @@ const RoomFurnitureLandlord = () => {
         </CardHeader>
         <CardContent>
           {isLoading || isFetching ? (
-            <div className="flex items-center justify-center py-8">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-              <span className="ml-2 text-muted-foreground">Đang tải...</span>
-            </div>
+            <TableLoading />
           ) : !Array.isArray(filteredRoomFurnitures) ||
             filteredRoomFurnitures.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">

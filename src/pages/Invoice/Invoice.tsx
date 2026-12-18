@@ -59,6 +59,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import TableLoading from "@/components/TableLoading";
 
 const Invoice = () => {
   const formatDate = useFormatDate();
@@ -565,13 +566,8 @@ const Invoice = () => {
                     <TableRow>
                       <TableCell
                         colSpan={10}
-                        className="text-center py-8 text-muted-foreground"
-                      >
-                        <div className="flex items-center justify-center gap-2">
-                          <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
-                          Đang tải...
-                        </div>
-                      </TableCell>
+                        className="p-0"
+                      ><TableLoading /></TableCell>
                     </TableRow>
                   ) : !invoicesData || invoicesData.items.length === 0 ? (
                     <TableRow>

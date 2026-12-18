@@ -40,6 +40,7 @@ import { CreateEditContractTemplateModal } from "./components/CreateEditContract
 import { DeleteContractTemplateDialog } from "./components/DeleteContractTemplateDialog";
 import { Spinner } from "@/components/ui/spinner";
 import { ContractTemplateActionsGuide } from "./components/ContractTemplateActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const ContractTemplateManagement = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
@@ -219,9 +220,7 @@ const ContractTemplateManagement = () => {
               <TableBody>
                 {isLoading || isFetching ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center py-8">
-                      <Spinner />
-                    </TableCell>
+                    <TableCell colSpan={6} className="p-0"><TableLoading /></TableCell>
                   </TableRow>
                 ) : (filteredTemplates ?? []).length === 0 ? (
                   <TableRow>

@@ -48,6 +48,7 @@ import type { IPost } from "@/types/post";
 import { useNavigate } from "react-router-dom";
 import { PostActionsGuide } from "./components/PostActionsGuide";
 import Permission from "@/layouts/Permission";
+import TableLoading from "@/components/TableLoading";
 
 const PostManageLandlord = () => {
   const [searchInput, setSearchInput] = useState("");
@@ -295,9 +296,7 @@ const PostManageLandlord = () => {
       {/* Posts Cards */}
       <div>
         {isLoading ? (
-          <div className="flex justify-center py-8">
-            <Spinner />
-          </div>
+          <TableLoading />
         ) : filteredPosts.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             <FileText className="h-12 w-12 mx-auto mb-2" />

@@ -39,6 +39,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
+import TableLoading from "@/components/TableLoading";
 
 const ServiceManageLandlord = () => {
   const formatPrice = useFormatPrice();
@@ -164,9 +165,7 @@ const ServiceManageLandlord = () => {
         </div>
 
         {isLoading ? (
-          <div className="flex items-center justify-center py-20">
-            <Spinner className="h-8 w-8" />
-          </div>
+          <TableLoading />
         ) : !data?.data || data.data.length === 0 ? (
           <Card className="max-w-md mx-auto">
             <CardContent className="text-center py-20 space-y-3">

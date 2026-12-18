@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import type { IPackage as PackageType } from "@/types/package-services";
 import type { CreatePackageRequest } from "@/services/package-services/package-services.service";
 import { ServicePackageActionsGuide } from "./components/ServicePackageActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const ServiceManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -122,9 +123,7 @@ const ServiceManagement = () => {
 
       {/* Packages Grid */}
       {isLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <Spinner />
-        </div>
+        <TableLoading />
       ) : !data?.data || data.data.length === 0 ? (
         <Card>
           <CardContent className="text-center py-20 space-y-3">
