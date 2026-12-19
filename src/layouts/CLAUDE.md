@@ -8,11 +8,11 @@ Khung giao diện (shell) bọc các page qua `<Outlet />`. Gắn ở `routes/in
 | --- | --- | --- |
 | `LayoutUser.tsx` | `header/Header` + `<Outlet/>` + `footer/Footer` + `ScrollToTop` (content có `mt-16` do header cố định) | Trang chủ, `/posts`, resident |
 | `LayoutAboutUs.tsx` | Khung trống + `ScrollToTop`, không header/footer | `/auth/*`, `/about-us` |
-| `LayoutLandlord.tsx` | `SidebarProvider` + `SiderLandlord` + header (toggle theme, `NotificationDropdown`, nút "Gói Dịch Vụ" → `/landlord/package-services`) + footer | `/landlord/*` |
+| `LayoutLandlord.tsx` | `SidebarProvider` + `SiderLandlord` + header (toggle theme, nút bóng đèn "Xem hướng dẫn" mở `components/onboarding/OnboardingModal`, `NotificationDropdown`, nút "Gói Dịch Vụ" → `/landlord/package-services`) + footer. Hướng dẫn tự mở 1 lần/phiên (sessionStorage `rental_onboarding_shown`) trừ khi localStorage `rental_onboarding_hide` = `true` | `/landlord/*` |
 | `LayoutAdmin.tsx` | Như trên với `SiderAdmin`; ô tìm kiếm ở header chỉ là UI (chưa có logic), không có thông báo | `/admin/*` |
 | `SiderLandlord.tsx` | Menu landlord/staff (nhóm + submenu), đăng xuất → `performLogout()`; `filterMenuItems` lọc menu theo cờ `staffAccess` khi role = staff | LayoutLandlord |
 | `SiderAdmin.tsx` | Menu admin (path hardcode `/admin/...`), đăng xuất → `performLogout()` | LayoutAdmin |
-| `SidebarSubmenuPopover.tsx` | Popover submenu khi sidebar thu gọn (`useSubmenuPopoverGroup`) | SiderLandlord |
+| `SidebarSubmenuPopover.tsx` | Popover submenu khi sidebar thu gọn (`useSubmenuPopoverGroup`); icon cha tự `isActive` khi có mục con đang active | SiderLandlord |
 | `NotificationDropdown.tsx` | Chuông thông báo, dùng `hooks/useNotification` (realtime do `middleware/socket.middleware.ts` cập nhật cache) | LayoutLandlord |
 | `Permission.tsx` | `<Permission permission="module:action">`: landlord luôn thấy; staff xem `staffPermissions.includes(key)`; role khác ẩn | Nút/khối trong page landlord |
 | `header/Header.tsx` | Header trang public/resident: menu, thông báo, user menu, đăng xuất `performLogout()` | LayoutUser |

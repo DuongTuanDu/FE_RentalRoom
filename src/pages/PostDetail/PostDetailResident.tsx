@@ -18,8 +18,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-import { Spinner } from "@/components/ui/spinner";
-
 import {
   MapPin,
   Calendar,
@@ -30,8 +28,6 @@ import {
   DoorOpen,
   ShieldCheck,
   Info,
-  Share2,
-  Heart,
   Star,
   Wifi,
   User,
@@ -57,6 +53,7 @@ import BookingAppointment from "./components/BookingAppointment";
 import { BuildingDetailModal } from "../DetailBuilding/components/DetailBuildingComponent";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
+import TableLoading from "@/components/TableLoading";
 
 const PostDetailResident = () => {
   const navigate = useNavigate();
@@ -89,7 +86,7 @@ const PostDetailResident = () => {
   const { data: ratingData } = useGetBuildingRatingsQuery(
     { buildingId: buildingId!, limit: 1 },
 
-    { skip: !buildingId }
+    { skip: !buildingId },
   );
 
   const ratings = ratingData?.data?.ratings || [];
@@ -102,7 +99,7 @@ const PostDetailResident = () => {
     if (!post?.rooms) return [];
 
     return post.rooms.filter(
-      (room: any) => room.status === "available" || room.isSoonAvailable
+      (room: any) => room.status === "available" || room.isSoonAvailable,
     );
   }, [post?.rooms]);
 
@@ -121,7 +118,7 @@ const PostDetailResident = () => {
           <Card className="lg:col-span-2">
             <CardContent className="p-0">
               <div className="w-full aspect-[16/9] bg-muted flex items-center justify-center">
-                <Spinner />
+                <TableLoading />
               </div>
             </CardContent>
           </Card>
@@ -294,7 +291,7 @@ const PostDetailResident = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Mô tả chi tiết</CardTitle>
+          <CardTitle className="text-lg">Mô tả chi tiết</CardTitle>
         </CardHeader>
 
         <CardContent>
@@ -312,11 +309,7 @@ const PostDetailResident = () => {
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Building2 className="h-6 w-6 text-primary" />
-
-              <CardTitle>Thông tin tòa nhà</CardTitle>
-            </div>
+            <CardTitle className="text-lg">Thông tin tòa nhà</CardTitle>
 
             {buildingId && userId && (
               <Button
@@ -330,8 +323,6 @@ const PostDetailResident = () => {
               </Button>
             )}
           </div>
-
-          <CardDescription>Xem thông tin và đánh giá từ cư dân</CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-6">
@@ -390,12 +381,12 @@ const PostDetailResident = () => {
                       {building.eIndexType === "included"
                         ? "Đã bao gồm"
                         : building.ePrice
-                        ? `${formatPrice(building.ePrice)} ₫/${
-                            building.eIndexType === "byNumber"
-                              ? "kWh"
-                              : "người/tháng"
-                          }`
-                        : "Chưa cập nhật"}
+                          ? `${formatPrice(building.ePrice)} ₫/${
+                              building.eIndexType === "byNumber"
+                                ? "kWh"
+                                : "người/tháng"
+                            }`
+                          : "Chưa cập nhật"}
                     </p>
                   </div>
                 </div>
@@ -410,12 +401,12 @@ const PostDetailResident = () => {
                       {building.wIndexType === "included"
                         ? "Đã bao gồm"
                         : building.wPrice
-                        ? `${formatPrice(building.wPrice)} ₫/${
-                            building.wIndexType === "byNumber"
-                              ? "m³"
-                              : "người/tháng"
-                          }`
-                        : "Chưa cập nhật"}
+                          ? `${formatPrice(building.wPrice)} ₫/${
+                              building.wIndexType === "byNumber"
+                                ? "m³"
+                                : "người/tháng"
+                            }`
+                          : "Chưa cập nhật"}
                     </p>
                   </div>
                 </div>
@@ -429,8 +420,7 @@ const PostDetailResident = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <DoorOpen className="h-5 w-5" />
+          <CardTitle className="text-lg">
             Phòng đang trống ({visibleRooms.length || 0})
           </CardTitle>
         </CardHeader>

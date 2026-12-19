@@ -132,7 +132,7 @@ const Header = () => {
             {/* <div className="hidden md:block">
               <LanguageSelector isScrolled={isScrolled} />
             </div> */}
-            <NotificationDropdown />
+            <NotificationDropdown isScrolled={isScrolled} />
 
             {isAuthenticated ? (
               <div className="hidden md:flex">
@@ -226,8 +226,8 @@ const Header = () => {
                 variant="ghost"
                 className={`hidden md:flex px-4 py-2 rounded-lg font-medium transition-all duration-300 cursor-pointer ${
                   isScrolled
-                    ? "text-blue-600 hover:bg-blue-100"
-                    : "text-white hover:bg-white/20"
+                    ? "text-teal-600 hover:text-teal-600 hover:bg-teal-50"
+                    : "text-white hover:text-white hover:bg-white/20"
                 }`}
               >
                 Đăng nhập

@@ -5,11 +5,10 @@ import {
   useGetScheduleByBuildingQuery,
   useDeleteScheduleMutation,
 } from "@/services/landlord-schedule/landlord-schedule.service";
-import { Calendar, Clock, Plus, Trash2, Save, X } from "lucide-react";
+import { Calendar, Clock, Plus, Trash2, Save, X, MoveRight } from "lucide-react";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -42,6 +41,7 @@ import type {
 } from "@/types/landlord-schedule";
 import { BuildingSelectCombobox } from "../FloorManageLandlord/components/BuildingSelectCombobox";
 import { ScheduleActionsGuide } from "./ScheduleActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const DAYS_OF_WEEK = [
   { value: 1, label: "Thứ 2" },
@@ -291,7 +291,6 @@ const LandlordScheduleManagement = () => {
                             </span>
                             {slot?.isAvailable && (
                               <div className="flex items-center gap-2">
-                                <Clock className="w-4 h-4 text-slate-400" />
                                 <Input
                                   type="time"
                                   value={slot.startTime || "08:00"}
@@ -304,7 +303,7 @@ const LandlordScheduleManagement = () => {
                                   }
                                   className="w-32"
                                 />
-                                <span className="text-slate-400">đến</span>
+                                <MoveRight className="h-4 w-4 text-slate-400" />
                                 <Input
                                   type="time"
                                   value={slot.endTime || "17:00"}
@@ -430,14 +429,14 @@ const LandlordScheduleManagement = () => {
                 </Card>
               </div>
             </div>
-            <div className="flex justify-center mt-6 gap-2">
+            <div className="flex justify-end mt-6 gap-2">
               <Button
                 size="lg"
                 onClick={handleSaveSchedule}
                 disabled={isSaving}
               >
                 <Save className="w-5 h-5 mr-2" />
-                {isSaving ? "Đang lưu..." : "Lưu lịch"}
+                {isSaving ? <TableLoading /> : "Lưu lịch"}
               </Button>
               <Button
                 variant="destructive"

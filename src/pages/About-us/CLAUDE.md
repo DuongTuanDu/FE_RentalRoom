@@ -10,8 +10,7 @@ Trang giới thiệu nền tảng (public, tĩnh, không gọi API). Route `/abo
 | `components/HeroSection.tsx` | Banner đầu trang; nút `useNavigate` về `config.homePath` |
 | `components/StatsSection.tsx` | Số liệu thống kê (mảng `stats` hardcode) |
 | `components/WhyChoose.tsx` | Lý do chọn (mảng `reasons` hardcode) |
-| `components/Testimonials.tsx` | Đánh giá khách hàng (mảng `testimonials` hardcode), dùng `Marquee` |
-| `components/Marquee.tsx` | Hiệu ứng chạy ngang, chỉ `Testimonials` import |
+| `components/Testimonials.tsx` | Đánh giá khách hàng (mảng `testimonials` hardcode), chạy ngang 2 hàng bằng thư viện `react-fast-marquee` (hàng 2 `direction="right"`) |
 
 ## Lưu ý
 

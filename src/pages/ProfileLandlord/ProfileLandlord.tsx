@@ -186,7 +186,7 @@ const   ProfileLandlord = () => {
   if (!userInfo) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 p-8 flex items-center justify-center">
-        <div className="text-gray-600">Đang tải...</div>
+        <div className="text-muted-foreground">Đang tải...</div>
       </div>
     );
   }
@@ -195,10 +195,10 @@ const   ProfileLandlord = () => {
     <div className="min-h-screen p-6 md:p-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
-        <Card className="shadow-xl border-0 bg-white/90 backdrop-blur">
+        <Card className="shadow-xl border-0 bg-card/90 backdrop-blur">
           <CardContent className="p-8">
             <div className="flex flex-col md:flex-row items-start gap-8">
-              <Avatar className="h-28 w-28 border-4 border-blue-100">
+              <Avatar className="h-28 w-28 border-4 border-blue-100 dark:border-blue-500/30">
                 <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-3xl font-bold text-white">
                   {fullName.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase() || "??"}
                 </AvatarFallback>
@@ -241,7 +241,7 @@ const   ProfileLandlord = () => {
                     {userInfo.isActivated ? "Đã kích hoạt" : "Chưa kích hoạt"}
                   </Badge>
                 </div>
-                <div className="flex flex-wrap gap-4 text-gray-600">
+                <div className="flex flex-wrap gap-4 text-muted-foreground">
                   <div className="flex items-center gap-2"><Mail className="w-4 h-4" /> {userInfo.email}</div>
                   <div className="flex items-center gap-2"><User className="w-4 h-4" /> {userInfo.role}</div>
                 </div>
@@ -267,7 +267,6 @@ const   ProfileLandlord = () => {
           <Card  className="mb-4">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <User className="w-5 h-5 text-blue-600" />
                 Thông tin cá nhân
               </CardTitle>
             </CardHeader>
@@ -283,7 +282,7 @@ const   ProfileLandlord = () => {
               <div className="space-y-2">
                 <Label>Giới tính</Label>
                 <Select value={gender} onValueChange={setGender}>
-                  <SelectTrigger><SelectValue placeholder="Chọn giới tính" /></SelectTrigger>
+                  <SelectTrigger className="w-full"><SelectValue placeholder="Chọn giới tính" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Nam</SelectItem>
                     <SelectItem value="female">Nữ</SelectItem>
@@ -308,7 +307,6 @@ const   ProfileLandlord = () => {
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Building className="w-5 h-5 text-purple-600" />
                   Thông tin nhận tiền chuyển khoản
                 </span>
               </CardTitle>
@@ -365,7 +363,6 @@ const   ProfileLandlord = () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <QrCode className="w-5 h-5 text-purple-600" />
               Tải lên mã QR chuyển khoản
             </DialogTitle>
           </DialogHeader>

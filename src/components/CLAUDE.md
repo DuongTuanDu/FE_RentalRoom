@@ -11,6 +11,7 @@ Component dùng chung toàn app (component riêng của 1 page nằm ở `pages/
 | `PostCard.tsx` | Thẻ bài đăng (ảnh, giá, diện tích, trạng thái; nhận `formatDate/formatPrice/onViewDetail/children`). Import `STATUS_COLORS/STATUS_LABELS` từ `pages/PostManageLandlord/const/data` (dùng ở trang public và landlord) |
 | `TableLoading.tsx` | Spinner căn giữa cho bảng đang tải, nhận `className`; dùng rất nhiều ở các page quản lý (~30 file) |
 | `ScrollToTop.tsx` | Nút cuộn lên đầu (hiện khi scroll > 300px), gắn trong `LayoutUser`/`LayoutAboutUs` |
+| `onboarding/OnboardingModal.tsx` | Modal "Xem hướng dẫn sử dụng" cho landlord/staff: danh sách bước bên trái, chi tiết + nút "Đi đến tính năng này" bên phải. Mảng `onboardingSteps` chứa nội dung/path từng bước; bước `landlordOnly` bị ẩn với staff. Màu dùng token theme-manage (`primary`, `peach`...). Thêm/bớt bước chỉ cần sửa mảng này (path phải khớp `SiderLandlord`) |
 | `animation/` | `CountUp`, `SplitText`, `TextType`: hiệu ứng cho trang chủ/about-us |
 | `language/LanguageSelector.tsx` | Select đổi ngôn ngữ vi/en qua `i18n.changeLanguage`; hiện bị comment ở `Header.tsx` nên chưa hiển thị |
 
