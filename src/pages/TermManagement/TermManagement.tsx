@@ -47,6 +47,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import TableLoading from "@/components/TableLoading";
 
 // Helper function để strip HTML tags và lấy text thuần (dùng cho tooltip)
 const stripHtmlTags = (html: string): string => {
@@ -255,10 +256,8 @@ const TermManagement = () => {
                   <TableRow>
                     <TableCell
                       colSpan={6}
-                      className="text-center py-8 text-muted-foreground"
-                    >
-                      Đang tải...
-                    </TableCell>
+                      className="p-0"
+                    ><TableLoading /></TableCell>
                   </TableRow>
                 ) : !termsData || termsData.data.length === 0 ? (
                   <TableRow>

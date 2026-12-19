@@ -55,6 +55,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import TableLoading from "@/components/TableLoading";
 
 const RegulationManageLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
@@ -239,9 +240,7 @@ const RegulationManageLandlord = () => {
         </CardHeader>
         <CardContent>
           {isRegulationsLoading ? (
-            <div className="flex items-center justify-center py-12">
-              <Spinner />
-            </div>
+            <TableLoading />
           ) : !regulationsData || regulationsData.length === 0 ? (
             <div className="text-center py-12 space-y-3">
               <Shield className="h-12 w-12 mx-auto text-muted-foreground/50" />

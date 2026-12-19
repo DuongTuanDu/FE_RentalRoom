@@ -62,6 +62,7 @@ import { toast } from "sonner";
 import type { IRoom } from "@/types/room";
 import Permission from "@/layouts/Permission";
 import { RoomActionsGuide } from "./components/RoomActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const RoomManageLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
@@ -382,9 +383,7 @@ const RoomManageLandlord = () => {
         </CardHeader>
         <CardContent>
           {isRoomsLoading ? (
-            <div className="flex items-center justify-center py-12">
-              <Spinner />
-            </div>
+            <TableLoading />
           ) : !roomsData?.data || roomsData.data.length === 0 ? (
             <div className="text-center py-12 space-y-3">
               <DoorOpen className="h-12 w-12 mx-auto text-muted-foreground/50" />

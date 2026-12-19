@@ -54,6 +54,7 @@ import {
 } from "@/components/ui/tooltip";
 import Permission from "@/layouts/Permission";
 import { FloorActionsGuide } from "./components/FloorActionsGuide";
+import TableLoading from "@/components/TableLoading";
 
 const FloorManageLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState("");
@@ -254,9 +255,7 @@ const FloorManageLandlord = () => {
           </CardHeader>
           <CardContent>
             {isFloorsLoading ? (
-              <div className="text-center py-8 text-muted-foreground">
-                Đang tải dữ liệu...
-              </div>
+              <TableLoading />
             ) : floorsData && floorsData.data.length > 0 ? (
               <>
                 <div className="rounded-lg border overflow-hidden">

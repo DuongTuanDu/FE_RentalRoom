@@ -34,6 +34,7 @@ import { UpdateMaintenanceDialog } from "./components/UpdateMaintenanceDialog";
 import { BuildingSelectCombobox } from "@/pages/FloorManageLandlord/components/BuildingSelectCombobox";
 import { MaintenanceActionsGuide } from "./components/MaintenanceActionsGuide";
 import Permission from "@/layouts/Permission";
+import TableLoading from "@/components/TableLoading";
 
 const STATUS_COLORS = {
   open: "bg-blue-100 text-blue-800",
@@ -184,19 +185,11 @@ const MaintenanceManagement = () => {
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Danh sách yêu cầu sửa chữa</CardTitle>
-              {isFetching && !isLoading && (
-                <div className="flex items-center gap-2 text-sm text-slate-500">
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Đang tải...</span>
-                </div>
-              )}
             </div>
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-600"></div>
-              </div>
+              <TableLoading />
             ) : error ? (
               <div className="text-center py-12">
                 <p className="text-red-600 font-medium">
@@ -218,16 +211,6 @@ const MaintenanceManagement = () => {
               </div>
             ) : (
               <div className="relative">
-                {isFetching && !isLoading && (
-                  <div className="absolute inset-0 bg-white/50 backdrop-blur-sm z-10 flex items-center justify-center rounded-lg">
-                    <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-lg">
-                      <Loader2 className="w-5 h-5 animate-spin text-orange-600" />
-                      <span className="text-sm font-medium text-slate-700">
-                        Đang tải dữ liệu...
-                      </span>
-                    </div>
-                  </div>
-                )}
                 <div className="rounded-lg border overflow-hidden">
                   <Table>
                     <TableHeader>

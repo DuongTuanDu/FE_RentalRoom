@@ -65,6 +65,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import TableLoading from "@/components/TableLoading";
 
 const RevenueManagement = () => {
   const formatPrice = useFormatPrice();
@@ -556,10 +557,8 @@ const RevenueManagement = () => {
                       <TableRow>
                         <TableCell
                           colSpan={9}
-                          className="text-center py-8 text-muted-foreground"
-                        >
-                          Đang tải...
-                        </TableCell>
+                          className="p-0"
+                        ><TableLoading /></TableCell>
                       </TableRow>
                     ) : !revenuesData || revenuesData.data.length === 0 ? (
                       <TableRow>

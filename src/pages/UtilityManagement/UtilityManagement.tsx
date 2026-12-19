@@ -57,6 +57,7 @@ import {
 } from "@/services/utility/utility.service";
 import { UtilityActionsGuide } from "./components/UtilityActionsGuide";
 import Permission from "@/layouts/Permission";
+import TableLoading from "@/components/TableLoading";
 
 const UtilityManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -353,9 +354,7 @@ const UtilityManagement = () => {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="flex items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
-              </div>
+              <TableLoading />
             ) : error ? (
               <div className="text-center py-12">
                 <p className="text-red-600 font-medium">
