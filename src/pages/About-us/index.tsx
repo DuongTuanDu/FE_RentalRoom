@@ -128,7 +128,7 @@ const AboutUsPage = () => {
 
   return (
     <>
-      <Header/>
+      <Header />
       <div className="pt-20 min-h-screen bg-gradient-to-br from-blue-50 via-sky-50 to-blue-100">
         {/* Hero Section */}
         <div data-aos="fade-down">
@@ -157,9 +157,9 @@ const AboutUsPage = () => {
                 data-aos="fade-right"
               >
                 Với sự đa dạng về nền tảng sẽ giúp bạn quản lý nhà trọ linh động
-                hơn, thay vì mẫu excel phức tạp hay sổ sách rờm rà. Thật tuyệt vời
-                khi nay bạn đã có thể quản lý nhà trọ của mình trên mọi thiết bị
-                bạn có.
+                hơn, thay vì mẫu excel phức tạp hay sổ sách rờm rà. Thật tuyệt
+                vời khi nay bạn đã có thể quản lý nhà trọ của mình trên mọi
+                thiết bị bạn có.
               </p>
             </div>
 
@@ -252,12 +252,13 @@ const AboutUsPage = () => {
               <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
                 Sẵn Sàng Bắt Đầu?
               </h2>
-              <p className="text-xl text-slate-600 mb-8">
-                Đăng ký ngay để trải nghiệm 30 ngày miễn phí và nhận hỗ trợ setup
-                từ đội ngũ chuyên gia
+              <p className="text-lg text-slate-600 mb-8">
+                Đăng ký ngay để trải nghiệm 30 ngày miễn phí và nhận hỗ trợ
+                setup từ đội ngũ chuyên gia
               </p>
               <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <button className="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-10 py-4 rounded-xl text-lg font-semibold hover:shadow-xl hover:shadow-blue-500/25 transition-all transform hover:scale-105 flex items-center space-x-2">
+                <button className="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-10 py-4 rounded-xl text-lg font-semibold hover:shadow-xl hover:shadow-blue-500/25 transition-all transform hover:scale-105 flex items-center space-x-2"
+                >
                   <span>Đăng Ký Ngay</span>
                   <ArrowRight className="w-5 h-5" />
                 </button>
@@ -271,9 +272,7 @@ const AboutUsPage = () => {
         </section>
       </div>
     </>
-
   );
 };
-
 
 export default AboutUsPage;

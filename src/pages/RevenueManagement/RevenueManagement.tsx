@@ -461,11 +461,6 @@ const RevenueManagement = () => {
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-lg">Dữ liệu thu chi</CardTitle>
-              <CardDescription>
-                {tableView === "list"
-                  ? "Danh sách các khoản thu chi"
-                  : "So sánh thu chi 12 tháng"}
-              </CardDescription>
             </div>
             <div className="flex items-center gap-3">
               {/* Toggle View Buttons */}
@@ -504,7 +499,7 @@ const RevenueManagement = () => {
                     setSelectedType(v)
                   }
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Chọn loại" />
                   </SelectTrigger>
                   <SelectContent>

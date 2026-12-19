@@ -13,7 +13,6 @@ import {
   Plus,
   Eye,
   Users,
-  Shield,
   Settings,
 } from "lucide-react";
 import _ from "lodash";
@@ -201,56 +200,6 @@ const StaffManagementLandlord = () => {
         </div>
 
         <StaffActionsGuide />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card>
-            <CardContent>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-slate-600">Tổng quản lý</p>
-                  <p className="text-3xl font-bold text-slate-900">
-                    {stats.total}
-                  </p>
-                </div>
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                  <Users className="w-6 h-6 text-blue-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-slate-600">Đang hoạt động</p>
-                  <p className="text-3xl font-bold text-emerald-600">
-                    {stats.active}
-                  </p>
-                </div>
-                <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
-                  <Shield className="w-6 h-6 text-emerald-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-slate-600">Vô hiệu hóa</p>
-                  <p className="text-3xl font-bold text-slate-600">
-                    {stats.inactive}
-                  </p>
-                </div>
-                <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
-                  <Users className="w-6 h-6 text-slate-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
 
         <Card>
           <CardHeader>

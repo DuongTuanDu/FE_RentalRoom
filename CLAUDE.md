@@ -55,7 +55,7 @@
 - **Refresh:** interceptor trong `api-client.ts` gặp 401 → `refreshAccessToken()` (dùng chung 1 lượt cho nhiều request) → retry. Bỏ qua `/auth/login|refresh-token|logout`. Refresh lỗi → `performLogout({callServer:false})`. `api-client` không import store; callback đăng ký qua `registerAuthHandlers` trong `initAuthSession()` (gọi ở `main.tsx`).
 - **Redux `auth`** (`services/auth/auth.slice.ts`): persist `isAuthenticated, role, userInfo, staffPermissions`. **`accessToken` KHÔNG persist** – nguồn duy nhất là cookie, đồng bộ vào state bởi `bootstrapAuth` (mở app) / `setLogin` / `setAccessToken` (sau refresh). `setLogin` không bật `isAuthenticated`; trang login bật sau khi tải xong permissions + profile.
 - **Guard:** `useAuth().isLoggedIn = isAuthenticated && accessToken`. `RequireRole allowedRoles=...` (chưa login → `/auth/login`, sai role → `getHomePathByRole`); `GuestRoute` chặn trang login khi đã đăng nhập.
-- **Đăng xuất:** luôn gọi `performLogout()` (POST `/auth/logout` → `setLogout` → flush persist → hard redirect `/auth/login` để xóa cache RTK Query). Không tự `dispatch(setLogout())` + `navigate`.
+- **Đăng xuất:** luôn gọi `performLogout()` (POST `/auth/logout` → `setLogout` → flush persist → hard redirect `/` (trang chủ) để xóa cache RTK Query). Không tự `dispatch(setLogout())` + `navigate`.
 - **Quyền staff:** `staffPermissions` dạng `"<module>:<action>"` (vd `room:create`, `post:edit`), lấy qua `staff.service` lúc login. Dùng `<Permission permission="room:edit">…</Permission>` (`layouts/Permission.tsx`); landlord full quyền, role khác = không có.
 - **Realtime:** `socket.middleware.ts` + `services/socket/socket.service.ts`; thông báo cập nhật vào cache `notificationApi`.
 
@@ -80,6 +80,13 @@
 - Cloudinary chỉ upload unsigned bằng preset (`helpers/cloudinary.ts`). FE không được giữ API secret; muốn xóa ảnh phải qua backend.
 - `/resident/contact-requests` chỉ còn là redirect về `config.contactRequestPath` (`/contact-requests`).
 - `/resident/my-appointments` hardcode path, chưa đưa vào `config.ts`.
+
+**CLAUDE.md theo module (bắt buộc):**
+
+- Mỗi module/folder lớn (vd `src/pages/<Page>/`, `src/services/<feature>/`, `src/layouts/`, `src/lib/`) có 1 `CLAUDE.md` riêng mô tả: module làm gì, các file chính + luồng chạy, API/service/route liên quan, lưu ý/bẫy. Ví dụ mẫu: `src/pages/Auth/CLAUDE.md`.
+- **Trước khi sửa** module nào, đọc `CLAUDE.md` của module đó (nếu có) thay vì quét toàn bộ code của nó.
+- **Sau khi làm mới hoặc sửa đáng kể** 1 module (thêm/xóa/đổi màn hình, endpoint, luồng, quy tắc nghiệp vụ…), tự cập nhật `CLAUDE.md` của module đó ngay trong cùng lượt, không chờ user nhắc. Module chưa có file thì tạo mới.
+- Thay đổi mang tính chung (kiến trúc, auth, route, env, quy ước) thì cập nhật cả file `CLAUDE.md` gốc này. Mỗi file chỉ mô tả đúng phạm vi folder của nó, ngắn gọn; không chép lại code.
 
 **Quy ước:** `npm run dev` / `build` (= `tsc -b && vite build`) / `lint`; không có test unit. Không commit `.env`, `dist`, `node_modules`; không tự `git add`/`git commit`/`git push` (user tự kiểm tra rồi tự add, commit, push). Nhánh làm việc `dev-du`, nhánh chính `main`.
 

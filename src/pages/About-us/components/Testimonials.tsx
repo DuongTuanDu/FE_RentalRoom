@@ -1,4 +1,4 @@
-import { Marquee } from "./Marquee";
+import Marquee from "react-fast-marquee";
 
 const Testimonials = () => {
   const testimonials = [
@@ -72,7 +72,7 @@ const Testimonials = () => {
         </div>
 
         <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
-          <Marquee pauseOnHover className="[--duration:90s] py-4">
+          <Marquee pauseOnHover speed={30} className="py-4">
             {firstRow.map((testimonial, index) => (
               <div
                 key={index}
@@ -99,7 +99,7 @@ const Testimonials = () => {
             ))}
           </Marquee>
 
-          <Marquee reverse pauseOnHover className="[--duration:80s] py-4">
+          <Marquee direction="right" pauseOnHover speed={30} className="py-4">
             {secondRow.map((testimonial, index) => (
               <div
                 key={index}

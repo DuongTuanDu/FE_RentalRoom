@@ -67,7 +67,7 @@ const typeConfig: Record<
   },
 };
 
-export default function NotificationDropdown() {
+export default function NotificationDropdown({ isScrolled }: { isScrolled: boolean }) {
   const {
     unreadNotifications,
     readNotifications,
@@ -80,6 +80,7 @@ export default function NotificationDropdown() {
   const user = useSelector((state: RootState) => state.auth);
   const userId = user?.userInfo?._id;
   const userRole = user?.userInfo?.role;
+  const isManagementUser = !!user?.isAuthenticated && userRole !== "resident";
 
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [viewingNotification, setViewingNotification] =
@@ -151,9 +152,11 @@ export default function NotificationDropdown() {
             size="icon"
             className={cn(
               "relative",
-              userRole === "resident"
-                ? "text-white hover:text-white/80"
-                : "text-foreground"
+              isManagementUser
+                ? "text-foreground"
+                : isScrolled
+                  ? "text-gray-700 hover:text-teal-600 hover:bg-teal-50"
+                  : "text-white hover:text-white hover:bg-white/20"
             )}
           >
             <Bell className="h-5 w-5" />
@@ -230,13 +233,13 @@ export default function NotificationDropdown() {
                       <div
                         className={cn(
                           "flex gap-3 w-full px-4 py-3 hover:bg-accent/50 transition-colors",
-                          isUnread && "bg-blue-50/50"
+                          isUnread && "bg-blue-50/50 dark:bg-blue-500/10"
                         )}
                       >
                         <div className="flex-shrink-0 mt-0.5">
                           <div
                             className="w-11 h-11 rounded-full flex items-center justify-center"
-                            style={{ backgroundColor: config.bg }}
+                            style={{ backgroundColor: `${config.color}26` }}
                           >
                             <div style={{ color: config.color }}>
                               {config.icon}
@@ -265,7 +268,7 @@ export default function NotificationDropdown() {
                           </div>
 
                           <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                            {noti.content}
+                            {noti.content.replace(/<[^>]*>/g, "")}
                           </p>
 
                           <div className="flex items-center gap-1.5 text-xs text-muted-foreground pt-0.5">

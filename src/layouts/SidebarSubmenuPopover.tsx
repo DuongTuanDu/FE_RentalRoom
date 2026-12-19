@@ -148,6 +148,7 @@ export function SidebarSubmenuPopover({
         >
           <SidebarMenuButton
             ref={buttonRef}
+            isActive={items.some((subItem) => isActivePath(subItem.path))}
             className="cursor-pointer group-data-[collapsible=icon]:w-8! group-data-[collapsible=icon]:justify-center! group-data-[collapsible=icon]:mx-auto!"
           >
             <Icon className="h-4 w-4" />
