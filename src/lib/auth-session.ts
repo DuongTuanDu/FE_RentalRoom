@@ -12,7 +12,7 @@ import { setAccessToken, setLogout } from "@/services/auth/auth.slice";
 let isLoggingOut = false;
 
 /**
- * Đăng xuất: xoá phiên (cookie + Redux), flush persist rồi chuyển hẳn về trang login.
+ * Đăng xuất: xoá phiên (cookie + Redux), flush persist rồi chuyển hẳn về trang chủ.
  * Dùng hard redirect để dọn luôn cache RTK Query của user cũ.
  */
 export const performLogout = async ({ callServer = true } = {}) => {
@@ -31,7 +31,7 @@ export const performLogout = async ({ callServer = true } = {}) => {
 
   store.dispatch(setLogout());
   await persistor.flush();
-  window.location.replace(config.loginPath);
+  window.location.replace(config.homePath);
 };
 
 /** Đăng ký callback cho api-client (gọi 1 lần khi khởi động app) */
