@@ -338,6 +338,7 @@ const InvoiceManagement = () => {
       } else {
         toast.success("Tạo hóa đơn hàng loạt thành công!");
         setIsGenerateMonthlyDialogOpen(false);
+        return true;
       }
     } catch (error: any) {
       // Xử lý lỗi từ API response
@@ -373,6 +374,7 @@ const InvoiceManagement = () => {
       }).unwrap();
       toast.success("Tạo hóa đơn thành công!");
       setIsGenerateInvoiceDialogOpen(false);
+      return true;
     } catch (error: any) {
       toast.error(error?.message?.message || "Tạo hóa đơn thất bại!");
     }

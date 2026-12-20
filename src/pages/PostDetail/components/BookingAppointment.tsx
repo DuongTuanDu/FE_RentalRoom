@@ -89,16 +89,6 @@ const BookingAppointment = ({
 
   const [createAppointment, { isLoading: isCreating }] = useCreateAppointmentMutation();
 
-  useEffect(() => {
-    if (open) {
-      setSelectedDate(undefined);
-      setSelectedStartTime("");
-      setSelectedEndTime("");
-      setTenantNote("");
-      setCurrentMonth(new Date());
-    }
-  }, [open]);
-
   const availableDays = availableSlotsData?.availableDays || [];
 
   const calendarGrid = useMemo(() => {
@@ -195,6 +185,11 @@ const BookingAppointment = ({
       }).unwrap();
 
       toast.success("Lịch hẹn xem phòng của bạn đã được ghi nhận");
+      setSelectedDate(undefined);
+      setSelectedStartTime("");
+      setSelectedEndTime("");
+      setTenantNote("");
+      setCurrentMonth(new Date());
       onOpenChange(false);
     } catch (error: any) {
       toast.error(error?.message?.message || "Có lỗi xảy ra, vui lòng thử lại");

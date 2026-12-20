@@ -70,6 +70,20 @@ const quickRoomSchema = z.object({
 
 type QuickRoomFormData = z.infer<typeof quickRoomSchema>;
 
+const getDefaultForm = (buildingId: string): QuickRoomFormData => ({
+  buildingId,
+  floorId: "",
+  perFloor: 1,
+  seqStart: 1,
+  defaults: {
+    price: 0,
+    area: 0,
+    maxTenants: 1,
+    status: "available",
+    description: "",
+  },
+});
+
 interface ModalQuickRoomProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -87,19 +101,7 @@ export const ModalQuickRoom = ({
 
   const form = useForm<QuickRoomFormData>({
     resolver: zodResolver(quickRoomSchema),
-    defaultValues: {
-      buildingId: defaultBuildingId || "",
-      floorId: "",
-      perFloor: 1,
-      seqStart: 1,
-      defaults: {
-        price: 0,
-        area: 0,
-        maxTenants: 1,
-        status: "available",
-        description: "",
-      },
-    },
+    defaultValues: getDefaultForm(defaultBuildingId || ""),
   });
 
   // Fetch floors based on selected building
@@ -110,24 +112,14 @@ export const ModalQuickRoom = ({
 
   const [quickCreate, { isLoading: isCreating }] = useQuickCreateMutation();
 
+  // Giữ nguyên form khi đóng/mở lại; chỉ lấy tòa nhà mặc định nếu chưa chọn
   useEffect(() => {
-    if (open) {
-      form.reset({
-        buildingId: defaultBuildingId || "",
-        floorId: "",
-        perFloor: 1,
-        seqStart: 1,
-        defaults: {
-          price: 0,
-          area: 0,
-          maxTenants: 1,
-          status: "available",
-          description: "",
-        },
-      });
-      setSelectedBuildingId(defaultBuildingId || "");
+    if (open && !selectedBuildingId && defaultBuildingId) {
+      form.setValue("buildingId", defaultBuildingId);
+      setSelectedBuildingId(defaultBuildingId);
     }
-  }, [open, defaultBuildingId, form]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, defaultBuildingId]);
 
   useEffect(() => {
     form.setValue("floorId", "");
@@ -137,6 +129,8 @@ export const ModalQuickRoom = ({
     try {
       const result: any = await quickCreate(data).unwrap();
       toast.success(result?.message || "Tạo phòng nhanh thành công!");
+      form.reset(getDefaultForm(defaultBuildingId || ""));
+      setSelectedBuildingId(defaultBuildingId || "");
       onOpenChange(false);
     } catch (error: any) {
       console.error("Lỗi:", error);

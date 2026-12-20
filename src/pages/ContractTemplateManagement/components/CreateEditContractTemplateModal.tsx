@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -34,7 +34,7 @@ interface Props {
     defaultTermIds: string[];
     defaultRegulationIds: string[];
     status?: "active" | "inactive";
-  }) => void | Promise<void>;
+  }) => unknown;
   isLoading?: boolean;
 }
 
@@ -61,13 +61,33 @@ export const CreateEditContractTemplateModal = ({
     template?.defaultRegulationIds || []
   );
 
+  const wasEditRef = useRef(false);
+
+  const resetCreateDraft = () => {
+    setBuildingId(defaultBuildingId || "");
+    setName("");
+    setStatus("active");
+    setTermIds([]);
+    setRegulationIds([]);
+  };
+
   useEffect(() => {
     if (!open) return;
-    setBuildingId(defaultBuildingId || resolveBuildingId(template?.buildingId));
-    setName(template?.name || "");
-    setStatus(template?.status || "active");
-    setTermIds(template?.defaultTermIds || []);
-    setRegulationIds(template?.defaultRegulationIds || []);
+    if (template) {
+      setBuildingId(defaultBuildingId || resolveBuildingId(template.buildingId));
+      setName(template.name || "");
+      setStatus(template.status || "active");
+      setTermIds(template.defaultTermIds || []);
+      setRegulationIds(template.defaultRegulationIds || []);
+      wasEditRef.current = true;
+    } else if (wasEditRef.current) {
+      // Chỉ reset khi vừa thoát edit; create mode giữ nguyên bản nháp
+      wasEditRef.current = false;
+      resetCreateDraft();
+    } else if (!buildingId && defaultBuildingId) {
+      setBuildingId(defaultBuildingId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, template, defaultBuildingId]);
 
   const previewHeader = useMemo(
@@ -104,9 +124,9 @@ export const CreateEditContractTemplateModal = ({
     []
   );
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!name || !buildingId) return;
-    onSubmit({
+    const ok = await onSubmit({
       buildingId,
       name,
       defaultTermIds: termIds,
@@ -114,6 +134,7 @@ export const CreateEditContractTemplateModal = ({
 
       status: isEdit ? status : undefined,
     });
+    if (ok === true && !isEdit) resetCreateDraft();
   };
 
   return (

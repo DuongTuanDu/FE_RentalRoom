@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -49,7 +49,7 @@ interface ModalRevenueProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   revenue: IRevenue | null;
-  onSubmit: (data: IRevenueRequest) => void;
+  onSubmit: (data: IRevenueRequest) => unknown;
   isLoading?: boolean;
 }
 
@@ -76,6 +76,21 @@ export const ModalRevenue = ({
       recordedAt: "",
     },
   });
+
+  const wasEditRef = useRef(false);
+
+  const resetCreateDraft = () => {
+    form.reset({
+      buildingId: "",
+      title: "",
+      description: "",
+      type: "revenue",
+      amount: 0,
+      recordedAt: "",
+    });
+    setExistingImages([]);
+    setSelectedFiles([]);
+  };
 
   useEffect(() => {
     if (open && revenue) {
@@ -104,17 +119,11 @@ export const ModalRevenue = ({
       });
       setExistingImages(revenue.images || []);
       setSelectedFiles([]);
-    } else if (open && !revenue) {
-      form.reset({
-        buildingId: "",
-        title: "",
-        description: "",
-        type: "revenue",
-        amount: 0,
-        recordedAt: "",
-      });
-      setExistingImages([]);
-      setSelectedFiles([]);
+      wasEditRef.current = true;
+    } else if (open && !revenue && wasEditRef.current) {
+      // Chỉ reset khi vừa thoát edit; create mode giữ nguyên bản nháp
+      wasEditRef.current = false;
+      resetCreateDraft();
     }
   }, [open, revenue, form]);
 
@@ -146,7 +155,8 @@ export const ModalRevenue = ({
         formData.append("images", file);
       });
 
-      onSubmit(formData as any);
+      const ok = await onSubmit(formData as any);
+      if (ok === true && !isEditMode) resetCreateDraft();
     } else {
       // No images, send regular object
       const submitData: IRevenueRequest = {
@@ -158,15 +168,13 @@ export const ModalRevenue = ({
         recordedAt: data.recordedAt,
         images: [],
       };
-      onSubmit(submitData);
+      const ok = await onSubmit(submitData);
+      if (ok === true && !isEditMode) resetCreateDraft();
     }
   };
 
   const handleClose = () => {
     if (!isLoading) {
-      form.reset();
-      setSelectedFiles([]);
-      setExistingImages([]);
       onOpenChange(false);
     }
   };

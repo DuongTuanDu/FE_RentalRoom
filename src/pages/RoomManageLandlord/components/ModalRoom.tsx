@@ -1,10 +1,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Dialog,
-  DialogContent,
+  DialogContent,
+
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -63,7 +64,7 @@ interface ModalRoomProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   room?: IRoom | null;
-  onSubmit: (data: CreateRoomRequest) => Promise<void>;
+  onSubmit: (data: CreateRoomRequest) => Promise<boolean | void>;
   isLoading?: boolean;
   defaultBuildingId?: string;
 }
@@ -83,7 +84,18 @@ export const ModalRoom = ({
   defaultBuildingId = "",
 }: ModalRoomProps) => {
   const isEditMode = !!room;
-  
+
+  const getDefaultForm = (): RoomFormValues => ({
+    buildingId: defaultBuildingId,
+    floorId: "",
+    roomNumber: "",
+    area: 0,
+    price: 0,
+    maxTenants: 1,
+    status: "available",
+    description: "",
+  });
+
   // Image management states
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [existingImages, setExistingImages] = useState<string[]>([]);
@@ -92,17 +104,10 @@ export const ModalRoom = ({
 
   const form = useForm<RoomFormValues>({
     resolver: zodResolver(roomSchema) as any,
-    defaultValues: {
-      buildingId: "",
-      floorId: "",
-      roomNumber: "",
-      area: 0,
-      price: 0,
-      maxTenants: 1,
-      status: "available",
-      description: "",
-    },
+    defaultValues: getDefaultForm(),
   });
+
+  const wasEditing = useRef(false);
 
   const selectedBuildingId = form.watch("buildingId");
 
@@ -111,9 +116,12 @@ export const ModalRoom = ({
     { skip: !selectedBuildingId }
   );
 
+  // Edit: đổ dữ liệu theo phòng. Chuyển từ edit sang tạo mới: về form trống.
+  // Tạo mới: giữ nguyên nội dung đang nhập (kể cả ảnh) khi đóng/mở lại.
   useEffect(() => {
-    if (open) {
-      if (room) {
+    if (room) {
+      wasEditing.current = true;
+      if (open) {
         form.reset({
           buildingId: (room.buildingId)._id,
           floorId: (room.floorId)._id,
@@ -124,28 +132,29 @@ export const ModalRoom = ({
           status: room.status,
           description: room.description || "",
         });
-        // Set existing images
         setExistingImages(room.images || []);
-      } else {
-        form.reset({
-          buildingId: defaultBuildingId,
-          floorId: "",
-          roomNumber: "",
-          area: 0,
-          price: 0,
-          maxTenants: 1,
-          status: "available",
-          description: "",
-        });
-        // Reset image states
-        setExistingImages([]);
+        setSelectedFiles([]);
+        setImagesToRemove([]);
+        setReplaceAllImages(false);
       }
-      // Reset image management states
+    } else if (wasEditing.current) {
+      wasEditing.current = false;
+      form.reset(getDefaultForm());
+      setExistingImages([]);
       setSelectedFiles([]);
       setImagesToRemove([]);
       setReplaceAllImages(false);
     }
-  }, [open, room, defaultBuildingId, form]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, room, form]);
+
+  // Tạo mới: nếu chưa chọn tòa nhà thì lấy tòa nhà mặc định
+  useEffect(() => {
+    if (open && !room && !form.getValues("buildingId") && defaultBuildingId) {
+      form.setValue("buildingId", defaultBuildingId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, defaultBuildingId]);
 
   useEffect(() => {
     if (selectedBuildingId && !isEditMode) {
@@ -181,7 +190,13 @@ export const ModalRoom = ({
       submitData.removeUrls = imagesToRemove;
       submitData.replaceAllImages = replaceAllImages;
     }
-    await onSubmit(submitData);
+    const ok = await onSubmit(submitData);
+    if (ok === false) return;
+    form.reset(getDefaultForm());
+    setExistingImages([]);
+    setSelectedFiles([]);
+    setImagesToRemove([]);
+    setReplaceAllImages(false);
   };
 
   return (

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -43,10 +43,18 @@ type RoomFurnitureFormValues = {
   notes?: string;
 };
 
+const getDefaultForm = (): RoomFurnitureFormValues => ({
+  roomId: "",
+  furnitureId: "",
+  quantity: 1,
+  condition: "good",
+  notes: "",
+});
+
 interface ModalRoomFurnitureProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: IFurnitureRoomRequest) => void;
+  onSubmit: (data: IFurnitureRoomRequest) => Promise<boolean | void> | void;
   editingRoomFurniture?: IFurnitureRoom | null;
   isLoading: boolean;
 }
@@ -78,30 +86,29 @@ export const ModalRoomFurniture = ({
     reset,
   } = useForm<RoomFurnitureFormValues>({
     resolver: zodResolver(roomFurnitureSchema),
-    defaultValues: {
-      roomId: "",
-      furnitureId: "",
-      quantity: 1,
-      condition: "good",
-      notes: "",
-    },
+    defaultValues: getDefaultForm(),
   });
+
+  const wasEditing = useRef(false);
 
   const watchedRoomId = watch("roomId");
   const watchedFurnitureId = watch("furnitureId");
 
-  // Reset form when modal opens/closes
+  // Edit: đổ dữ liệu theo item. Chuyển từ edit sang tạo mới: về form trống.
+  // Tạo mới: giữ nguyên nội dung đang nhập khi đóng/mở lại.
   useEffect(() => {
-    if (isOpen) {
-      if (editingRoomFurniture) {
+    if (editingRoomFurniture) {
+      wasEditing.current = true;
+      if (isOpen) {
         setValue("roomId", editingRoomFurniture.roomId._id);
         setValue("furnitureId", editingRoomFurniture.furnitureId._id);
         setValue("quantity", editingRoomFurniture.quantity);
         setValue("condition", editingRoomFurniture.condition);
         setValue("notes", editingRoomFurniture.notes || "");
-      } else {
-        reset();
       }
+    } else if (wasEditing.current) {
+      wasEditing.current = false;
+      reset(getDefaultForm());
     }
   }, [isOpen, editingRoomFurniture, setValue, reset]);
 
@@ -112,12 +119,12 @@ export const ModalRoomFurniture = ({
     }
   }, [buildingsData, selectedBuildingId]);
 
-  const handleFormSubmit = (data: RoomFurnitureFormValues) => {
-    onSubmit(data);
+  const handleFormSubmit = async (data: RoomFurnitureFormValues) => {
+    const ok = await onSubmit(data);
+    if (ok !== false) reset(getDefaultForm());
   };
 
   const handleClose = () => {
-    reset();
     onClose();
   };
 

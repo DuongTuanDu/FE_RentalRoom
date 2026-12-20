@@ -17,7 +17,7 @@ Chủ trọ/staff quản lý chỉ số điện nước (utility readings) theo 
 | `components/UtilityActionsGuide.tsx` | Hướng dẫn (tĩnh) |
 
 ## Luồng/state
-- `useGetUtilityReadingsQuery({page, limit(20), buildingId, roomId, status, periodMonth, periodYear})` (phân trang server, `totalPages`). Đổi `buildingId` thì reset `roomId`.
+- `useGetUtilityReadingsQuery({page, limit(20), buildingId, roomId, status, periodMonth, periodYear})` (phân trang server, `totalPages`). Đổi `buildingId` thì reset `roomId`. Mới vào trang tự chọn tòa nhà active đầu tiên (`useGetBuildingsQuery` limit 1). `CreateUtilityDialog` có field Tòa nhà riêng (state cục bộ, khởi tạo từ prop `buildingId` khi mở; đổi tòa thì reset phòng, không đồng bộ ngược ra bộ lọc trang).
 - Trạng thái chỉ số: `draft` -> `confirmed` -> `billed`. Chặn ở FE: **xóa và xác nhận chỉ khi `draft`**; **sửa khi `draft` hoặc `confirmed`** (toast lỗi nếu không thỏa).
 - Chọn bản ghi qua `selectedUtility` / `selectedUtilityId` + các cờ `is*Open`.
 
@@ -28,3 +28,4 @@ Chủ trọ/staff quản lý chỉ số điện nước (utility readings) theo 
 ## Lưu ý
 - Comment ở service ghi "cập nhật khi draft" nhưng UI cho sửa cả `confirmed`; backend quyết định cuối.
 - Lỗi lấy từ `error.message.message`.
+- Dialog tạo (`CreateUtilityDialog`, `CreateUtilityBulkDialog`) giữ bản nháp khi đóng/mở lại; chỉ reset sau khi tạo thành công.

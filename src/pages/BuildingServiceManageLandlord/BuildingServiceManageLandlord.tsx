@@ -190,8 +190,9 @@ const BuildingServiceManageLandlord = () => {
   };
 
   const openCreateModal = () => {
+    // Giữ nguyên bản nháp create; chỉ reset khi vừa thoát edit
+    if (isEdit) resetForm();
     setIsEdit(false);
-    resetForm();
     setIsModalOpen(true);
   };
 

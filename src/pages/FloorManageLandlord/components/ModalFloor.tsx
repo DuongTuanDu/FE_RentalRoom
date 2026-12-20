@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import {
   Dialog,
-  DialogContent,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -19,7 +19,7 @@ interface ModalFloorProps {
   onOpenChange: (open: boolean) => void;
   buildingId: string;
   floor?: IFloor | null;
-  onSubmit: (data: CreateFloorRequest | any) => void;
+  onSubmit: (data: CreateFloorRequest | any) => unknown;
   isLoading: boolean;
 }
 
@@ -46,6 +46,8 @@ export const ModalFloor = ({
     },
   });
 
+  const wasEditRef = useRef(false);
+
   useEffect(() => {
     if (floor) {
       reset({
@@ -53,7 +55,10 @@ export const ModalFloor = ({
         level: floor.level,
         description: floor.description || "",
       });
-    } else {
+      wasEditRef.current = true;
+    } else if (wasEditRef.current) {
+      // Chỉ reset khi vừa thoát edit; create mode giữ nguyên bản nháp
+      wasEditRef.current = false;
       reset({
         buildingId: buildingId,
         level: 1,
@@ -62,7 +67,7 @@ export const ModalFloor = ({
     }
   }, [floor, buildingId, reset, open]);
 
-  const handleFormSubmit = (data: CreateFloorRequest) => {
+  const handleFormSubmit = async (data: CreateFloorRequest) => {
     const payload = isEdit 
       ? {
           level: data.level,
@@ -73,7 +78,10 @@ export const ModalFloor = ({
           buildingId: buildingId,
         };
     
-    onSubmit(payload);
+    const ok = await onSubmit(payload);
+    if (ok === true && !isEdit) {
+      reset({ buildingId: buildingId, level: 1, description: "" });
+    }
   };
 
   return (
@@ -82,7 +90,7 @@ export const ModalFloor = ({
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Cập nhật Tầng" : "Thêm Tầng Mới"}
-          </DialogTitle>
+          </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">

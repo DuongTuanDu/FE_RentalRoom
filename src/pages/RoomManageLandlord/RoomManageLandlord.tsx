@@ -183,7 +183,7 @@ const RoomManageLandlord = () => {
     // Validate: Số phòng phải chứa ít nhất 1 chữ số
     if (!/\d/.test(data.roomNumber)) {
       toast.error("Số phòng phải chứa ít nhất một chữ số (Ví dụ: P101, 101A)!");
-      return;
+      return false;
     }
 
     try {
@@ -225,6 +225,7 @@ const RoomManageLandlord = () => {
 
       setIsModalOpen(false);
       setEditingRoom(null);
+      return true;
     } catch (error: any) {
       const status = error?.status;
       const detailMessage = error?.data?.message;
@@ -253,6 +254,7 @@ const RoomManageLandlord = () => {
           break;
         }
       }
+      return false;
     }
   };
 

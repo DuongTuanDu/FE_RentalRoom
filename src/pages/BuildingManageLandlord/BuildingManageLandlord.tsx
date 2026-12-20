@@ -181,6 +181,7 @@ const BuildingManageLandlord = () => {
         toast.success("Thành công", {
           description: "Tòa nhà đã được thêm thành công",
         });
+        return true;
       }
     } catch (error: any) {
       let errorMessage = "Đã xảy ra lỗi không xác định.";
@@ -197,6 +198,7 @@ const BuildingManageLandlord = () => {
       });
       console.error("Create building error:", error);
     }
+    return false;
   };
 
   const handleUpdateBuilding = async (formData: CreateBuildingRequest) => {
@@ -226,9 +228,9 @@ const BuildingManageLandlord = () => {
   const handleSubmit = async (formData: CreateBuildingRequest) => {
     if (editingBuilding) {
       await handleUpdateBuilding(formData);
-    } else {
-      await handleCreateBuilding(formData);
+      return false;
     }
+    return await handleCreateBuilding(formData);
   };
 
   const handleDeleteBuilding = async () => {

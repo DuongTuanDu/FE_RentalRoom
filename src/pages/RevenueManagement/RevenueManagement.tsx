@@ -263,6 +263,7 @@ const RevenueManagement = () => {
       }
       setIsModalOpen(false);
       setEditingRevenue(null);
+      return true;
     } catch (error: any) {
       toast.error(
         error.message.message || editingRevenue

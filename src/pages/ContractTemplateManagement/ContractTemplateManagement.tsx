@@ -120,6 +120,7 @@ const ContractTemplateManagement = () => {
       }
       setIsModalOpen(false);
       setEditingItem(null);
+      return true;
     } catch (error: any) {
       toast.error(error?.message?.message || "Lưu mẫu hợp đồng thất bại");
     }

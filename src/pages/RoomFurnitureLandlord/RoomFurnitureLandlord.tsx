@@ -136,9 +136,11 @@ const RoomFurnitureLandlord = () => {
       }
       setIsModalOpen(false);
       setEditingRoomFurniture(null);
+      return true;
     } catch (error: any) {
       toast.error(error?.message?.message || "Đã xảy ra lỗi không xác định.");
       console.error(error);
+      return false;
     }
   };
 

@@ -76,6 +76,7 @@ const ServiceManagement = () => {
       }
       setIsModalOpen(false);
       setEditingPackage(null);
+      return true;
     } catch (error: any) {
       toast.error(
         editingPackage
@@ -83,6 +84,7 @@ const ServiceManagement = () => {
           : "Thêm gói dịch vụ mới thất bại!"
       );
       console.error(error);
+      return false;
     }
   };
 

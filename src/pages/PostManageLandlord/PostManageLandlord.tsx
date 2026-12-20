@@ -149,8 +149,10 @@ const PostManageLandlord = () => {
       }
       setIsModalOpen(false);
       setEditingPost(null);
+      return true;
     } catch (error: any) {
       toast.error(error?.message?.message || "Có lỗi xảy ra");
+      return false;
     }
   };
 

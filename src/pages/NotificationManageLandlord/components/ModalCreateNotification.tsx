@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
+  DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -170,6 +170,16 @@ const ModalCreateNotification = ({
   const [updateNotification, { isLoading: isUpdating }] = useUpdateNotificationMutation();
   const isLoading = isCreating || isUpdating;
 
+  const wasEditRef = useRef(false);
+
+  const resetCreateDraft = () => {
+    setFormData({ title: "", content: "", type: "general", scope: "buildings" });
+    setTarget({ buildings: [], floors: [], rooms: [] });
+    setImages([]);
+    setPreviewUrls([]);
+    setErrors({});
+  };
+
   useEffect(() => {
     if (!open) return;
 
@@ -181,13 +191,13 @@ const ModalCreateNotification = ({
         scope: "buildings",
       });
       setPreviewUrls(editingNotification.images || []);
-    } else {
-      setFormData({ title: "", content: "", type: "general", scope: "buildings" });
-      setTarget({ buildings: [], floors: [], rooms: [] });
-      setImages([]);
-      setPreviewUrls([]);
+      setErrors({});
+      wasEditRef.current = true;
+    } else if (wasEditRef.current) {
+      // Chỉ reset khi vừa thoát edit; create mode giữ nguyên bản nháp
+      wasEditRef.current = false;
+      resetCreateDraft();
     }
-    setErrors({});
   }, [open, editingNotification]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -256,6 +266,7 @@ const ModalCreateNotification = ({
       } else {
         await createNotification(formDataToSend).unwrap();
         toast.success("Gửi thông báo thành công");
+        resetCreateDraft();
       }
       onOpenChange(false);
       onSuccess?.();
@@ -270,7 +281,7 @@ const ModalCreateNotification = ({
         <DialogHeader>
           <DialogTitle className="text-2xl">
             {editingNotification ? "Chỉnh sửa thông báo" : "Tạo thông báo mới"}
-          </DialogTitle>
+          </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6 py-4">

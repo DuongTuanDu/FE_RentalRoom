@@ -135,6 +135,7 @@ const FloorManageLandlord = () => {
       }
       setIsModalOpen(false);
       setSelectedFloor(null);
+      return true;
     } catch (error: any) {
       console.log(error.message.message || "Đã xảy ra lỗi!");
     }

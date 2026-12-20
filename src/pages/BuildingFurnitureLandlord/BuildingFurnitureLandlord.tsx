@@ -140,6 +140,7 @@ const BuildingFurnitureLandlord = () => {
       }
       setIsModalOpen(false);
       setEditingItem(null);
+      return true;
     } catch (error: any) {
       const message =
         error?.data?.message ||

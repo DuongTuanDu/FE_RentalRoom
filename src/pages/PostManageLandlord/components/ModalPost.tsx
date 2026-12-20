@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -64,7 +64,7 @@ interface ModalPostProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   post?: IPost | null;
-  onSubmit: (data: FormData) => void;
+  onSubmit: (data: FormData) => Promise<boolean | void> | void;
   isLoading?: boolean;
   defaultBuildingId?: string;
 }
@@ -98,19 +98,22 @@ export const ModalPost = ({
   const [descriptionError, setDescriptionError] = useState<string>("");
   const [slateKey, setSlateKey] = useState<number>(0);
 
+  const getDefaultForm = (): PostFormValues => ({
+    title: "",
+    priceMin: 0,
+    priceMax: 0,
+    areaMin: 0,
+    areaMax: 0,
+    address: "",
+    buildingId: defaultBuildingId || "",
+    roomIds: [],
+    isDraft: false,
+  });
+  const wasEditingRef = useRef(false);
+
   const form = useForm<PostFormValues>({
     resolver: zodResolver(postSchema),
-    defaultValues: {
-      title: "",
-      priceMin: 0,
-      priceMax: 0,
-      areaMin: 0,
-      areaMax: 0,
-      address: "",
-      buildingId: "",
-      roomIds: [],
-      isDraft: false,
-    },
+    defaultValues: getDefaultForm(),
   });
 
   const [aiGeneratePost] = useAiGeneratePostMutation();
@@ -156,9 +159,12 @@ export const ModalPost = ({
     }
   }, [vacantInfo, form]);
 
+  // Edit: nạp dữ liệu từ post. Create: giữ bản nháp khi đóng/mở lại,
+  // chỉ reset khi chuyển từ edit sang create hoặc sau khi tạo thành công.
   useEffect(() => {
     if (open) {
       if (post) {
+        wasEditingRef.current = true;
         form.reset({
           title: post.title,
           priceMin: post.priceMin ?? 0,
@@ -176,31 +182,14 @@ export const ModalPost = ({
         setExistingImages(post.images || []);
         // Reset key để SlateEditor nhận giá trị mới
         setSlateKey((prev) => prev + 1);
-      } else {
-        // Create mode - reset form
-        form.reset({
-          title: "",
-          priceMin: 0,
-          priceMax: 0,
-          areaMin: 0,
-          areaMax: 0,
-          address: "",
-          buildingId: defaultBuildingId || "",
-          roomIds: [],
-          isDraft: false,
-        });
-        setSlateValue(initialValue);
-        setExistingImages([]);
-        // Reset key để SlateEditor nhận giá trị mới
-        setSlateKey((prev) => prev + 1);
+        setSelectedFiles([]);
+        setDescriptionError("");
+      } else if (wasEditingRef.current) {
+        wasEditingRef.current = false;
+        resetCreateForm();
       }
-      setSelectedFiles([]);
-      setDescriptionError("");
-    } else {
-      setSlateValue(initialValue);
-      setDescriptionError("");
     }
-  }, [open, post, form, defaultBuildingId, initialValue]);
+  }, [open, post, form, initialValue]);
 
   useEffect(() => {
     const subscription = form.watch((_values, { name }) => {
@@ -335,7 +324,17 @@ export const ModalPost = ({
     }
   };
 
-  const handleSubmit = (data: PostFormValues) => {
+  const resetCreateForm = () => {
+    form.reset(getDefaultForm());
+    setSlateValue(initialValue);
+    setExistingImages([]);
+    // Reset key để SlateEditor nhận giá trị mới
+    setSlateKey((prev) => prev + 1);
+    setSelectedFiles([]);
+    setDescriptionError("");
+  };
+
+  const handleSubmit = async (data: PostFormValues) => {
     // Validate description
     const description = slateToHtml(slateValue).trim();
     if (!description) {
@@ -364,15 +363,11 @@ export const ModalPost = ({
       formData.append("images", file);
     });
 
-    onSubmit(formData);
+    const ok = await onSubmit(formData);
+    if (ok && !isEditMode) resetCreateForm();
   };
 
   const handleClose = () => {
-    form.reset();
-    setSelectedFiles([]);
-    setExistingImages([]);
-    setSlateValue(initialValue);
-    setDescriptionError("");
     onOpenChange(false);
   };
 

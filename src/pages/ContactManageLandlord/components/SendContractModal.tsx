@@ -128,8 +128,10 @@ export const SendContractModal = ({
     return [...contractData.regulations].sort((a, b) => a.order - b.order);
   }, [contractData?.regulations]);
 
+  // Populate only when a (new) contract is loaded - not on open/close - so a
+  // half-filled form survives closing and reopening the modal.
   useEffect(() => {
-    if (open && contractData) {
+    if (contractData) {
       // Fill contract info
       setPrice(contractData.contract.price.toString());
       setStartDate("");
@@ -196,20 +198,8 @@ export const SendContractModal = ({
         setRegulationNames({});
         setRegulationSlateValuesInitialized(false);
       }
-    } else if (!open) {
-      // Reset when dialog closes
-      setTermSlateValues({});
-      setTermNames({});
-      setTermSlateValuesInitialized(false);
-      setRegulationSlateValues({});
-      setRegulationNames({});
-      setRegulationSlateValuesInitialized(false);
-      // Reset errors
-      setStartDateError("");
-      setEndDateError("");
-      setPaymentCycleMonthsError("");
     }
-  }, [open, contractData, sortedTerms, sortedRegulations]);
+  }, [contractData, sortedTerms, sortedRegulations]);
 
   const handleClearSignature = () => {
     if (signatureRef.current) {

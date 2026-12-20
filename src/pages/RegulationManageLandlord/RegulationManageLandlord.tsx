@@ -145,6 +145,7 @@ const RegulationManageLandlord = () => {
       }
       setIsModalOpen(false);
       setEditingRegulation(null);
+      return true;
     } catch (error: any) {
       toast.error(
         editingRegulation
@@ -152,6 +153,7 @@ const RegulationManageLandlord = () => {
           : "Thêm quy định mới thất bại!",
       );
       console.error(error);
+      return false;
     }
   };
 

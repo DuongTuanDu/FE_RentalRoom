@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import {
   Dialog,
-  DialogContent,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -25,7 +25,7 @@ interface ModalFurnitureProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   furniture?: IFurniture | null;
-  onSubmit: (data: IFurnitureRequest) => void;
+  onSubmit: (data: IFurnitureRequest) => unknown;
   isLoading: boolean;
 }
 
@@ -58,6 +58,14 @@ export const ModalFurniture = ({
 
   const statusValue = watch("status");
 
+  const wasEditRef = useRef(false);
+  const defaultCreateValues = {
+    name: "",
+    price: 0,
+    description: "",
+    status: "active" as const,
+  };
+
   useEffect(() => {
     if (furniture) {
       reset({
@@ -68,20 +76,17 @@ export const ModalFurniture = ({
         description: furniture.description || "",
         status: furniture.status,
       });
-    } else {
-      reset({
-        name: "",
-
-        price: 0,
-
-        description: "",
-        status: "active",
-      });
+      wasEditRef.current = true;
+    } else if (wasEditRef.current) {
+      // Chỉ reset khi vừa thoát edit; create mode giữ nguyên bản nháp
+      wasEditRef.current = false;
+      reset(defaultCreateValues);
     }
   }, [furniture, reset, open]);
 
-  const handleFormSubmit = (data: IFurnitureRequest) => {
-    onSubmit(data);
+  const handleFormSubmit = async (data: IFurnitureRequest) => {
+    const ok = await onSubmit(data);
+    if (ok === true && !isEdit) reset(defaultCreateValues);
   };
 
   return (
@@ -90,7 +95,7 @@ export const ModalFurniture = ({
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Cập nhật Nội Thất" : "Thêm Nội Thất Mới"}
-          </DialogTitle>
+          </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">

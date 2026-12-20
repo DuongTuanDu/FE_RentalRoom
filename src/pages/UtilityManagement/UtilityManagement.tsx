@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useGetUtilityReadingsQuery } from "@/services/utility/utility.service";
+import { useGetBuildingsQuery } from "@/services/building/building.service";
 import {
   Zap,
   Droplets,
@@ -87,6 +88,20 @@ const UtilityManagement = () => {
   const monthOptions = Array.from({ length: 12 }, (_, i) => i + 1);
   const currentYear = new Date().getFullYear();
   const yearOptions = Array.from({ length: 10 }, (_, i) => currentYear - 5 + i);
+
+  // Tự chọn tòa nhà đầu tiên khi mới vào trang
+  const { data: initialBuildingData } = useGetBuildingsQuery({
+    q: "",
+    page: 1,
+    limit: 1,
+    status: "active",
+  });
+
+  useEffect(() => {
+    if (initialBuildingData?.data?.[0]?._id && !buildingId) {
+      setBuildingId(initialBuildingData.data[0]._id);
+    }
+  }, [initialBuildingData, buildingId]);
 
   // Reset roomId when buildingId changes
   useEffect(() => {

@@ -138,7 +138,7 @@ const TermManagement = () => {
     const { name, description, status } = data;
     if (!name) {
       toast.error("Vui lòng nhập tên điều khoản");
-      return;
+      return false;
     }
     try {
       if (editingTerm) {
@@ -157,8 +157,10 @@ const TermManagement = () => {
       }
       setIsModalOpen(false);
       setEditingTerm(null);
+      return true;
     } catch (error: any) {
       toast.error(error?.message?.message || "Lưu điều khoản thất bại");
+      return false;
     }
   };
 

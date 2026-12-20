@@ -63,7 +63,7 @@ const LandlordScheduleManagement = () => {
   >(null);
   const [currentOverride, setCurrentOverride] = useState<IScheduleOverride>({
     date: "",
-    isAvailable: false,
+    isAvailable: true,
     startTime: "",
     endTime: "",
     note: "",
@@ -178,16 +178,21 @@ const LandlordScheduleManagement = () => {
       setEditingOverrideIndex(index);
       setCurrentOverride(overrides[index]);
     } else {
+      // Giữ nguyên bản nháp create; chỉ reset khi vừa thoát edit
+      if (editingOverrideIndex !== null) resetCurrentOverride();
       setEditingOverrideIndex(null);
-      setCurrentOverride({
-        date: "",
-        isAvailable: true,
-        startTime: "",
-        endTime: "",
-        note: "",
-      });
     }
     setIsOverrideDialogOpen(true);
+  };
+
+  const resetCurrentOverride = () => {
+    setCurrentOverride({
+      date: "",
+      isAvailable: true,
+      startTime: "",
+      endTime: "",
+      note: "",
+    });
   };
 
   const handleSaveOverride = () => {
@@ -204,6 +209,7 @@ const LandlordScheduleManagement = () => {
       );
     } else {
       setOverrides((prev) => [...prev, currentOverride]);
+      resetCurrentOverride();
     }
 
     setIsOverrideDialogOpen(false);

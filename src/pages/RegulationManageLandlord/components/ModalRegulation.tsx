@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -44,7 +44,7 @@ interface ModalRegulationProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   regulation?: IRegulation | null;
-  onSubmit: (data: IRegulationRequest) => Promise<void>;
+  onSubmit: (data: IRegulationRequest) => Promise<boolean | void>;
   isLoading?: boolean;
   defaultBuildingId?: string;
 }
@@ -69,21 +69,27 @@ export const ModalRegulation = ({
     []
   );
 
+  const getDefaultForm = (): RegulationFormValues => ({
+    buildingId: defaultBuildingId,
+    title: "",
+    effectiveFrom: "",
+  });
+
   const [slateValue, setSlateValue] = useState<SlateValue>(initialValue);
   const [descriptionError, setDescriptionError] = useState<string>("");
+  const wasEditingRef = useRef(false);
 
   const form = useForm<RegulationFormValues>({
     resolver: zodResolver(regulationSchema) as any,
-    defaultValues: {
-      buildingId: "",
-      title: "",
-      effectiveFrom: "",
-    },
+    defaultValues: getDefaultForm(),
   });
 
+  // Edit: nạp dữ liệu từ regulation. Create: giữ bản nháp khi đóng/mở lại,
+  // chỉ reset khi chuyển từ edit sang create hoặc sau khi tạo thành công.
   useEffect(() => {
     if (open) {
       if (regulation) {
+        wasEditingRef.current = true;
         form.reset({
           buildingId:
             typeof regulation.buildingId === "string"
@@ -95,18 +101,15 @@ export const ModalRegulation = ({
         const html = regulation.description || "";
         const value = htmlToSlate(html);
         setSlateValue(value);
-      } else {
-        form.reset({
-          buildingId: defaultBuildingId,
-          title: "",
-          effectiveFrom: "",
-        });
+        setDescriptionError("");
+      } else if (wasEditingRef.current) {
+        wasEditingRef.current = false;
+        form.reset(getDefaultForm());
         setSlateValue(initialValue);
+        setDescriptionError("");
+      } else if (!form.getValues("buildingId")) {
+        form.setValue("buildingId", defaultBuildingId);
       }
-      setDescriptionError("");
-    } else {
-      setSlateValue(initialValue);
-      setDescriptionError("");
     }
   }, [open, regulation, defaultBuildingId, form, initialValue]);
 
@@ -129,7 +132,11 @@ export const ModalRegulation = ({
       description,
       effectiveFrom: new Date(data.effectiveFrom).toISOString(),
     };
-    await onSubmit(formattedData);
+    const ok = await onSubmit(formattedData);
+    if (ok && !isEditMode) {
+      form.reset(getDefaultForm());
+      setSlateValue(initialValue);
+    }
   };
 
   return (

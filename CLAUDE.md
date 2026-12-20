@@ -80,6 +80,7 @@
 - Cloudinary chỉ upload unsigned bằng preset (`helpers/cloudinary.ts`). FE không được giữ API secret; muốn xóa ảnh phải qua backend.
 - `/resident/contact-requests` chỉ còn là redirect về `config.contactRequestPath` (`/contact-requests`).
 - `/resident/my-appointments` hardcode path, chưa đưa vào `config.ts`.
+- **Modal/dialog tạo mới:** giữ nguyên bản nháp khi đóng/mở lại, chỉ reset sau khi submit thành công. Handler `onSubmit` ở trang cha trả `true` khi thành công (`false` khi lỗi) để modal biết mà reset; modal sửa vẫn nạp lại từ bản ghi, chuyển sửa → tạo thì về form trống.
 
 **CLAUDE.md theo module (bắt buộc):**
 

@@ -87,6 +87,7 @@ const FurnitureManageLandlord = () => {
 
       setIsModalOpen(false);
       setEditingFurniture(null);
+      return true;
     } catch (error: any) {
       console.error(error);
       const status = error?.status;

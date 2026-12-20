@@ -237,8 +237,10 @@ const LaundryManagement = () => {
         toast.success("Thêm thiết bị thành công");
       }
       await refetchLaundryDevices();
+      return true;
     } catch (error: any) {
       toast.error(error?.message?.message || "Có lỗi xảy ra khi lưu thiết bị");
+      return false;
     }
   };
 
