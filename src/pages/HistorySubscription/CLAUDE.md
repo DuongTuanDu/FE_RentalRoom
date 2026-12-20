@@ -13,3 +13,4 @@ Lịch sử gói đăng ký (subscription) của chủ trọ + gia hạn/hủy g
 
 - `services/package-services/package-subscription.service.ts` (`packageSubscriptionApi`): `GET /subscriptions/history`, `POST /subscriptions/renew`, `PATCH /subscriptions/cancel/:id`. Type `ISubscription`.
 - Không dùng `<Permission>`.
+- Dark mode: hàng/badge theo trạng thái dùng nền trong suốt `dark:bg-<màu>-500/10..15` + chữ `dark:text-<màu>-300`; không để `hover:bg-slate-50` trần (sẽ thành nền xám sáng).

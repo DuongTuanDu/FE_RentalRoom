@@ -90,3 +90,60 @@ export interface IImportExcelResponse {
     roomsCreated: number;
   }
 }
+
+/** Wizard thiết lập tòa trọ: POST /landlords/buildings/setup-wizard (chỉ chủ trọ) */
+export type SetupWizardRoomTemplate =
+  | "{floor}{seq:02}"
+  | "{block}{floor}{seq:02}"
+  | "{floor}.{seq:02}"
+  | "P{floor}{seq:02}";
+
+export type SetupWizardServiceName =
+  | "internet"
+  | "parking"
+  | "cleaning"
+  | "security";
+
+export interface SetupWizardService {
+  name: SetupWizardServiceName;
+  label?: string;
+  chargeType: "perRoom" | "perPerson" | "included";
+  fee: number;
+}
+
+export interface SetupWizardRequest {
+  name: string;
+  address: string;
+  ePrice: number;
+  wIndexType: "byNumber" | "byPerson";
+  wPrice: number;
+  floors: { count: number; startLevel: number };
+  rooms: {
+    perFloor: number;
+    roomNumberTemplate: SetupWizardRoomTemplate;
+    block?: string;
+    defaults: { price: number; area?: number; maxTenants: number };
+  };
+  services: SetupWizardService[];
+  dryRun?: boolean;
+}
+
+export interface SetupWizardPreviewResponse {
+  dryRun: true;
+  preview: {
+    floors: { level: number; roomNumbers: string[] }[];
+    totalFloors: number;
+    totalRooms: number;
+  };
+}
+
+export interface SetupWizardCreateResponse {
+  message: string;
+  data: {
+    buildingId: string;
+    buildingName: string;
+    floorsCreated: number;
+    roomsCreated: number;
+    servicesCreated: number;
+  };
+}

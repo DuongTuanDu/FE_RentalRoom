@@ -5,6 +5,7 @@ import { lazyLoad } from '@/utils/lazyLoad'
 const landlordRoutes = (
   <>
     <Route path='dashboard' element={lazyLoad(() => import('@/pages/DashboardLandlord'))} />
+    <Route path='setup' element={lazyLoad(() => import('@/pages/SetupWizardLandlord'))} />
     <Route path='buildings' element={lazyLoad(() => import('@/pages/BuildingManageLandlord'))} />
     <Route path='rooms' element={lazyLoad(() => import('@/pages/RoomManageLandlord'))} />
     <Route path='floors' element={lazyLoad(() => import('@/pages/FloorManageLandlord'))} />

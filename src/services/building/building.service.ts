@@ -6,6 +6,9 @@ import type {
   CreateQuickBuildingRequest,
   IBuilding,
   IBuildingResponse,
+  SetupWizardCreateResponse,
+  SetupWizardPreviewResponse,
+  SetupWizardRequest,
 } from "@/types/building";
 
 export interface ImportExcelResult {
@@ -89,6 +92,30 @@ export const buildingApi = createApi({
       invalidatesTags: ["Building"],
     }),
 
+    /** Wizard: xem trước (dryRun) danh sách tầng/phòng sẽ tạo, không ghi DB */
+    previewSetupWizard: builder.mutation<
+      SetupWizardPreviewResponse,
+      SetupWizardRequest
+    >({
+      query: (data) => ({
+        url: "/landlords/buildings/setup-wizard",
+        method: "POST",
+        data: { ...data, dryRun: true },
+      }),
+    }),
+
+    /** Wizard: tạo tòa + tầng + phòng + dịch vụ trong 1 lần */
+    setupWizard: builder.mutation<SetupWizardCreateResponse, SetupWizardRequest>(
+      {
+        query: (data) => ({
+          url: "/landlords/buildings/setup-wizard",
+          method: "POST",
+          data: { ...data, dryRun: false },
+        }),
+        invalidatesTags: ["Building"],
+      },
+    ),
+
     updateStatus: builder.mutation<
       CreateBuildingResponse,
       { id: string; status: "active" | "inactive" }
@@ -130,6 +157,8 @@ export const {
   useUpdateBuildingMutation,
   useDeleteBuildingMutation,
   useCreateQuickBuildingMutation,
+  usePreviewSetupWizardMutation,
+  useSetupWizardMutation,
   useUpdateStatusMutation,
   useDownloadImportTemplateMutation,
   useImportFromExcelMutation,

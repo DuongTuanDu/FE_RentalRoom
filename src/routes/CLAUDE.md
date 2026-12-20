@@ -21,7 +21,7 @@ Thêm `<Route>` vào đúng file role (landlord/resident dùng `lazyLoad` từ `
 
 ## Lưu ý đã xác minh
 
-- Path landlord là tương đối (`rooms`, `contracts`…), URL thực = `/landlord/<path>`. Vài tên route khác tên page: `contracts-template` → `ContractTemplateManagement`, `payment-success` → `PaymentSubscription`, `history-subscription`, `availability-management`, `appointment-management`, `building-services`, `building-furniture`, `room-furniture`, `notifications`, `staff-detail` (trỏ thẳng `StaffManagementLandlord/components/ModalStaffDetail`).
+- Path landlord là tương đối (`rooms`, `contracts`…), URL thực = `/landlord/<path>`. Vài tên route khác tên page: `contracts-template` → `ContractTemplateManagement`, `payment-success` → `PaymentSubscription`, `history-subscription`, `availability-management`, `appointment-management`, `building-services`, `building-furniture`, `room-furniture`, `notifications`, `setup` → `SetupWizardLandlord` (chỉ chủ trọ, page tự chặn role khác), `staff-detail` (trỏ thẳng `StaffManagementLandlord/components/ModalStaffDetail`).
 - `landlord/posts/:slug` dùng `pages/PostDetail` (khác bản resident ở route public).
 - `/resident/contact-requests` chỉ `Navigate` về `config.contactRequestPath`.
 - Resident route không có prefix nên `/contracts`, `/settings`… không được trùng path public.

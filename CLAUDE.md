@@ -39,7 +39,7 @@
 
 | Nhóm                | Page (route)                                                                                                                                                             |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Tòa nhà/phòng       | `DashboardLandlord` (`dashboard`) · `BuildingManageLandlord` (`buildings`) · `FloorManageLandlord` (`floors`) · `RoomManageLandlord` (`rooms`) · `RegulationManageLandlord` (`regulations`) |
+| Tòa nhà/phòng       | `DashboardLandlord` (`dashboard`, có checklist thiết lập) · `SetupWizardLandlord` (`setup`, wizard tạo tòa+tầng+phòng+dịch vụ, chỉ chủ trọ) · `BuildingManageLandlord` (`buildings`) · `FloorManageLandlord` (`floors`) · `RoomManageLandlord` (`rooms`) · `RegulationManageLandlord` (`regulations`) |
 | Nội thất/dịch vụ    | `FurnitureManageLandlord` (`furnitures`) · `BuildingFurnitureLandlord` · `RoomFurnitureLandlord` · `ServiceManageLandlord` (`package-services`) · `BuildingServiceManageLandlord` · `UtilityManagement` (`utilities`) · `WasherManagement` (`laundry-devices`) |
 | Bài đăng/khách thuê | `PostManageLandlord` (`posts`) · `ContactManageLandlord` (`contact-management`) · `AvailabilityManageLandlord` + `AppointmentManageLandlord` (lịch hẹn xem phòng) · `ContractManagement` (`contracts`) · `ContractTemplateManagement` · `TermManagement` (`terms`) |
 | Tài chính           | `InvoiceManagement` (`invoices`) · `RevenueManagement` (`revenues`) · `PaymentSubscription` + `HistorySubscription` (mua/lịch sử gói) |

@@ -37,6 +37,7 @@ import {
   useGetOverviewQuery,
 } from "@/services/dashboard/dashboard.service";
 import { Label } from "@/components/ui/label";
+import SetupChecklist from "./components/SetupChecklist";
 
 const DashboardLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState<string>("all");
@@ -121,6 +122,7 @@ const DashboardLandlord = () => {
           <span>Hôm nay: {new Date().toLocaleDateString("vi-VN")}</span>
         </div>
       </div>
+      <SetupChecklist selectedBuildingId={selectedBuildingId} />
       <Card>
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">

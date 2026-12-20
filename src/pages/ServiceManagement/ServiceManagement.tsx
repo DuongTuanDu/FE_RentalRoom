@@ -1,10 +1,21 @@
 import { useState } from "react";
-import { Package, Plus, Edit, Trash2, Clock, Users } from "lucide-react";
+import {
+  Package,
+  Plus,
+  Edit,
+  Trash2,
+  Clock,
+  Users,
+  Power,
+  PowerOff,
+  ClipboardList,
+} from "lucide-react";
 import {
   useGetPackageServicesQuery,
   useCreatePackageMutation,
   useUpdatePackageMutation,
   useDeletePackageMutation,
+  useTogglePackageActiveMutation,
 } from "@/services/package-services/package-services.service";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,20 +32,30 @@ import { useFormatPrice } from "@/hooks/useFormatPrice";
 import { useFormatDate } from "@/hooks/useFormatDate";
 import { ModalPackage } from "./components/ModalPackage";
 import { DeletePackagePopover } from "./components/DeletePackagePopover";
+import { TogglePackageDialog } from "./components/TogglePackageDialog";
 import { toast } from "sonner";
 import type { IPackage as PackageType } from "@/types/package-services";
 import type { CreatePackageRequest } from "@/services/package-services/package-services.service";
 import { ServicePackageActionsGuide } from "./components/ServicePackageActionsGuide";
 import TableLoading from "@/components/TableLoading";
 
+// baseQuery trả lỗi dạng { status, message: <body BE> } → message nằm ở error.message.message
+const getApiErrorMessage = (error: any, fallback: string): string => {
+  const body = error?.message ?? error?.data;
+  if (body && typeof body === "object" && typeof body.message === "string") {
+    return body.message;
+  }
+  return fallback;
+};
+
 const ServiceManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPackage, setEditingPackage] = useState<PackageType | null>(
-    null
+    null,
   );
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletingPackage, setDeletingPackage] = useState<PackageType | null>(
-    null
+    null,
   );
 
   const formatPrice = useFormatPrice();
@@ -45,6 +66,33 @@ const ServiceManagement = () => {
   const [createPackage, { isLoading: isCreating }] = useCreatePackageMutation();
   const [updatePackage, { isLoading: isUpdating }] = useUpdatePackageMutation();
   const [deletePackage, { isLoading: isDeleting }] = useDeletePackageMutation();
+  const [togglePackageActive] = useTogglePackageActiveMutation();
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+
+  const [togglingPackage, setTogglingPackage] = useState<PackageType | null>(
+    null,
+  );
+
+  const handleConfirmToggle = async () => {
+    const pkg = togglingPackage;
+    if (!pkg) return;
+    setTogglingId(pkg._id);
+    try {
+      const res = await togglePackageActive(pkg._id).unwrap();
+      toast.success(
+        res?.message ||
+          (pkg.isActive ? "Đã tắt gói dịch vụ" : "Đã bật gói dịch vụ"),
+      );
+      setTogglingPackage(null);
+    } catch (error: any) {
+      toast.error(
+        getApiErrorMessage(error, "Đổi trạng thái gói dịch vụ thất bại!"),
+      );
+      console.error(error);
+    } finally {
+      setTogglingId(null);
+    }
+  };
 
   // Handlers
   const handleOpenCreateModal = () => {
@@ -79,9 +127,12 @@ const ServiceManagement = () => {
       return true;
     } catch (error: any) {
       toast.error(
-        editingPackage
-          ? "Cập nhật gói dịch vụ thất bại!"
-          : "Thêm gói dịch vụ mới thất bại!"
+        getApiErrorMessage(
+          error,
+          editingPackage
+            ? "Cập nhật gói dịch vụ thất bại!"
+            : "Thêm gói dịch vụ mới thất bại!",
+        ),
       );
       console.error(error);
       return false;
@@ -97,7 +148,7 @@ const ServiceManagement = () => {
       setIsDeleteDialogOpen(false);
       setDeletingPackage(null);
     } catch (error: any) {
-      toast.error("Xóa gói dịch vụ thất bại!");
+      toast.error(getApiErrorMessage(error, "Xóa gói dịch vụ thất bại!"));
       console.error(error);
     }
   };
@@ -148,17 +199,22 @@ const ServiceManagement = () => {
           {data.data.map((pkg) => (
             <Card
               key={pkg._id}
-              className="relative flex flex-col transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-2xl"
+              className={`relative flex flex-col transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-2xl ${
+                pkg.isActive ? "" : "opacity-60"
+              }`}
             >
               <CardHeader>
                 <div className="flex items-start justify-between">
-                  <div className="space-y-1">
-                    <CardTitle className="text-2xl">{pkg.name}</CardTitle>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold">
-                        {formatPrice(pkg.price)}
-                      </span>
-                    </div>
+                  <div className="flex flex-wrap gap-2">
+                    {pkg.type === "trial" ? (
+                      <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">
+                        Dùng thử
+                      </Badge>
+                    ) : (
+                      <Badge className="bg-indigo-600 text-white hover:bg-indigo-600">
+                        Trả phí
+                      </Badge>
+                    )}
                   </div>
                   <Badge
                     variant="outline"
@@ -166,6 +222,14 @@ const ServiceManagement = () => {
                   >
                     {pkg.durationDays} ngày
                   </Badge>
+                </div>
+                <div className="space-y-1">
+                  <CardTitle className="text-2xl">{pkg.name}</CardTitle>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-3xl font-bold">
+                      {formatPrice(pkg.price)}
+                    </span>
+                  </div>
                 </div>
               </CardHeader>
 
@@ -198,6 +262,18 @@ const ServiceManagement = () => {
                       </p>
                     </div>
                   </div>
+
+                  <div className="flex items-center gap-2 text-sm">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100">
+                      <ClipboardList className="h-4 w-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <p className="font-medium">Lượt đăng ký</p>
+                      <p className="text-muted-foreground">
+                        {pkg.subscriptionCount ?? 0} lượt
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-4 border-t">
@@ -207,7 +283,21 @@ const ServiceManagement = () => {
                 </div>
               </CardContent>
 
-              <CardFooter className="flex gap-2">
+              <CardFooter className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex-1 gap-2"
+                  onClick={() => setTogglingPackage(pkg)}
+                  disabled={togglingId === pkg._id}
+                >
+                  {pkg.isActive ? (
+                    <PowerOff className="h-4 w-4" />
+                  ) : (
+                    <Power className="h-4 w-4" />
+                  )}
+                  {pkg.isActive ? "Tắt" : "Bật"}
+                </Button>
                 <Button
                   variant="outline"
                   size="sm"
@@ -244,6 +334,17 @@ const ServiceManagement = () => {
         package={editingPackage}
         onSubmit={handleSubmitPackage}
         isLoading={isCreating || isUpdating}
+      />
+
+      {/* Xác nhận bật/tắt gói */}
+      <TogglePackageDialog
+        open={!!togglingPackage}
+        onOpenChange={(open) => {
+          if (!open) setTogglingPackage(null);
+        }}
+        package={togglingPackage}
+        onConfirm={handleConfirmToggle}
+        isLoading={!!togglingPackage && togglingId === togglingPackage._id}
       />
 
       {/* Delete Package Popover */}

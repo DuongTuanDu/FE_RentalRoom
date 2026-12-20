@@ -163,10 +163,10 @@ export const HistorySubscription = () => {
   } as const;
 
   const STATUS_COLORS = {
-    active: "bg-blue-100 text-blue-800 border-blue-200",
-    expired: "bg-gray-100 text-gray-800 border-gray-200",
-    cancelled: "bg-red-100 text-red-800 border-red-200",
-    upcoming: "bg-blue-100 text-blue-800 border-blue-200",
+    active: "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30",
+    expired: "bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-500/15 dark:text-gray-300 dark:border-gray-500/30",
+    cancelled: "bg-red-100 text-red-800 border-red-200 dark:bg-red-500/15 dark:text-red-300 dark:border-red-500/30",
+    upcoming: "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30",
   };
 
   const activeSubscription = allSubscriptions.find(sub => sub.status === "active");
@@ -253,7 +253,7 @@ export const HistorySubscription = () => {
                 <div className="rounded-lg border overflow-hidden">
                   <Table>
                     <TableHeader>
-                      <TableRow className="bg-slate-50">
+                      <TableRow className="bg-slate-50 dark:bg-muted/40">
                         <TableHead className="w-[60px] font-semibold">STT</TableHead>
                         <TableHead className="font-semibold">Tên gói</TableHead>
                         <TableHead className="font-semibold">Giá</TableHead>
@@ -277,19 +277,19 @@ export const HistorySubscription = () => {
                           <TableRow
                             key={sub._id}
                             className={`
-                              hover:bg-slate-50 transition-all duration-200
-                              ${isActive ? 'bg-blue-50/50 border-l-4 border-l-blue-500 shadow-sm' : ''}
-                              ${isUpcoming ? 'bg-amber-50/30 border-l-4 border-l-amber-400' : ''}
+                              hover:bg-slate-50 dark:hover:bg-muted/40 transition-all duration-200
+                              ${isActive ? 'bg-blue-50/50 dark:bg-blue-500/10 border-l-4 border-l-blue-500 shadow-sm' : ''}
+                              ${isUpcoming ? 'bg-amber-50/30 dark:bg-amber-500/10 border-l-4 border-l-amber-400' : ''}
                             `}
                           >
-                            <TableCell className="text-slate-600">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
+                            <TableCell className="text-slate-600 dark:text-slate-400">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
                             <TableCell className="font-medium">
                               <div className="flex items-center gap-3">
                                 <div>
                                   <div className="font-medium flex items-center gap-2">
                                     {sub.packageId.name}
                                     {isActive && (
-                                      <Badge variant="default" className="text-xs bg-blue-600">
+                                      <Badge variant="default" className="text-xs bg-blue-600 text-white">
                                         Hiện tại
                                       </Badge>
                                     )}
@@ -308,7 +308,7 @@ export const HistorySubscription = () => {
                             </TableCell>
 
                             <TableCell>
-                              <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                              <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30">
                                 {sub.packageId.roomLimit} phòng và {sub.packageId.durationDays} ngày
                               </Badge>
                             </TableCell>
@@ -327,15 +327,15 @@ export const HistorySubscription = () => {
 
                             <TableCell>
                               {isActive ? (
-                                <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 font-medium">
+                                <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 font-medium dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30">
                                   {daysLeft} ngày
                                 </Badge>
                               ) : isUpcoming ? (
-                                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
+                                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                   Chờ kích hoạt
                                 </Badge>
                               ) : sub.status === "expired" ? (
-                                <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200">
+                                <Badge variant="outline" className="bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-500/15 dark:text-gray-300 dark:border-gray-500/30">
                                   0 ngày
                                 </Badge>
                               ) : (
@@ -347,9 +347,9 @@ export const HistorySubscription = () => {
                               <Badge
                                 variant="outline"
                                 className={`flex w-fit items-center gap-1.5 font-medium ${isActive
-                                  ? "bg-blue-100 text-blue-800 border-blue-300"
+                                  ? "bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30"
                                   : isUpcoming
-                                    ? "bg-amber-100 text-amber-800 border-amber-300"
+                                    ? "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30"
                                     : STATUS_COLORS[sub.status as keyof typeof STATUS_COLORS]
                                   }`}
                               >
