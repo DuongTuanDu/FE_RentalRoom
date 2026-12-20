@@ -6,7 +6,8 @@ import axios, {
 } from "axios";
 import { getAccessToken, setAccessToken } from "@/lib/token";
 
-const API_URL = import.meta.env.VITE_APP_API_URl;
+// Bỏ "/" cuối để `${API_URL}/auth/...` không thành "//auth/..." (404)
+const API_URL = String(import.meta.env.VITE_APP_API_URl ?? "").replace(/\/+$/, "");
 const TIMEOUT = 100000;
 
 // Các endpoint không được tự refresh khi gặp 401 (tránh vòng lặp / sai mật khẩu)

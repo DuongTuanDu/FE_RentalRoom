@@ -4,6 +4,7 @@ export default {
   registerPath: '/auth/register',
   adminDashboardPath: '/admin/dashboard',
   landlordDashboardPath: '/landlord/dashboard',
+  landlordSetupWizardPath: '/landlord/setup',
   verifyPath: '/auth/verify',
   sendOtpPath: '/auth/send-otp',
   resetPasswordPath: '/auth/reset-password',

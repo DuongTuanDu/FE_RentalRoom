@@ -19,5 +19,6 @@ Hạ tầng phiên đăng nhập + HTTP. Nghiệp vụ auth tổng thể xem CLA
 
 - Interceptor chỉ refresh khi 401 **và** Redux `isAuthenticated`; bỏ qua URL chứa `/auth/login|refresh-token|logout`.
 - Response refresh dùng `access_token` (snake_case).
+- `API_URL` trong `api-client.ts` được bỏ `/` cuối: `refreshAccessToken` nối chuỗi thủ công (`${API_URL}/auth/refresh-token`), nếu `.env` có `/` cuối sẽ ra `//auth/refresh-token` → 404 (axios instance thì tự gộp baseURL nên không bị).
 - `performLogout` hiện `window.location.replace(config.homePath)` tức về `/` (CLAUDE.md gốc ghi `/auth/login`, code thực tế là trang chủ). Có cờ `isLoggingOut` chống gọi lặp.
 - `store.dispatch` được ép `as any` khi dispatch thunk RTK vì store khai báo `getDefaultMiddleware: any`.

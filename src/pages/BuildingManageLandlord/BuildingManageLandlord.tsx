@@ -9,7 +9,26 @@ import {
   useDownloadImportTemplateMutation,
   useImportFromExcelMutation,
 } from "@/services/building/building.service";
-import { Building2, Search, Plus, Edit, Eye, Zap } from "lucide-react";
+import {
+  Building2,
+  Search,
+  Plus,
+  Edit,
+  Eye,
+  Zap,
+  Wand2,
+  ChevronDown,
+  FileSpreadsheet,
+  Download,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useNavigate } from "react-router-dom";
 import _ from "lodash";
 import {
   Table,
@@ -53,8 +72,13 @@ import { toText } from "@/utils/errors";
 import Permission from "@/layouts/Permission";
 import { BuildingActionsGuide } from "./components/BuildingActionsGuide";
 import TableLoading from "@/components/TableLoading";
+import { useAuth } from "@/hooks/useAuth";
+import config from "@/config/config";
 
 const BuildingManageLandlord = () => {
+  const navigate = useNavigate();
+  const { role } = useAuth();
+  const isLandlord = role === config.roleLandlord;
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -300,16 +324,7 @@ const BuildingManageLandlord = () => {
 
           <Permission permission="building:create">
             <div className="flex flex-wrap gap-3">
-              {/* Nút tải template */}
-              <Button
-                variant="outline"
-                className="gap-2"
-                onClick={handleDownload}
-              >
-                Tải template excel cấu hình tòa
-              </Button>
-
-              {/* Nút import + input ẩn */}
+              {/* input ẩn cho Import Excel */}
               <input
                 ref={fileInputRef}
                 type="file"
@@ -323,28 +338,57 @@ const BuildingManageLandlord = () => {
                   }
                 }}
               />
-              <Button
-                variant="outline"
-                className="gap-2"
-                onClick={openFileDialog}
-                disabled={isImporting}
-              >
-                {isImporting ? "Đang import..." : "Import Excel"}
-              </Button>
-
-              {/* Nút có sẵn */}
-              <Button className="gap-2" onClick={handleOpenCreateModal}>
-                <Plus className="w-4 h-4" />
-                Thêm tòa nhà
-              </Button>
-              <Button
-                variant="outline"
-                className="gap-2"
-                onClick={handleOpenQuickModal}
-              >
-                <Zap className="w-4 h-4" />
-                Thiết lập nhanh
-              </Button>
+              {/* Gom các cách thêm tòa vào 1 nút */}
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger asChild>
+                  <Button className="group gap-2" disabled={isImporting}>
+                    <Plus className="w-4 h-4" />
+                    {isImporting ? <TableLoading /> : "Thêm tòa nhà"}
+                    {/* Mũi tên xoay lên khi menu mở (Radix gắn data-state="open" lên trigger) */}
+                    <ChevronDown className="w-4 h-4 opacity-70 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-64">
+                  {isLandlord && (
+                    <DropdownMenuItem
+                      className="gap-2 py-2"
+                      onSelect={() => navigate(config.landlordSetupWizardPath)}
+                    >
+                      <Wand2 className="w-4 h-4" />
+                      Thiết lập theo hướng dẫn
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem
+                    className="gap-2 py-2"
+                    onSelect={handleOpenQuickModal}
+                  >
+                    <Zap className="w-4 h-4" />
+                    Thiết lập nhanh
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    className="gap-2 py-2"
+                    onSelect={handleOpenCreateModal}
+                  >
+                    <Plus className="w-4 h-4" />
+                    Thêm thủ công
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    className="gap-2 py-2"
+                    onSelect={openFileDialog}
+                  >
+                    <FileSpreadsheet className="w-4 h-4" />
+                    Nhập từ file Excel
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    className="gap-2 py-2"
+                    onSelect={handleDownload}
+                  >
+                    <Download className="w-4 h-4" />
+                    Tải file Excel mẫu
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </Permission>
         </div>

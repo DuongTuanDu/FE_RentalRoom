@@ -7,7 +7,7 @@ Type/interface theo feature (thường prefix `I`, vd `IPost`, `IRoommate`). H�
 | `account.ts` | `account` |
 | `analysis.ts` | `analysis` |
 | `auth.ts` | `auth` (login/register/OTP payload) |
-| `building.ts` · `floor.ts` · `room.ts` | `building` · `floor` · `room` |
+| `building.ts` (gồm type wizard `SetupWizard*`) · `floor.ts` · `room.ts` | `building` · `floor` · `room` |
 | `roommate.ts` | `room` (API người ở ghép, import trong `room.service.ts`) |
 | `building-furniture.ts` · `room-furniture.ts` · `furniture.ts` | `building-furniture` · `room-furniture` · `furniture` |
 | `building-services.ts` | `building-services` |

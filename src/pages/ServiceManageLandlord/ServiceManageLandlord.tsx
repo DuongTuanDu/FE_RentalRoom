@@ -64,8 +64,14 @@ const ServiceManageLandlord = () => {
   const [hasUsedTrial, setHasUsedTrial] = useState(false);
   const [hasPaid, setHasPaid] = useState(false);
 
-  const trialPackage = data?.data?.find((pkg) => pkg.price === 0);
-  const paidPackages = data?.data?.filter((pkg) => pkg.price > 0) || [];
+  // Gói dùng thử / trả phí xác định theo `type` (khớp BE: startTrial dùng gói type "trial"
+  // đang hoạt động, buyPackage chặn gói trial). Gói đã tắt (isActive=false) không hiển thị.
+  const activePackages = data?.data?.filter((pkg) => pkg.isActive) || [];
+  const trialPackage = activePackages.find((pkg) => pkg.type === "trial");
+  const paidPackages = activePackages.filter(
+    (pkg) => pkg.type === "paid" && pkg.price > 0
+  );
+  const isTrialSelected = selectedPackage?.type === "trial";
 
   useEffect(() => {
     const usedTrial =
@@ -121,7 +127,7 @@ const ServiceManageLandlord = () => {
       const response = await buySubscription({
         packageId: selectedPackage._id,
       }).unwrap();
-      if (selectedPackage.price === 0) {
+      if (selectedPackage.type === "trial") {
         toast.success("Kích hoạt gói dùng thử thành công!", {
           description: "Bạn có thể bắt đầu sử dụng các tính năng ngay bây giờ.",
         });
@@ -166,7 +172,7 @@ const ServiceManageLandlord = () => {
 
         {isLoading ? (
           <TableLoading />
-        ) : !data?.data || data.data.length === 0 ? (
+        ) : activePackages.length === 0 ? (
           <Card className="max-w-md mx-auto">
             <CardContent className="text-center py-20 space-y-3">
               <Package className="h-16 w-16 mx-auto text-muted-foreground/50" />
@@ -364,12 +370,12 @@ const ServiceManageLandlord = () => {
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-2">
               <Package className="h-6 w-6 text-primary" />
-              {selectedPackage?.price === 0
+              {isTrialSelected
                 ? "Kích hoạt gói dùng thử"
                 : "Xác nhận mua gói dịch vụ"}
             </DialogTitle>
             <DialogDescription>
-              {selectedPackage?.price === 0
+              {isTrialSelected
                 ? "Bạn sắp kích hoạt gói dùng thử miễn phí"
                 : "Vui lòng xem lại thông tin gói dịch vụ trước khi thanh toán"}
             </DialogDescription>
@@ -389,17 +395,17 @@ const ServiceManageLandlord = () => {
                   </div>
                   <Badge
                     className={
-                      selectedPackage.price === 0
+                      isTrialSelected
                         ? "bg-green-600 text-white"
                         : "bg-blue-600 text-white"
                     }
                   >
-                    {selectedPackage.price === 0 ? "Miễn phí" : "Phổ biến"}
+                    {isTrialSelected ? "Miễn phí" : "Phổ biến"}
                   </Badge>
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  {selectedPackage.price === 0 ? (
+                  {isTrialSelected ? (
                     <span className="text-3xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
                       Miễn phí
                     </span>
@@ -456,7 +462,7 @@ const ServiceManageLandlord = () => {
                 </div>
               </div>
 
-              {selectedPackage.price > 0 && (
+              {!isTrialSelected && (
                 <div className="bg-yellow-50 dark:bg-yellow-950/30 border border-yellow-200 dark:border-yellow-900/60 rounded-lg p-4">
                   <p className="text-sm text-yellow-800 dark:text-yellow-300">
                     <span className="font-semibold">Lưu ý:</span> Sau khi bấm
@@ -480,7 +486,7 @@ const ServiceManageLandlord = () => {
             </Button>
             <Button
               onClick={
-                selectedPackage?.price === 0
+                isTrialSelected
                   ? handleConfirmTrial
                   : handleConfirmPayment
               }
@@ -494,7 +500,7 @@ const ServiceManageLandlord = () => {
                 </>
               ) : (
                 <>
-                  {selectedPackage?.price === 0 ? (
+                  {isTrialSelected ? (
                     <>
                       <Zap className="h-4 w-4 mr-2" />
                       Kích hoạt ngay

@@ -1,6 +1,10 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQuery } from "@/lib/api-client";
-import type { GetPackagesResponse, IPackage } from "@/types/package-services";
+import type {
+  GetPackagesResponse,
+  IPackage,
+  PackageType,
+} from "@/types/package-services";
 
 export interface CreatePackageRequest {
   name: string;
@@ -8,6 +12,7 @@ export interface CreatePackageRequest {
   durationDays: number;
   roomLimit: number;
   description?: string;
+  type?: PackageType;
 }
 
 export const packageServicesApi = createApi({
@@ -47,6 +52,17 @@ export const packageServicesApi = createApi({
       invalidatesTags: ["PackageServices"],
     }),
 
+    togglePackageActive: builder.mutation<
+      { success: boolean; message: string; data: IPackage },
+      string
+    >({
+      query: (id) => ({
+        url: `/admin/packages/${id}/toggle-active`,
+        method: "PATCH",
+      }),
+      invalidatesTags: ["PackageServices"],
+    }),
+
     deletePackage: builder.mutation<{ success: boolean; message: string }, string>({
       query: (id) => ({
         url: `/admin/packages/${id}`,
@@ -62,4 +78,5 @@ export const {
   useCreatePackageMutation,
   useUpdatePackageMutation,
   useDeletePackageMutation,
+  useTogglePackageActiveMutation,
 } = packageServicesApi;

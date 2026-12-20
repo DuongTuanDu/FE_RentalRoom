@@ -9,6 +9,8 @@ import {
   Trash2,
   Clock,
   Users,
+  Tag,
+  Power,
 } from "lucide-react";
 import {
   Card,
@@ -56,12 +58,30 @@ export const ServicePackageActionsGuide = () => {
       availableWhen: "Tại mỗi thẻ gói dịch vụ",
     },
     {
+      icon: Tag,
+      iconBg: "bg-emerald-100 dark:bg-emerald-900/40",
+      iconColor: "text-emerald-600 dark:text-emerald-400",
+      title: "Loại gói",
+      description:
+        "Gói Trả phí phải có giá lớn hơn 0. Gói Dùng thử luôn miễn phí, mỗi chủ trọ chỉ dùng một lần. Không đổi được loại gói khi gói đã có lượt đăng ký.",
+      availableWhen: "Khi tạo hoặc sửa gói",
+    },
+    {
+      icon: Power,
+      iconBg: "bg-slate-100 dark:bg-slate-800/60",
+      iconColor: "text-slate-600 dark:text-slate-300",
+      title: "Bật / Tắt gói",
+      description:
+        "Gói đã tắt sẽ không hiển thị cho chủ trọ, người đang dùng vẫn giữ nguyên. Chỉ một gói dùng thử được bật cùng lúc: muốn đổi gói dùng thử thì tắt gói cũ rồi bật gói mới.",
+      availableWhen: "Tại mỗi thẻ gói dịch vụ",
+    },
+    {
       icon: Clock,
       iconBg: "bg-blue-100 dark:bg-blue-900/40",
       iconColor: "text-blue-600 dark:text-blue-400",
       title: "Thời hạn sử dụng",
       description:
-        "Thiết lập số ngày sử dụng cho mỗi gói (ví dụ: 30 ngày, 365 ngày).",
+        "Thiết lập số ngày sử dụng cho mỗi gói (ví dụ: 30 ngày, 365 ngày). Sửa thời hạn chỉ áp dụng cho lượt đăng ký mới.",
       availableWhen: "Khi tạo hoặc sửa gói",
     },
     {
@@ -70,7 +90,7 @@ export const ServicePackageActionsGuide = () => {
       iconColor: "text-purple-600 dark:text-purple-400",
       title: "Giới hạn phòng",
       description:
-        "Quy định số lượng phòng tối đa mà chủ nhà có thể quản lý với gói dịch vụ này.",
+        "Quy định số lượng phòng tối đa mà chủ nhà có thể quản lý với gói dịch vụ này. Sửa số phòng áp dụng ngay cho người đang dùng gói.",
       availableWhen: "Khi tạo hoặc sửa gói",
     },
   ];
