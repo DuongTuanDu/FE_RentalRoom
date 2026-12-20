@@ -42,14 +42,17 @@ interface CreateUtilityBulkDialogProps {
   onSuccess?: () => void;
 }
 
+const getDefaultMonth = () => (new Date().getMonth() + 1).toString();
+const getDefaultYear = () => new Date().getFullYear().toString();
+
 export const CreateUtilityBulkDialog = ({
   open,
   onOpenChange,
   onSuccess,
 }: CreateUtilityBulkDialogProps) => {
   const [buildingId, setBuildingId] = useState("");
-  const [periodMonth, setPeriodMonth] = useState("");
-  const [periodYear, setPeriodYear] = useState("");
+  const [periodMonth, setPeriodMonth] = useState(getDefaultMonth);
+  const [periodYear, setPeriodYear] = useState(getDefaultYear);
   const [readings, setReadings] = useState<BulkReadingItem[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [errors, setErrors] = useState<{
@@ -80,21 +83,18 @@ export const CreateUtilityBulkDialog = ({
     }
   );
 
-  // Set default period to current month/year when dialog opens
-  useEffect(() => {
-    if (open) {
-      const now = new Date();
-      setPeriodMonth((now.getMonth() + 1).toString());
-      setPeriodYear(now.getFullYear().toString());
-      setReadings([]);
-      setBuildingId("");
-      setErrors({});
-    }
-  }, [open]);
+  const resetForm = () => {
+    setPeriodMonth(getDefaultMonth());
+    setPeriodYear(getDefaultYear());
+    setReadings([]);
+    setBuildingId("");
+    setSearchQuery("");
+    setErrors({});
+  };
 
-  // Initialize readings from rooms data
+  // Initialize readings from rooms data (only when the fetched data changes)
   useEffect(() => {
-    if (roomsData?.data && open) {
+    if (roomsData?.data) {
       const initialReadings: BulkReadingItem[] = roomsData.data.map((room) => {
         const electricityReading = room.readingTemplate?.electricity;
         const waterReading = room.readingTemplate?.water;
@@ -107,7 +107,7 @@ export const CreateUtilityBulkDialog = ({
       });
       setReadings(initialReadings);
     }
-  }, [roomsData, open]);
+  }, [roomsData]);
 
   const handleAddReading = () => {
     setReadings([
@@ -205,6 +205,7 @@ export const CreateUtilityBulkDialog = ({
         })),
       }).unwrap();
 
+      resetForm();
       onOpenChange(false);
       toast.success("Thành công", {
         description: `Tạo ${validReadings.length} chỉ số điện nước thành công`,

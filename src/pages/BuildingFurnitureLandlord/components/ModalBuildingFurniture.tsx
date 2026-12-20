@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
   Dialog,
-  DialogContent,
+  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -40,7 +40,7 @@ interface ModalBuildingFurnitureProps {
     data:
       | IFurnitureBuildingRequest
       | { id: string; data: IFurnitureBuildingRequestUpdate }
-  ) => void;
+  ) => unknown;
   isLoading: boolean;
 }
 
@@ -98,6 +98,20 @@ export const ModalBuildingFurniture = ({
 
   const statusValue = watch("status");
 
+  const wasEditRef = useRef(false);
+
+  const resetCreateDraft = () => {
+    setBuildingId(selectedBuildingId || "");
+    setSelectedFurnitures([]);
+    setFurnitureConfigs({});
+    reset({
+      quantityPerRoom: 0,
+      totalQuantity: 0,
+      status: "active",
+      notes: "",
+    });
+  };
+
   useEffect(() => {
     if (buildingFurniture) {
       // Edit mode
@@ -107,18 +121,17 @@ export const ModalBuildingFurniture = ({
         status: buildingFurniture.status as "active" | "inactive",
         notes: buildingFurniture.notes || "",
       });
+      wasEditRef.current = true;
     } else {
-      // Create mode
-      setBuildingId(selectedBuildingId || "");
-      setSelectedFurnitures([]);
-      setFurnitureConfigs({});
-      reset({
-        quantityPerRoom: 0,
-        totalQuantity: 0,
-        status: "active",
-        notes: "",
-      });
+      // Create mode: giữ nguyên bản nháp khi đóng/mở lại; chỉ reset khi vừa thoát edit
+      if (wasEditRef.current) {
+        wasEditRef.current = false;
+        resetCreateDraft();
+      } else if (selectedFurnitures.length === 0) {
+        setBuildingId(selectedBuildingId || "");
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [buildingFurniture, selectedBuildingId, reset, open]);
 
   const handleFormSubmit = (data: IFurnitureBuildingRequestUpdate) => {
@@ -130,7 +143,7 @@ export const ModalBuildingFurniture = ({
     }
   };
 
-  const handleCreateSubmit = () => {
+  const handleCreateSubmit = async () => {
     if (!buildingId || selectedFurnitures.length === 0) return;
 
     const items: IFurnitureBuildingItem[] = selectedFurnitures.map(
@@ -155,7 +168,8 @@ export const ModalBuildingFurniture = ({
       dryRun: false,
     };
 
-    onSubmit(requestData);
+    const ok = await onSubmit(requestData);
+    if (ok === true) resetCreateDraft();
   };
 
   const handleSelectFurniture = (furnitureId: string) => {
@@ -215,7 +229,7 @@ export const ModalBuildingFurniture = ({
         <DialogHeader>
           <DialogTitle>
             {isEdit ? "Cập nhật Nội Thất Tòa Nhà" : "Thêm Nội Thất Cho Tòa Nhà"}
-          </DialogTitle>
+          </DialogTitle>
         </DialogHeader>
 
         {isEdit ? (

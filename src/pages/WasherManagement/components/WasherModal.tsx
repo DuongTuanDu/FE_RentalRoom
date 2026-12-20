@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -38,6 +38,12 @@ const washerSchema = z.object({
 
 type WasherFormValues = z.infer<typeof washerSchema>;
 
+const getDefaultForm = (): WasherFormValues => ({
+  name: "",
+  type: "washer",
+  tuyaDeviceId: "",
+});
+
 interface WasherModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -48,7 +54,7 @@ interface WasherModalProps {
     floorId: string;
     deviceId?: string;
     data: ILaundryDeviceRequest;
-  }) => Promise<void>;
+  }) => Promise<boolean | void>;
   isSubmitting: boolean;
 }
 
@@ -62,33 +68,30 @@ export const WasherModal = ({
 }: WasherModalProps) => {
   const form = useForm<WasherFormValues>({
     resolver: zodResolver(washerSchema),
-    defaultValues: {
-      name: "",
-      type: "washer",
-      tuyaDeviceId: "",
-    },
+    defaultValues: getDefaultForm(),
   });
 
+  const wasEditing = useRef(false);
+
+  // Edit: đổ dữ liệu theo item. Chuyển từ edit sang tạo mới: về form trống.
+  // Tạo mới: giữ nguyên nội dung đang nhập khi đóng/mở lại.
   useEffect(() => {
-    if (open) {
-      if (editingWasher) {
+    if (editingWasher) {
+      wasEditing.current = true;
+      if (open) {
         form.reset({
           name: editingWasher.name,
           type: editingWasher.type,
           tuyaDeviceId: editingWasher.tuyaDeviceId,
         });
-      } else {
-        form.reset({
-          name: "",
-          type: "washer",
-          tuyaDeviceId: "",
-        });
       }
+    } else if (wasEditing.current) {
+      wasEditing.current = false;
+      form.reset(getDefaultForm());
     }
   }, [open, editingWasher, form]);
 
   const handleClose = () => {
-    form.reset();
     onOpenChange(false);
   };
 
@@ -113,7 +116,9 @@ export const WasherModal = ({
           data: values,
         };
 
-    await onSubmit(payload);
+    const ok = await onSubmit(payload);
+    if (ok === false) return;
+    form.reset(getDefaultForm());
     handleClose();
   };
 

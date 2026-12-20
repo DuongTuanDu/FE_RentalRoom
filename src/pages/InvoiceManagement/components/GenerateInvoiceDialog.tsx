@@ -66,9 +66,23 @@ interface InvoiceItem {
 interface GenerateInvoiceDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (data: IGenerateInvoiceRequest) => void;
+  onSubmit: (data: IGenerateInvoiceRequest) => void | boolean | Promise<void | boolean>;
   isLoading: boolean;
 }
+
+const getDefaultPeriod = () => {
+  const now = new Date();
+  const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  const y = lastDay.getFullYear();
+  const m = String(lastDay.getMonth() + 1).padStart(2, "0");
+  const d = String(lastDay.getDate()).padStart(2, "0");
+  return {
+    periodMonth: String(now.getMonth() + 1),
+    periodYear: String(now.getFullYear()),
+    // Due date defaults to end of current month
+    dueDate: `${y}-${m}-${d}`,
+  };
+};
 
 export const GenerateInvoiceDialog = ({
   open,
@@ -79,9 +93,9 @@ export const GenerateInvoiceDialog = ({
   const [buildingId, setBuildingId] = useState("");
   const [roomId, setRoomId] = useState("");
   const [contractId, setContractId] = useState("");
-  const [periodMonth, setPeriodMonth] = useState("");
-  const [periodYear, setPeriodYear] = useState("");
-  const [dueDate, setDueDate] = useState("");
+  const [periodMonth, setPeriodMonth] = useState(() => getDefaultPeriod().periodMonth);
+  const [periodYear, setPeriodYear] = useState(() => getDefaultPeriod().periodYear);
+  const [dueDate, setDueDate] = useState(() => getDefaultPeriod().dueDate);
   const [dueDateError, setDueDateError] = useState("");
   const [includeRent, setIncludeRent] = useState(true);
   const [items, setItems] = useState<InvoiceItem[]>([]);
@@ -210,32 +224,18 @@ export const GenerateInvoiceDialog = ({
     return true;
   };
 
-  useEffect(() => {
-    if (open) {
-      const now = new Date();
-      setPeriodMonth(String(now.getMonth() + 1));
-      setPeriodYear(String(now.getFullYear()));
-
-      // Set due date to end of current month
-      const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-      const year = lastDay.getFullYear();
-      const month = String(lastDay.getMonth() + 1).padStart(2, "0");
-      const day = String(lastDay.getDate()).padStart(2, "0");
-      setDueDate(`${year}-${month}-${day}`);
-      setDueDateError("");
-    }
-  }, [open]);
-
-  // Reset form when dialog closes
-  useEffect(() => {
-    if (!open) {
-      setBuildingId("");
-      setRoomId("");
-      setContractId("");
-      setIncludeRent(true);
-      setItems([]);
-    }
-  }, [open]);
+  const resetForm = () => {
+    const def = getDefaultPeriod();
+    setBuildingId("");
+    setRoomId("");
+    setContractId("");
+    setPeriodMonth(def.periodMonth);
+    setPeriodYear(def.periodYear);
+    setDueDate(def.dueDate);
+    setDueDateError("");
+    setIncludeRent(true);
+    setItems([]);
+  };
 
   const handleAddItem = () => {
     setItems([
@@ -273,7 +273,7 @@ export const GenerateInvoiceDialog = ({
     setItems(newItems);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!roomId || !periodMonth || !periodYear || !dueDate) {
       return;
@@ -284,7 +284,7 @@ export const GenerateInvoiceDialog = ({
       return;
     }
 
-    onSubmit({
+    const ok = await onSubmit({
       roomId,
       periodMonth: Number(periodMonth),
       periodYear: Number(periodYear),
@@ -298,6 +298,8 @@ export const GenerateInvoiceDialog = ({
         amount: item.amount,
       })),
     });
+    // Parent returns true on success -> only then clear the draft
+    if (ok === true) resetForm();
   };
 
   return (

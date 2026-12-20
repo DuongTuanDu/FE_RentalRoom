@@ -156,21 +156,11 @@ export const CreateMaintenanceModal = ({
     }
   }, [open, availableRooms, selectedRoomId, roomId, form]);
 
-  // Reset selectedRoomId when modal closes
-  useEffect(() => {
-    if (!open) {
-      setSelectedRoomId("");
-      form.setValue("roomId", "");
-    }
-  }, [open, form]);
-
-  // Set default furnitureId when provided
+  // Set default furnitureId when provided (giữ nguyên bản nháp khi không có default)
   useEffect(() => {
     if (defaultFurnitureId && open) {
       form.setValue("furnitureId", defaultFurnitureId);
       form.setValue("category", "furniture"); // Set category to furniture if defaultFurnitureId is provided
-    } else if (open && !defaultFurnitureId) {
-      form.setValue("furnitureId", "");
     }
   }, [defaultFurnitureId, open, form]);
 
@@ -217,6 +207,7 @@ export const CreateMaintenanceModal = ({
       await createMaintenance(formData as any).unwrap();
       toast.success("Tạo yêu cầu bảo trì thành công");
       form.reset();
+      setSelectedRoomId("");
       setSelectedFiles([]);
       setFurnitureInputValue("");
       setFurnitureComboboxOpen(false);
@@ -231,8 +222,6 @@ export const CreateMaintenanceModal = ({
 
   const handleClose = () => {
     if (!isLoading && !uploadingImages) {
-      form.reset();
-      setSelectedFiles([]);
       setFurnitureInputValue("");
       setFurnitureComboboxOpen(false);
       onOpenChange(false);

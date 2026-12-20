@@ -338,6 +338,7 @@ const InvoiceManagement = () => {
       } else {
         toast.success("Tạo hóa đơn hàng loạt thành công!");
         setIsGenerateMonthlyDialogOpen(false);
+        return true;
       }
     } catch (error: any) {
       // Xử lý lỗi từ API response
@@ -373,6 +374,7 @@ const InvoiceManagement = () => {
       }).unwrap();
       toast.success("Tạo hóa đơn thành công!");
       setIsGenerateInvoiceDialogOpen(false);
+      return true;
     } catch (error: any) {
       toast.error(error?.message?.message || "Tạo hóa đơn thất bại!");
     }
@@ -447,9 +449,9 @@ const InvoiceManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             Quản lý Hóa đơn
           </h1>
           <p className="text-muted-foreground">
@@ -1042,7 +1044,7 @@ const InvoiceManagement = () => {
           </div>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between pt-4">
+          <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-slate-600">
               Hiển thị{" "}
               <span className="font-medium">
@@ -1055,7 +1057,7 @@ const InvoiceManagement = () => {
               trong tổng số <span className="font-medium">{totalItems}</span>{" "}
               hóa đơn
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Select
                 value={String(pageLimit)}
                 onValueChange={(v) => setPageLimit(Number(v))}

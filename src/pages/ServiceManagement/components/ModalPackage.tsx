@@ -1,10 +1,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   Dialog,
-  DialogContent,
+  DialogContent,
+
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -46,11 +47,19 @@ const packageSchema = z.object({
 
 type PackageFormValues = z.infer<typeof packageSchema>;
 
+const getDefaultForm = (): PackageFormValues => ({
+  name: "",
+  price: 0,
+  durationDays: 30,
+  roomLimit: 10,
+  description: "",
+});
+
 interface ModalPackageProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   package?: IPackage | null;
-  onSubmit: (data: CreatePackageRequest) => Promise<void>;
+  onSubmit: (data: CreatePackageRequest) => Promise<boolean | void>;
   isLoading?: boolean;
 }
 
@@ -65,19 +74,17 @@ export const ModalPackage = ({
 
   const form = useForm<PackageFormValues>({
     resolver: zodResolver(packageSchema) as any,
-    defaultValues: {
-      name: "",
-      price: 0,
-      durationDays: 30,
-      roomLimit: 10,
-      description: "",
-    },
+    defaultValues: getDefaultForm(),
   });
 
-  // Reset form when modal opens or package changes
+  const wasEditing = useRef(false);
+
+  // Edit: đổ dữ liệu theo gói. Chuyển từ edit sang tạo mới: về form trống.
+  // Tạo mới: giữ nguyên nội dung đang nhập khi đóng/mở lại.
   useEffect(() => {
-    if (open) {
-      if (pkg) {
+    if (pkg) {
+      wasEditing.current = true;
+      if (open) {
         form.reset({
           name: pkg.name,
           price: pkg.price,
@@ -85,20 +92,16 @@ export const ModalPackage = ({
           roomLimit: pkg.roomLimit,
           description: pkg.description || "",
         });
-      } else {
-        form.reset({
-          name: "",
-          price: 0,
-          durationDays: 30,
-          roomLimit: 10,
-          description: "",
-        });
       }
+    } else if (wasEditing.current) {
+      wasEditing.current = false;
+      form.reset(getDefaultForm());
     }
   }, [open, pkg, form]);
 
   const handleSubmit = async (data: PackageFormValues) => {
-    await onSubmit(data);
+    const ok = await onSubmit(data);
+    if (ok !== false) form.reset(getDefaultForm());
   };
 
   return (

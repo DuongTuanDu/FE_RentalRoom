@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -53,7 +53,7 @@ interface GenerateMonthlyInvoiceDialogProps {
       unitPrice: number;
       amount: number;
     }[];
-  }) => void;
+  }) => void | boolean | Promise<void | boolean>;
   isLoading: boolean;
 }
 
@@ -65,6 +65,14 @@ interface ExtraItem {
   amount: number;
 }
 
+const getDefaultPeriod = () => {
+  const now = new Date();
+  return {
+    periodMonth: String(now.getMonth() + 1),
+    periodYear: String(now.getFullYear()),
+  };
+};
+
 export const GenerateMonthlyInvoiceDialog = ({
   open,
   onOpenChange,
@@ -72,8 +80,8 @@ export const GenerateMonthlyInvoiceDialog = ({
   isLoading,
 }: GenerateMonthlyInvoiceDialogProps) => {
   const [buildingId, setBuildingId] = useState("");
-  const [periodMonth, setPeriodMonth] = useState("");
-  const [periodYear, setPeriodYear] = useState("");
+  const [periodMonth, setPeriodMonth] = useState(() => getDefaultPeriod().periodMonth);
+  const [periodYear, setPeriodYear] = useState(() => getDefaultPeriod().periodYear);
   const [includeRent, setIncludeRent] = useState(true);
   const [extraItems, setExtraItems] = useState<ExtraItem[]>([]);
 
@@ -109,23 +117,14 @@ export const GenerateMonthlyInvoiceDialog = ({
       }
     );
 
-  // Set default to current month/year
-  useEffect(() => {
-    if (open) {
-      const now = new Date();
-      setPeriodMonth(String(now.getMonth() + 1));
-      setPeriodYear(String(now.getFullYear()));
-    }
-  }, [open]);
-
-  // Reset form when dialog closes
-  useEffect(() => {
-    if (!open) {
-      setBuildingId("");
-      setIncludeRent(true);
-      setExtraItems([]);
-    }
-  }, [open]);
+  const resetForm = () => {
+    const def = getDefaultPeriod();
+    setBuildingId("");
+    setPeriodMonth(def.periodMonth);
+    setPeriodYear(def.periodYear);
+    setIncludeRent(true);
+    setExtraItems([]);
+  };
 
   const handleAddExtraItem = () => {
     setExtraItems([
@@ -161,12 +160,12 @@ export const GenerateMonthlyInvoiceDialog = ({
     setExtraItems(newItems);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!buildingId || !periodMonth || !periodYear) {
       return;
     }
-    onSubmit({
+    const ok = await onSubmit({
       buildingId,
       periodMonth: Number(periodMonth),
       periodYear: Number(periodYear),
@@ -179,6 +178,8 @@ export const GenerateMonthlyInvoiceDialog = ({
         amount: item.amount,
       })),
     });
+    // Parent returns true on full success -> only then clear the draft
+    if (ok === true) resetForm();
   };
 
   return (

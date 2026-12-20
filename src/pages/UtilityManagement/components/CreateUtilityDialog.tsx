@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Droplets, Loader2, Zap } from "lucide-react";
+import { BuildingSelectCombobox } from "@/pages/FloorManageLandlord/components/BuildingSelectCombobox";
 import { RoomCompletedContractSelectCombobox } from "@/pages/InvoiceManagement/components/RoomCompletedContractSelectCombobox";
 import {
   useCreateUtilityReadingMutation,
@@ -32,19 +33,25 @@ interface CreateUtilityDialogProps {
   onSuccess?: () => void;
 }
 
+const getDefaultForm = () => {
+  const now = new Date();
+  return {
+    roomId: "",
+    periodMonth: (now.getMonth() + 1).toString(),
+    periodYear: now.getFullYear().toString(),
+    eCurrentIndex: "",
+    wCurrentIndex: "",
+  };
+};
+
 export const CreateUtilityDialog = ({
   open,
   onOpenChange,
-  buildingId,
+  buildingId: initialBuildingId,
   onSuccess,
 }: CreateUtilityDialogProps) => {
-  const [formData, setFormData] = useState({
-    roomId: "",
-    periodMonth: "",
-    periodYear: "",
-    eCurrentIndex: "",
-    wCurrentIndex: "",
-  });
+  const [buildingId, setBuildingId] = useState(initialBuildingId || "");
+  const [formData, setFormData] = useState(getDefaultForm);
 
   const [errors, setErrors] = useState({
     eCurrentIndex: "",
@@ -138,22 +145,12 @@ export const CreateUtilityDialog = ({
   const currentYear = new Date().getFullYear();
   const yearOptions = Array.from({ length: 10 }, (_, i) => currentYear - 5 + i);
 
-  // Set default period to current month/year when dialog opens
+  // Giữ nguyên form khi đóng/mở lại; chỉ lấy tòa nhà mặc định nếu chưa chọn
   useEffect(() => {
-    if (open) {
-      const now = new Date();
-      setFormData({
-        roomId: "",
-        periodMonth: (now.getMonth() + 1).toString(),
-        periodYear: now.getFullYear().toString(),
-        eCurrentIndex: "",
-        wCurrentIndex: "",
-      });
-      setErrors({
-        eCurrentIndex: "",
-        wCurrentIndex: "",
-      });
+    if (open && !buildingId && initialBuildingId) {
+      setBuildingId(initialBuildingId);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   // Validate current index against previous reading
@@ -295,6 +292,9 @@ export const CreateUtilityDialog = ({
         }).unwrap();
       }
 
+      setBuildingId(initialBuildingId || "");
+      setFormData(getDefaultForm());
+      setErrors({ eCurrentIndex: "", wCurrentIndex: "" });
       onOpenChange(false);
       toast.success("Thành công", {
         description: "Tạo chỉ số điện nước thành công",
@@ -317,6 +317,19 @@ export const CreateUtilityDialog = ({
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label>
+              Tòa nhà <span className="text-red-500">*</span>
+            </Label>
+            <BuildingSelectCombobox
+              value={buildingId}
+              onValueChange={(value) => {
+                setBuildingId(value);
+                setFormData((prev) => ({ ...prev, roomId: "" }));
+              }}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>
               Phòng <span className="text-red-500">*</span>
             </Label>
             <RoomCompletedContractSelectCombobox
@@ -324,7 +337,8 @@ export const CreateUtilityDialog = ({
               onValueChange={(value) =>
                 setFormData((prev) => ({ ...prev, roomId: value }))
               }
-              buildingId={buildingId}
+              buildingId={buildingId || undefined}
+              disabled={!buildingId}
             />
           </div>
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -39,13 +39,6 @@ export const RequestTerminateDialog = ({
   const [requestTerminate, { isLoading: isRequesting }] =
     useRequestTerminateMutation();
 
-  useEffect(() => {
-    if (open) {
-      setReason("");
-      setNote("");
-    }
-  }, [open]);
-
   const handleRequestTerminate = async () => {
     if (!contractId) return;
 
@@ -64,6 +57,8 @@ export const RequestTerminateDialog = ({
       }).unwrap();
 
       toast.success("Gửi yêu cầu chấm dứt hợp đồng thành công");
+      setReason("");
+      setNote("");
       onOpenChange(false);
       onSuccess?.();
     } catch (error: any) {

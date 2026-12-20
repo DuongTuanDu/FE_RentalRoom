@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -37,14 +37,6 @@ export const RequestExtendDialog = ({
   );
   const [requestExtend, { isLoading: isRequesting }] = useRequestExtendMutation();
 
-  // Reset form when dialog opens
-  useEffect(() => {
-    if (open) {
-      setMonths("");
-      setNote("");
-    }
-  }, [open]);
-
   const handleRequestExtend = async () => {
     if (!contractId) return;
 
@@ -68,6 +60,8 @@ export const RequestExtendDialog = ({
       }).unwrap();
 
       toast.success("Gửi yêu cầu gia hạn thành công");
+      setMonths("");
+      setNote("");
       onOpenChange(false);
       onSuccess?.();
     } catch (error: any) {

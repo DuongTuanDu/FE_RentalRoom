@@ -63,7 +63,7 @@ const LandlordScheduleManagement = () => {
   >(null);
   const [currentOverride, setCurrentOverride] = useState<IScheduleOverride>({
     date: "",
-    isAvailable: false,
+    isAvailable: true,
     startTime: "",
     endTime: "",
     note: "",
@@ -178,16 +178,21 @@ const LandlordScheduleManagement = () => {
       setEditingOverrideIndex(index);
       setCurrentOverride(overrides[index]);
     } else {
+      // Giữ nguyên bản nháp create; chỉ reset khi vừa thoát edit
+      if (editingOverrideIndex !== null) resetCurrentOverride();
       setEditingOverrideIndex(null);
-      setCurrentOverride({
-        date: "",
-        isAvailable: true,
-        startTime: "",
-        endTime: "",
-        note: "",
-      });
     }
     setIsOverrideDialogOpen(true);
+  };
+
+  const resetCurrentOverride = () => {
+    setCurrentOverride({
+      date: "",
+      isAvailable: true,
+      startTime: "",
+      endTime: "",
+      note: "",
+    });
   };
 
   const handleSaveOverride = () => {
@@ -204,6 +209,7 @@ const LandlordScheduleManagement = () => {
       );
     } else {
       setOverrides((prev) => [...prev, currentOverride]);
+      resetCurrentOverride();
     }
 
     setIsOverrideDialogOpen(false);
@@ -222,9 +228,9 @@ const LandlordScheduleManagement = () => {
   return (
     <div className="min-h-screen">
       <div className="mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Quản lý Lịch Xem Phòng
             </h1>
             <p className="text-slate-600 mt-1">

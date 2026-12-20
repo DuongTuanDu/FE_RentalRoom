@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -51,7 +51,7 @@ type BuildingFormValues = z.infer<typeof buildingSchema>;
 interface ModalBuildingProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (data: BuildingFormValues) => Promise<void>;
+  onSubmit: (data: BuildingFormValues) => Promise<boolean | void>;
   isLoading?: boolean;
   editingBuilding?: IBuilding | null;
 }
@@ -60,6 +60,16 @@ const indexWTypeOptions = [
   { value: "byNumber", label: "Theo chỉ số" },
   { value: "byPerson", label: "Theo đầu người" },
 ];
+
+const getDefaultForm = (): BuildingFormValues => ({
+  name: "",
+  address: "",
+  eIndexType: "byNumber",
+  ePrice: 0,
+  wIndexType: "byNumber",
+  wPrice: 0,
+  description: "",
+});
 
 const ModalBuilding = ({
   open,
@@ -72,21 +82,16 @@ const ModalBuilding = ({
 
   const form = useForm<BuildingFormValues>({
     resolver: zodResolver(buildingSchema) as any,
-    defaultValues: {
-      name: "",
-      address: "",
-      eIndexType: "byNumber",
-      ePrice: 0,
-      wIndexType: "byNumber",
-      wPrice: 0,
-      description: "",
-    },
+    defaultValues: getDefaultForm(),
   });
+  const wasEditingRef = useRef(false);
 
-  // Reset form khi modal đóng hoặc khi editingBuilding thay đổi
+  // Edit: nạp dữ liệu từ editingBuilding. Create: giữ nguyên bản nháp khi đóng/mở lại,
+  // chỉ reset khi chuyển từ edit sang create hoặc sau khi tạo thành công.
   useEffect(() => {
     if (open) {
       if (editingBuilding) {
+        wasEditingRef.current = true;
         form.reset({
           name: editingBuilding.name,
           address: editingBuilding.address,
@@ -96,22 +101,16 @@ const ModalBuilding = ({
           wPrice: editingBuilding.wPrice,
           description: editingBuilding.description || "",
         });
-      } else {
-        form.reset({
-          name: "",
-          address: "",
-          eIndexType: "byNumber",
-          ePrice: 0,
-          wIndexType: "byNumber",
-          wPrice: 0,
-          description: "",
-        });
+      } else if (wasEditingRef.current) {
+        wasEditingRef.current = false;
+        form.reset(getDefaultForm());
       }
     }
   }, [open, editingBuilding, form]);
 
   const handleSubmit = async (data: BuildingFormValues) => {
-    await onSubmit(data);
+    const ok = await onSubmit(data);
+    if (ok && !isEditMode) form.reset(getDefaultForm());
   };
 
   return (

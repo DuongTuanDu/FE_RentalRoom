@@ -190,8 +190,9 @@ const BuildingServiceManageLandlord = () => {
   };
 
   const openCreateModal = () => {
+    // Giữ nguyên bản nháp create; chỉ reset khi vừa thoát edit
+    if (isEdit) resetForm();
     setIsEdit(false);
-    resetForm();
     setIsModalOpen(true);
   };
 
@@ -239,9 +240,9 @@ const BuildingServiceManageLandlord = () => {
   return (
     <div className="mx-auto space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             Quản lý dịch vụ tòa nhà
           </h1>
           <p className="text-muted-foreground">

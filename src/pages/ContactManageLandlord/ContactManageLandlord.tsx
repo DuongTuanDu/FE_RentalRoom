@@ -237,7 +237,7 @@ const ContactManageLandlord = () => {
     <div>
       <div className="mx-auto space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Quản lý Yêu cầu Hợp đồng
           </h1>
           <p className="text-slate-600 mt-1">
@@ -493,7 +493,7 @@ const ContactManageLandlord = () => {
                 </div>
 
                 {data && data.pagination.total > 0 && totalPages > 0 && (
-                  <div className="flex items-center justify-between pt-4">
+                  <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm text-slate-600">
                       Hiển thị{" "}
                       <span className="font-medium">
@@ -512,7 +512,7 @@ const ContactManageLandlord = () => {
                       </span>{" "}
                       yêu cầu
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <Button
                         variant="outline"
                         size="sm"

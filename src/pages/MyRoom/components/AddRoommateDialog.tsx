@@ -98,6 +98,8 @@ export const AddRoommateDialog = ({
       toast.success("Đã thêm người ở cùng vào phòng");
       setSelectedUserIds([]);
       setSearchQuery("");
+      setDebouncedSearch("");
+      debouncedSetSearch.cancel();
       onSuccess?.();
     } catch (error: any) {
       toast.error(
@@ -107,12 +109,6 @@ export const AddRoommateDialog = ({
   };
 
   const handleClose = (open: boolean) => {
-    if (!open) {
-      setSelectedUserIds([]);
-      setSearchQuery("");
-      setDebouncedSearch("");
-      debouncedSetSearch.cancel();
-    }
     onOpenChange(open);
   };
 

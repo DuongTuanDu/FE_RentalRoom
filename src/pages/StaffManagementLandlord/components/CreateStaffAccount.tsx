@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { UserPlus, Loader2, Building, Shield, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,19 +33,21 @@ interface ModalCreateStaffAccountProps {
   onSuccess?: () => void;
 }
 
+const getDefaultForm = () => ({
+  email: "",
+  fullName: "",
+  phoneNumber: "",
+  dob: "",
+  gender: "male",
+  address: "",
+});
+
 const ModalCreateStaffAccount = ({
   open,
   onOpenChange,
   onSuccess,
 }: ModalCreateStaffAccountProps) => {
-  const [formData, setFormData] = useState({
-    email: "",
-    fullName: "",
-    phoneNumber: "",
-    dob: "",
-    gender: "male",
-    address: "",
-  });
+  const [formData, setFormData] = useState(getDefaultForm);
 
   const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
   const [selectedBuildings, setSelectedBuildings] = useState<string[]>([]);
@@ -62,29 +64,22 @@ const ModalCreateStaffAccount = ({
       status: "active",
     });
 
-  useEffect(() => {
-    if (!open) {
-      setFormData({
-        email: "",
-        fullName: "",
-        phoneNumber: "",
-        dob: "",
-        gender: "male",
-        address: "",
-      });
-      setSelectedPermissions([]);
-      setSelectedBuildings([]);
-      setErrors({});
-    }
-  }, [open]);
+  // Chỉ gán quyền "view" mặc định một lần (khi có dữ liệu), không ghi đè lựa chọn của user khi mở lại
+  const initializedPermissionsRef = useRef(false);
+  const getDefaultPermissions = () =>
+    (allPermissions ?? [])
+      .filter((permission: IPermission) => permission.action === "view")
+      .map((permission: IPermission) => permission.code);
 
   useEffect(() => {
-    if (open && allPermissions && allPermissions.length > 0) {
-      const viewPermissions = allPermissions
-        .filter((permission: IPermission) => permission.action === "view")
-        .map((permission: IPermission) => permission.code);
-
-      setSelectedPermissions(viewPermissions);
+    if (
+      open &&
+      allPermissions &&
+      allPermissions.length > 0 &&
+      !initializedPermissionsRef.current
+    ) {
+      initializedPermissionsRef.current = true;
+      setSelectedPermissions(getDefaultPermissions());
     }
   }, [open, allPermissions]);
 
@@ -224,7 +219,7 @@ const ModalCreateStaffAccount = ({
     }
 
     try {
-      selectedPermissions.push("building:view");
+      const permissionsToSend = Array.from(new Set([...selectedPermissions, "building:view"]));
 
       const response = await createStaff({
         email: formData.email,
@@ -234,11 +229,16 @@ const ModalCreateStaffAccount = ({
         gender: formData.gender,
         address: formData.address,
         assignedBuildings: selectedBuildings,
-        permissions: selectedPermissions,
+        permissions: permissionsToSend,
       }).unwrap();
 
       // Hiển thị message thành công từ Backend
       toast.success(response?.message || "Tạo tài khoản nhân viên thành công");
+
+      setFormData(getDefaultForm());
+      setSelectedPermissions(getDefaultPermissions());
+      setSelectedBuildings([]);
+      setErrors({});
 
       await onSuccess?.();
       onOpenChange(false);

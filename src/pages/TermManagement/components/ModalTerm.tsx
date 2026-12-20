@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { ITerm } from "@/types/term";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import type { Element } from "slate";
 import { SlateEditor } from "./SlateEditor";
 import { htmlToSlate, slateToHtml } from "./slateHelpers";
@@ -27,7 +27,7 @@ interface ModalTermProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   term: ITerm | null;
-  onSubmit: (data: { name: string; description: string; status?: "active" | "inactive" }) => void;
+  onSubmit: (data: { name: string; description: string; status?: "active" | "inactive" }) => Promise<boolean | void> | void;
   isLoading?: boolean;
 }
 
@@ -43,15 +43,22 @@ export const ModalTerm = ({ open, onOpenChange, term, onSubmit, isLoading = fals
   );
 
   const [slateValue, setSlateValue] = useState<SlateValue>(initialValue);
+  const [name, setName] = useState("");
+  const wasEditingRef = useRef(false);
 
-  // Reset value khi modal mở/đóng hoặc term thay đổi
+  // Edit: nạp mô tả từ term. Create: giữ bản nháp khi đóng/mở lại,
+  // chỉ reset khi chuyển từ edit sang create hoặc sau khi tạo thành công.
   useEffect(() => {
     if (open) {
-      const html = term?.description || "";
-      const value = htmlToSlate(html);
-      setSlateValue(value);
-    } else {
-      setSlateValue(initialValue);
+      if (term) {
+        wasEditingRef.current = true;
+        setName(term.name || "");
+        setSlateValue(htmlToSlate(term.description || ""));
+      } else if (wasEditingRef.current) {
+        wasEditingRef.current = false;
+        setName("");
+        setSlateValue(initialValue);
+      }
     }
   }, [open, term, initialValue]);
 
@@ -62,21 +69,25 @@ export const ModalTerm = ({ open, onOpenChange, term, onSubmit, isLoading = fals
           <DialogTitle>{term ? "Chỉnh sửa điều khoản" : "Thêm điều khoản"}</DialogTitle>
         </DialogHeader>
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
             const formData = new FormData(e.currentTarget as HTMLFormElement);
-            const name = String(formData.get("name") || "").trim();
+            const trimmedName = name.trim();
             const status = term
               ? (String(formData.get("status") || term.status) as "active" | "inactive")
               : undefined;
             const description = slateToHtml(slateValue);
-            onSubmit({ name, description: description.trim(), status });
+            const ok = await onSubmit({ name: trimmedName, description: description.trim(), status });
+            if (ok && !term) {
+              setName("");
+              setSlateValue(initialValue);
+            }
           }}
           className="space-y-4"
         >
           <div className="space-y-2">
             <Label htmlFor="name">Tên điều khoản</Label>
-            <Input id="name" name="name" defaultValue={term?.name || ""} placeholder="Nhập tên" />
+            <Input id="name" name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nhập tên" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="description">Mô tả</Label>
