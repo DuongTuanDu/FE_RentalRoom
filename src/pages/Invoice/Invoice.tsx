@@ -318,13 +318,13 @@ const Invoice = () => {
     <div className="p-4">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg shadow-lg">
               <FileText className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-slate-900">
+              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
                 Hóa đơn của tôi
               </h1>
               <p className="text-slate-600 mt-1">
@@ -711,7 +711,7 @@ const Invoice = () => {
             </div>
 
             {/* Pagination */}
-            <div className="flex items-center justify-between pt-4">
+            <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-slate-600">
                 Hiển thị{" "}
                 <span className="font-medium">
@@ -724,7 +724,7 @@ const Invoice = () => {
                 trong tổng số{" "}
                 <span className="font-medium">{totalItems}</span> hóa đơn
               </p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Select
                   value={pageLimit.toString()}
                   onValueChange={(v) => {

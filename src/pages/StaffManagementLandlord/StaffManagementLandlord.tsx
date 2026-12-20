@@ -184,9 +184,9 @@ const StaffManagementLandlord = () => {
   return (
     <div className="min-h-screen">
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
               Quản lý người quản lý tòa nhà
             </h1>
             <p className="text-slate-600 mt-1">
@@ -426,7 +426,7 @@ const StaffManagementLandlord = () => {
                   </Table>
                 </div>
 
-                <div className="flex items-center justify-between pt-4">
+                <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm text-slate-600">
                     Hiển thị{" "}
                     <span className="font-medium">
@@ -440,7 +440,7 @@ const StaffManagementLandlord = () => {
                     <span className="font-medium">{filteredStaff.length}</span>{" "}
                     quản lý
                   </p>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Select
                       value={pageLimit.toString()}
                       onValueChange={(value) => {

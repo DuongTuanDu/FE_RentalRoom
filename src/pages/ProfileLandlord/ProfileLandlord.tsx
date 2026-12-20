@@ -208,7 +208,7 @@ const   ProfileLandlord = () => {
                 <div className="flex items-center gap-3 mb-3">
                   {!isEditingName ? (
                     <>
-                      <h1 className="text-3xl font-bold">{fullName || "Chưa đặt tên"}</h1>
+                      <h1 className="text-2xl sm:text-3xl font-bold">{fullName || "Chưa đặt tên"}</h1>
                       <Button
                         size="icon"
                         variant="ghost"

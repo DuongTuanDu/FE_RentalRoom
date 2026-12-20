@@ -157,9 +157,9 @@ const NotificationManagement = () => {
   return (
     <div>
       <div className="mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Quản lý Thông báo
             </h1>
             <p className="text-slate-600 mt-1">
@@ -367,7 +367,7 @@ const NotificationManagement = () => {
                   </Table>
                 </div>
 
-                <div className="flex items-center justify-between pt-4">
+                <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm text-slate-600">
                     Hiển thị{" "}
                     <span className="font-medium">
@@ -386,7 +386,7 @@ const NotificationManagement = () => {
                     </span>{" "}
                     thông báo
                   </p>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Select
                       value={pageLimit.toString()}
                       onValueChange={(value) => {

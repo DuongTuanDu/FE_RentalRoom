@@ -155,7 +155,7 @@ const ServiceManageLandlord = () => {
     <div className="space-y-6">
       <div className="space-y-8">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             Chọn gói dịch vụ phù hợp
           </h1>
           <p className="text-muted-foreground">

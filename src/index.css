@@ -386,14 +386,6 @@
   }
 }
 
-/* Mobile: sidebar overlay */
-@media (max-width: 767px) {
-  [data-slot="sidebar"] {
-    position: fixed;
-    z-index: 40;
-  }
-}
-
 /* Line clamp utilities */
 .line-clamp-1 {
   overflow: hidden;

@@ -219,7 +219,7 @@ const MyAppointments = () => {
             <Calendar className="w-8 h-8 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Lịch hẹn xem phòng của tôi
             </h1>
             <p className="text-slate-600">

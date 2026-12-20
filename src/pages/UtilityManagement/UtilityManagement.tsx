@@ -221,10 +221,10 @@ const UtilityManagement = () => {
   return (
     <div className="mx-auto">
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div>
-              <h1 className="text-3xl font-bold text-slate-900">
+              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
                 Quản lý điện nước
               </h1>
               <p className="text-slate-600 mt-1">
@@ -378,7 +378,7 @@ const UtilityManagement = () => {
                     <TableHeader>
                       <TableRow className="bg-slate-50 dark:bg-muted/50">
                         <TableHead className="w-[60px] font-semibold">STT</TableHead>
-                        <TableHead className="font-semibold sticky left-0 bg-slate-50 dark:bg-slate-900 z-10">
+                        <TableHead className="font-semibold">
                           Phòng
                         </TableHead>
                         <TableHead className="font-semibold">Kỳ</TableHead>
@@ -400,7 +400,7 @@ const UtilityManagement = () => {
                         <TableHead className="font-semibold">
                           Trạng thái
                         </TableHead>
-                        <TableHead className="text-center font-semibold sticky right-0 bg-slate-50 dark:bg-slate-900 z-10">
+                        <TableHead className="text-center font-semibold">
                           Thao tác
                         </TableHead>
                       </TableRow>
@@ -416,7 +416,7 @@ const UtilityManagement = () => {
                             className="hover:bg-slate-50 dark:hover:bg-muted/40"
                           >
                             <TableCell className="text-slate-600 dark:text-slate-300">{(currentPage - 1) * pageLimit + index + 1}</TableCell>
-                            <TableCell className="text-slate-600 dark:text-slate-300 sticky left-0 bg-white dark:bg-slate-900 z-10 font-medium">
+                            <TableCell className="text-slate-600 dark:text-slate-300 font-medium">
                               Phòng {item.roomId?.roomNumber || "—"}
                             </TableCell>
                             <TableCell className="text-slate-600 dark:text-slate-300">
@@ -465,7 +465,7 @@ const UtilityManagement = () => {
                             {/* Trạng thái */}
                             <TableCell>{getStatusBadge(item?.status || "")}</TableCell>
                             {/* Thao tác */}
-                            <TableCell className="sticky right-0 bg-white dark:bg-slate-900 z-10">
+                            <TableCell>
                               <div className="flex items-center justify-center gap-2">
                                 <TooltipProvider>
                                   <Tooltip>
@@ -567,7 +567,7 @@ const UtilityManagement = () => {
 
                 {/* Pagination */}
                 {totalPages > 0 && (
-                  <div className="flex items-center justify-between pt-4">
+                  <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-sm text-slate-600">
                       Hiển thị{" "}
                       <span className="font-medium">
@@ -580,7 +580,7 @@ const UtilityManagement = () => {
                       trong tổng số{" "}
                       <span className="font-medium">{data.total}</span> chỉ số
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <Select
                           value={pageLimit.toString()}
                           onValueChange={(value) => {
