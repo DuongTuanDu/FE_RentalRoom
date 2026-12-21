@@ -15,7 +15,7 @@ Chi tiết bài đăng, 2 phiên bản theo ngữ cảnh. `slug` dạng `<slug>-
 | `PostDetailResident.tsx` | Bản công khai: `useGetPostDetailsResidentsQuery(id)`, đánh giá tòa (`useGetBuildingRatingsQuery`, limit 1), CTA đặt lịch / yêu cầu hợp đồng, xem chi tiết tòa |
 | `components/ImageGallery.tsx` | Gallery ảnh (state `index`) dùng cho cả 2 bản |
 | `components/BookingAppointment.tsx` | Modal đặt lịch xem phòng: lịch tháng, khung giờ trống, tên/SĐT/ghi chú |
-| `components/CreateContact.tsx` | Modal yêu cầu tạo hợp đồng: tên, SĐT (validate regex SĐT VN), chọn phòng, ghi chú |
+| `components/CreateContact.tsx` | Modal yêu cầu tạo hợp đồng: tên, SĐT (validate regex SĐT VN), chọn phòng, ghi chú. Giữ bản nháp khi đóng/mở lại, chỉ reset (về tên/SĐT trong hồ sơ) sau khi gửi thành công; ở `MyAppointment` modal bị unmount khi đóng nên bản nháp không giữ được |
 
 ## Luồng / state (Resident)
 

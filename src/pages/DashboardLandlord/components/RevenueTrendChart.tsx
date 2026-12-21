@@ -22,7 +22,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useFormatPrice } from "@/hooks/useFormatPrice";
 import type { IRevenueTrendResponse } from "@/services/dashboard/dashboard.service";
-import { formatMoneyShort, formatNumber } from "../utils";
+import { formatNumber } from "../utils";
 
 interface ChartRow {
   name: string;
@@ -75,7 +75,7 @@ const RevenueTooltip = ({
         <span className="font-semibold">{formatPrice(row.revenue)}</span>
       </div>
       <p className="mb-1.5 ml-3.5 text-xs text-muted-foreground">
-        Từ hóa đơn {formatMoneyShort(row.fromInvoices)} · thu khác {formatMoneyShort(row.other)}
+        Từ hóa đơn {formatPrice(row.fromInvoices)} · thu khác {formatPrice(row.other)}
       </p>
       <div className="flex justify-between gap-3">
         <span className="flex items-center gap-1.5">
@@ -157,9 +157,9 @@ const RevenueTrendChart = ({ data, year, isLoading }: Props) => {
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  width={64}
+                  width={88}
                   tick={{ fill: "#6b7280", fontSize: 12 }}
-                  tickFormatter={(v: number) => formatMoneyShort(v)}
+                  tickFormatter={(v: number) => formatNumber(v)}
                 />
                 <Tooltip content={<RevenueTooltip year={year} />} cursor={{ fill: "#f1f5f9" }} />
                 <Legend wrapperStyle={{ paddingTop: 12 }} iconType="circle" />

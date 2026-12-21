@@ -10,6 +10,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Phone, User, FileText, DoorOpen } from "lucide-react";
 import { toast } from "sonner";
@@ -149,8 +156,9 @@ const CreateContact = ({
         description: "Yêu cầu liên hệ đã được gửi thành công",
       });
 
-      setContactName("");
-      setContactPhone("");
+      // Chỉ reset bản nháp sau khi gửi thành công
+      setContactName(profileData?.user.userInfo?.fullName || "");
+      setContactPhone(profileData?.user.userInfo?.phoneNumber || "");
       setTenantNote("");
       setSelectedRoomId("");
       setErrors({
@@ -172,10 +180,7 @@ const CreateContact = ({
 
   const handleClose = () => {
     if (!isSubmitting) {
-      setContactName("");
-      setContactPhone("");
-      setTenantNote("");
-      setSelectedRoomId("");
+      // Giữ nguyên bản nháp khi đóng, chỉ xóa thông báo lỗi
       setErrors({
         contactName: "",
         contactPhone: "",
@@ -194,17 +199,14 @@ const CreateContact = ({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl">Yêu cầu tạo hợp đồng</DialogTitle>
-          <DialogDescription>
-            Chọn phòng và nhập thông tin để gửi yêu cầu tạo hợp đồng
-          </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 py-4">
+        <div className="space-y-4">
           {(postTitle || buildingName) && (
-            <div className="bg-slate-50 p-4 rounded-lg space-y-2">
+            <div className="bg-slate-100 p-4 rounded-lg space-y-2">
               {postTitle && (
                 <div>
                   <Label className="text-xs text-slate-500">Bài đăng</Label>
@@ -226,44 +228,47 @@ const CreateContact = ({
                 <DoorOpen className="w-4 h-4" />
                 Chọn phòng muốn thuê <span className="text-red-500">*</span>
               </Label>
-              <select
-                id="roomSelect"
-                className={`w-full border rounded-md p-2 ${
-                  errors.selectedRoomId ? "border-red-500" : ""
-                }`}
+              <Select
                 value={selectedRoomId}
-                onChange={(e) => {
-                  setSelectedRoomId(e.target.value);
+                onValueChange={(value) => {
+                  setSelectedRoomId(value);
                   if (errors.selectedRoomId) {
                     setErrors({ ...errors, selectedRoomId: "" });
                   }
                 }}
                 disabled={isSubmitting}
               >
-                <option value="">-- Chọn phòng --</option>
-                {rooms
-                  .filter((r) => r.status === "available" || r.isSoonAvailable)
-                  .map((room) => {
-                    let soonText = "";
-                    if (room.isSoonAvailable) {
-                      const dateStr = room.expectedAvailableDate
-                        ? new Date(
-                            room.expectedAvailableDate
-                          ).toLocaleDateString("vi-VN")
-                        : "Sắp tới";
-                      soonText = ` (Trống từ ${dateStr})`;
-                    }
+                <SelectTrigger
+                  id="roomSelect"
+                  className={`w-full ${errors.selectedRoomId ? "border-red-500" : ""}`}
+                >
+                  <SelectValue placeholder="-- Chọn phòng --" />
+                </SelectTrigger>
+                <SelectContent className="max-h-[200px] overflow-y-auto">
+                  {rooms
+                    .filter((r) => r.status === "available" || r.isSoonAvailable)
+                    .map((room) => {
+                      let soonText = "";
+                      if (room.isSoonAvailable) {
+                        const dateStr = room.expectedAvailableDate
+                          ? new Date(
+                              room.expectedAvailableDate
+                            ).toLocaleDateString("vi-VN")
+                          : "Sắp tới";
+                        soonText = ` (Trống từ ${dateStr})`;
+                      }
 
-                    return (
-                      <option key={room._id} value={room._id}>
-                        Phòng {room.roomNumber}
-                        {room.area ? ` (${room.area}m²)` : ""}
-                        {room.price ? ` - ${room.price.toLocaleString()}đ` : ""}
-                        {soonText}
-                      </option>
-                    );
-                  })}
-              </select>
+                      return (
+                        <SelectItem key={room._id} value={room._id}>
+                          Phòng {room.roomNumber}
+                          {room.area ? ` (${room.area}m²)` : ""}
+                          {room.price ? ` - ${room.price.toLocaleString()}đ` : ""}
+                          {soonText}
+                        </SelectItem>
+                      );
+                    })}
+                </SelectContent>
+              </Select>
               {errors.selectedRoomId && (
                 <p className="text-xs text-red-500">{errors.selectedRoomId}</p>
               )}

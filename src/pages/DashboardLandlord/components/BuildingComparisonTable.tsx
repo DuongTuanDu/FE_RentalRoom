@@ -17,7 +17,8 @@ import type {
   IFinanceBuilding,
   IOverviewStats,
 } from "@/services/dashboard/dashboard.service";
-import { formatMoneyShort, percent } from "../utils";
+import { useFormatPrice } from "@/hooks/useFormatPrice";
+import { percent } from "../utils";
 
 interface Props {
   overview: IOverviewStats[];
@@ -27,6 +28,7 @@ interface Props {
 
 /** Chỉ hiện khi xem "Tất cả tòa nhà" và có từ 2 tòa trở lên */
 const BuildingComparisonTable = ({ overview, finance, monthLabel }: Props) => {
+  const formatPrice = useFormatPrice();
   const financeMap = new Map(finance.map((f) => [String(f.buildingId), f]));
 
   return (
@@ -57,8 +59,8 @@ const BuildingComparisonTable = ({ overview, finance, monthLabel }: Props) => {
                   <TableCell>
                     {b.totalRoomsRented}/{b.totalRooms} · {percent(b.totalRoomsRented, b.totalRooms)}%
                   </TableCell>
-                  <TableCell className="text-right">{formatMoneyShort(f?.receivable ?? 0)}</TableCell>
-                  <TableCell className="text-right">{formatMoneyShort(f?.collected ?? 0)}</TableCell>
+                  <TableCell className="text-right">{formatPrice(f?.receivable ?? 0)}</TableCell>
+                  <TableCell className="text-right">{formatPrice(f?.collected ?? 0)}</TableCell>
                   <TableCell
                     className={
                       (f?.overdueAmount ?? 0) > 0
@@ -66,7 +68,7 @@ const BuildingComparisonTable = ({ overview, finance, monthLabel }: Props) => {
                         : "text-right"
                     }
                   >
-                    {formatMoneyShort(f?.overdueAmount ?? 0)}
+                    {formatPrice(f?.overdueAmount ?? 0)}
                   </TableCell>
                 </TableRow>
               );
