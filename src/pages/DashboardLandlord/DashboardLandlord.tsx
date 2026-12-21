@@ -1,20 +1,6 @@
-import { useState, useMemo } from "react";
-import {
-  Users,
-  DoorOpen,
-  FileText,
-  Building2,
-  TrendingUp,
-  Calendar,
-} from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { useMemo, useState } from "react";
+import { Building2, Calendar } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -23,367 +9,209 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-  Legend,
-} from "recharts";
-import {
   useGetActivityQuery,
+  useGetExpiringContractsQuery,
+  useGetFinanceQuery,
   useGetOverviewQuery,
+  useGetRevenueTrendQuery,
+  useGetTodosQuery,
+  useGetUtilityTrendQuery,
 } from "@/services/dashboard/dashboard.service";
-import { Label } from "@/components/ui/label";
 import SetupChecklist from "./components/SetupChecklist";
+import RoomStatsCards from "./components/RoomStatsCards";
+import type { RoomStats } from "./components/RoomStatsCards";
+import FinanceCards from "./components/FinanceCards";
+import type { FinanceTotals } from "./components/FinanceCards";
+import TodoList from "./components/TodoList";
+import RevenueTrendChart from "./components/RevenueTrendChart";
+import BuildingComparisonTable from "./components/BuildingComparisonTable";
+import ExpiringContractsCard from "./components/ExpiringContractsCard";
+import UtilityTrendChart from "./components/UtilityTrendChart";
+import ActivityChart from "./components/ActivityChart";
+import { currentMonthValue, parseMonthValue } from "./utils";
+
+const EMPTY_ROOM_STATS: RoomStats = {
+  totalPeople: 0,
+  totalRooms: 0,
+  totalRoomsAvailable: 0,
+  totalRoomsRented: 0,
+  activeContracts: 0,
+  vacantRentLoss: 0,
+  longestVacantDays: 0,
+  expiringContracts30: 0,
+  pendingRenewals: 0,
+};
+
+const EMPTY_FINANCE: FinanceTotals = {
+  receivable: 0,
+  collected: 0,
+  overdueAmount: 0,
+  overdueCount: 0,
+  transferPendingCount: 0,
+  revenue: 0,
+  expense: 0,
+  prevRevenue: 0,
+  prevExpense: 0,
+};
+
+// Số liệu tài chính đổi ở trang khác (hóa đơn, thu chi) nên luôn tải lại khi vào trang.
+// Dùng currentData: đổi tòa/tháng thì hiện khung chờ thay vì số liệu của lựa chọn cũ.
+const FRESH = { refetchOnMountOrArgChange: true } as const;
 
 const DashboardLandlord = () => {
   const [selectedBuildingId, setSelectedBuildingId] = useState<string>("all");
+  const [selectedMonth, setSelectedMonth] = useState<string>(currentMonthValue);
 
-  const { data: overviewRes, isLoading: isOverviewLoading } =
-    useGetOverviewQuery({});
+  const buildingId = selectedBuildingId === "all" ? undefined : selectedBuildingId;
+  const { year, month } = parseMonthValue(selectedMonth);
+  const monthLabel = `tháng ${month}/${year}`;
 
-  const { data: activityRes, isLoading: isActivityLoading } =
-    useGetActivityQuery({
-      buildingId: selectedBuildingId === "all" ? undefined : selectedBuildingId,
-    });
+  const { data: overviewRes, isLoading: isOverviewLoading } = useGetOverviewQuery({}, FRESH);
+  const { currentData: financeRes, isFetching: isFinanceLoadingRaw } = useGetFinanceQuery(
+    { month: selectedMonth },
+    FRESH
+  );
+  const isFinanceLoading = isFinanceLoadingRaw && !financeRes;
+  const { currentData: todosRes, isFetching: isTodosLoadingRaw } = useGetTodosQuery(
+    { buildingId, month: selectedMonth },
+    FRESH
+  );
+  const isTodosLoading = isTodosLoadingRaw && !todosRes;
+  const { currentData: trendRes, isFetching: isTrendLoadingRaw } = useGetRevenueTrendQuery(
+    { buildingId, year },
+    FRESH
+  );
+  const isTrendLoading = isTrendLoadingRaw && !trendRes;
+  const { currentData: expiringRes, isFetching: isExpiringLoadingRaw } = useGetExpiringContractsQuery(
+    { buildingId, days: 60 },
+    FRESH
+  );
+  const isExpiringLoading = isExpiringLoadingRaw && !expiringRes;
+  const { currentData: utilityRes, isFetching: isUtilityLoadingRaw } = useGetUtilityTrendQuery(
+    { buildingId, year, month: selectedMonth },
+    FRESH
+  );
+  const isUtilityLoading = isUtilityLoadingRaw && !utilityRes;
+  const { data: activityRes, isLoading: isActivityLoading } = useGetActivityQuery({ buildingId });
 
-  const overviewStats = useMemo(() => {
+  const overviewList = useMemo(() => overviewRes?.data ?? [], [overviewRes]);
+  const financeList = useMemo(() => financeRes?.data?.buildings ?? [], [financeRes]);
+
+  // Overview và finance trả theo từng tòa: cộng lại khi xem tất cả, lấy 1 dòng khi chọn 1 tòa
+  const roomStats = useMemo<RoomStats | null>(() => {
     if (!overviewRes?.data) return null;
+    const rows = buildingId
+      ? overviewList.filter((b) => b.buildingId === buildingId)
+      : overviewList;
+    return rows.reduce<RoomStats>(
+      (acc, b) => ({
+        totalPeople: acc.totalPeople + b.totalPeople,
+        totalRooms: acc.totalRooms + (b.totalRooms ?? 0),
+        totalRoomsAvailable: acc.totalRoomsAvailable + b.totalRoomsAvailable,
+        totalRoomsRented: acc.totalRoomsRented + b.totalRoomsRented,
+        activeContracts: acc.activeContracts + b.activeContracts,
+        vacantRentLoss: acc.vacantRentLoss + (b.vacantRentLoss ?? 0),
+        longestVacantDays: Math.max(acc.longestVacantDays, b.longestVacantDays ?? 0),
+        expiringContracts30: acc.expiringContracts30 + (b.expiringContracts30 ?? 0),
+        pendingRenewals: acc.pendingRenewals + (b.pendingRenewals ?? 0),
+      }),
+      { ...EMPTY_ROOM_STATS }
+    );
+  }, [overviewRes, overviewList, buildingId]);
 
-    const list = overviewRes.data;
+  const financeTotals = useMemo<FinanceTotals | null>(() => {
+    if (!financeRes?.data) return null;
+    const rows = buildingId
+      ? financeList.filter((b) => b.buildingId === buildingId)
+      : financeList;
+    return rows.reduce<FinanceTotals>(
+      (acc, b) => {
+        const next = { ...acc };
+        (Object.keys(EMPTY_FINANCE) as (keyof FinanceTotals)[]).forEach((k) => {
+          next[k] = acc[k] + (b[k] ?? 0);
+        });
+        return next;
+      },
+      { ...EMPTY_FINANCE }
+    );
+  }, [financeRes, financeList, buildingId]);
 
-    const buildingsList = list.map((b) => ({
-      id: b.buildingId,
-      name: b.buildingName,
-    }));
-
-    let stats = {
-      totalPeople: 0,
-      totalRoomsAvailable: 0,
-      totalRoomsRented: 0,
-      activeContracts: 0,
-    };
-
-    if (selectedBuildingId === "all") {
-      stats = list.reduce(
-        (acc, curr) => ({
-          totalPeople: acc.totalPeople + curr.totalPeople,
-          totalRoomsAvailable:
-            acc.totalRoomsAvailable + curr.totalRoomsAvailable,
-          totalRoomsRented: acc.totalRoomsRented + curr.totalRoomsRented,
-          activeContracts: acc.activeContracts + curr.activeContracts,
-        }),
-        stats
-      );
-    } else {
-      const found = list.find((b) => b.buildingId === selectedBuildingId);
-      if (found) {
-        stats = {
-          totalPeople: found.totalPeople,
-          totalRoomsAvailable: found.totalRoomsAvailable,
-          totalRoomsRented: found.totalRoomsRented,
-          activeContracts: found.activeContracts,
-        };
-      }
-    }
-
-    return { stats, buildingsList };
-  }, [overviewRes, selectedBuildingId]);
-
-  const chartData = useMemo(() => {
-    if (!activityRes?.data) return [];
-    const { labels, series } = activityRes.data;
-
-    if (!labels || !series) return [];
-
-    return labels.map((label, index) => ({
-      name: label,
-      "Bài đăng": series.postsActive?.[index] || 0,
-      "Liên hệ": series.contactsActive?.[index] || 0,
-    }));
-  }, [activityRes]);
+  const showAllBuildings = selectedBuildingId === "all";
 
   return (
     <div className="mx-auto space-y-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
-            Thống kê
-          </h1>
-          <p className="text-muted-foreground">
-            Tổng quan hoạt động kinh doanh của bạn
-          </p>
-        </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-3 py-1 rounded-md border">
-          <Calendar className="h-4 w-4" />
-          <span>Hôm nay: {new Date().toLocaleDateString("vi-VN")}</span>
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Thống kê</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <Select
+            value={selectedBuildingId}
+            onValueChange={setSelectedBuildingId}
+            disabled={isOverviewLoading}
+          >
+            <SelectTrigger className="w-[200px]" aria-label="Chọn tòa nhà">
+              <SelectValue placeholder="Chọn tòa nhà" />
+            </SelectTrigger>
+            <SelectContent align="end">
+              <SelectItem value="all">
+                <div className="flex items-center gap-2">
+                  <Building2 className="h-4 w-4" />
+                  <span>Tất cả tòa nhà</span>
+                </div>
+              </SelectItem>
+              {overviewList.map((b) => (
+                <SelectItem key={b.buildingId} value={b.buildingId}>
+                  <div className="flex items-center gap-2">
+                    <Building2 className="h-4 w-4 text-slate-500" />
+                    <span className="truncate">{b.buildingName}</span>
+                  </div>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <div className="relative">
+            <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              id="dashboard-month"
+              type="month"
+              aria-label="Chọn tháng"
+              className="w-[170px] pl-9"
+              value={selectedMonth}
+              max={currentMonthValue()}
+              onChange={(e) => e.target.value && setSelectedMonth(e.target.value)}
+            />
+          </div>
         </div>
       </div>
+
       <SetupChecklist selectedBuildingId={selectedBuildingId} />
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            Thông tin tìm kiếm
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <Label>Tòa nhà</Label>
-              <Select
-                value={selectedBuildingId}
-                onValueChange={setSelectedBuildingId}
-                disabled={isOverviewLoading}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Chọn tòa nhà" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">
-                    <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4" />
-                      <span>Tất cả tòa nhà</span>
-                    </div>
-                  </SelectItem>
-                  {overviewStats?.buildingsList.map((b) => (
-                    <SelectItem key={b.id} value={b.id}>
-                      <div className="flex items-center gap-2">
-                        <Building2 className="h-4 w-4 text-slate-500" />
-                        <span className="truncate">{b.name}</span>
-                      </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {/*Tổng số phòng đã thuê */}
-        <Card>
-          <CardContent className="py-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-sm font-medium text-muted-foreground">
-                  Phòng đang thuê
-                </p>
-                <div className="flex items-baseline gap-2">
-                  {isOverviewLoading ? (
-                    <Skeleton className="h-9 w-16" />
-                  ) : (
-                    <span className="text-3xl font-bold text-slate-900">
-                      {overviewStats?.stats.totalRoomsRented || 0}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-1 text-xs text-green-600 font-medium">
-                  <TrendingUp className="h-3 w-3" />
-                  <span>Đang hoạt động tốt</span>
-                </div>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
-                <DoorOpen className="h-6 w-6 text-blue-600" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Tổng số phòng trống */}
-        <Card>
-          <CardContent className="py-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-sm font-medium text-muted-foreground">
-                  Phòng trống
-                </p>
-                <div className="flex items-baseline gap-2">
-                  {isOverviewLoading ? (
-                    <Skeleton className="h-9 w-16" />
-                  ) : (
-                    <span className="text-3xl font-bold text-orange-600">
-                      {overviewStats?.stats.totalRoomsAvailable || 0}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-1 text-xs text-orange-600 font-medium">
-                  <span>Cần tìm khách thuê</span>
-                </div>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-orange-100">
-                <Building2 className="h-6 w-6 text-orange-600" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Số người đang ở */}
-        <Card>
-          <CardContent className="py-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-sm font-medium text-muted-foreground">
-                  Tổng cư dân
-                </p>
-                <div className="flex items-baseline gap-2">
-                  {isOverviewLoading ? (
-                    <Skeleton className="h-9 w-16" />
-                  ) : (
-                    <span className="text-3xl font-bold text-indigo-600">
-                      {overviewStats?.stats.totalPeople || 0}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-1 text-xs text-indigo-600 font-medium">
-                  <Users className="h-3 w-3" />
-                  <span>Người đang cư trú</span>
-                </div>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100">
-                <Users className="h-6 w-6 text-indigo-600" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Hợp đồng hiệu lực */}
-        <Card>
-          <CardContent className="py-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-sm font-medium text-muted-foreground">
-                  Hợp đồng hiệu lực
-                </p>
-                <div className="flex items-baseline gap-2">
-                  {isOverviewLoading ? (
-                    <Skeleton className="h-9 w-16" />
-                  ) : (
-                    <span className="text-3xl font-bold text-green-600">
-                      {overviewStats?.stats.activeContracts || 0}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-1 text-xs text-green-600 font-medium">
-                  <TrendingUp className="h-3 w-3" />
-                  <span>Đang hoạt động</span>
-                </div>
-              </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
-                <FileText className="h-6 w-6 text-green-600" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <RoomStatsCards stats={roomStats} isLoading={isOverviewLoading} />
+        <FinanceCards totals={financeTotals} monthLabel={monthLabel} isLoading={isFinanceLoading} />
       </div>
 
-      {/* --- CHART SECTION --- */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="text-lg">Hoạt động gần đây</CardTitle>
-              <CardDescription>
-                Thống kê số lượng bài đăng và liên hệ từ khách thuê trong 6
-                tháng qua
-              </CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="pl-0">
-          {isActivityLoading ? (
-            <div className="h-[400px] w-full pl-6 pr-4">
-              <Skeleton className="h-full w-full" />
-            </div>
-          ) : (
-            <div className="h-[400px] w-full pr-4">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={chartData}
-                  margin={{
-                    top: 20,
-                    right: 10,
-                    left: 0,
-                    bottom: 0,
-                  }}
-                >
-                  <defs>
-                    <linearGradient id="colorPost" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#8884d8" stopOpacity={0.8} />
-                      <stop offset="95%" stopColor="#8884d8" stopOpacity={0} />
-                    </linearGradient>
-                    <linearGradient
-                      id="colorContact"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop offset="5%" stopColor="#82ca9d" stopOpacity={0.8} />
-                      <stop offset="95%" stopColor="#82ca9d" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    vertical={false}
-                    stroke="#e5e7eb"
-                  />
-                  <XAxis
-                    dataKey="name"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: "#6b7280", fontSize: 12 }}
-                    dy={10}
-                  />
-                  <YAxis
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: "#6b7280", fontSize: 12 }}
-                    allowDecimals={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "white",
-                      borderRadius: "8px",
-                      border: "1px solid #e2e8f0",
-                      boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-                      padding: "12px",
-                    }}
-                    itemStyle={{ fontSize: "14px", fontWeight: 500 }}
-                  />
-                  <Legend
-                    wrapperStyle={{ paddingTop: "20px" }}
-                    iconType="circle"
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="Bài đăng"
-                    stroke="#8884d8"
-                    fillOpacity={1}
-                    fill="url(#colorPost)"
-                    strokeWidth={3}
-                    dot={{ r: 4, strokeWidth: 2, fill: "#fff" }}
-                    activeDot={{ r: 6, strokeWidth: 0 }}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="Liên hệ"
-                    stroke="#82ca9d"
-                    fillOpacity={1}
-                    fill="url(#colorContact)"
-                    strokeWidth={3}
-                    dot={{ r: 4, strokeWidth: 2, fill: "#fff" }}
-                    activeDot={{ r: 6, strokeWidth: 0 }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <RevenueTrendChart data={trendRes?.data} year={year} isLoading={isTrendLoading} />
+
+      {showAllBuildings && overviewList.length >= 2 && (
+        <BuildingComparisonTable
+          overview={overviewList}
+          finance={financeList}
+          monthLabel={monthLabel}
+        />
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <TodoList counts={todosRes?.data} monthLabel={monthLabel} isLoading={isTodosLoading} />
+        <ExpiringContractsCard
+          contracts={expiringRes?.data ?? []}
+          showBuilding={showAllBuildings}
+          isLoading={isExpiringLoading}
+        />
+      </div>
+
+      <UtilityTrendChart data={utilityRes?.data} isLoading={isUtilityLoading} />
+
+      <ActivityChart data={activityRes?.data} isLoading={isActivityLoading} />
     </div>
   );
 };
