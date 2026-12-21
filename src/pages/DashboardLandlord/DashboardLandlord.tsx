@@ -185,7 +185,7 @@ const DashboardLandlord = () => {
 
       <SetupChecklist selectedBuildingId={selectedBuildingId} />
 
-      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         <RoomStatsCards stats={roomStats} isLoading={isOverviewLoading} />
         <FinanceCards totals={financeTotals} monthLabel={monthLabel} isLoading={isFinanceLoading} />
       </div>
@@ -200,13 +200,17 @@ const DashboardLandlord = () => {
         />
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <TodoList counts={todosRes?.data} monthLabel={monthLabel} isLoading={isTodosLoading} />
-        <ExpiringContractsCard
-          contracts={expiringRes?.data ?? []}
-          showBuilding={showAllBuildings}
-          isLoading={isExpiringLoading}
-        />
+      <div className="grid gap-6 lg:grid-cols-5">
+        <div className="lg:col-span-2">
+          <TodoList counts={todosRes?.data} monthLabel={monthLabel} isLoading={isTodosLoading} />
+        </div>
+        <div className="lg:col-span-3">
+          <ExpiringContractsCard
+            contracts={expiringRes?.data ?? []}
+            showBuilding={showAllBuildings}
+            isLoading={isExpiringLoading}
+          />
+        </div>
       </div>
 
       <UtilityTrendChart data={utilityRes?.data} isLoading={isUtilityLoading} />
