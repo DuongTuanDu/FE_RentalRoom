@@ -113,7 +113,7 @@ const Header = () => {
                   className={`relative font-medium transition-all duration-300 group ${
                     isScrolled
                       ? "text-gray-700 hover:text-teal-600"
-                      : "text-white hover:text-teal-100"
+                      : "text-white"
                   }`}
                 >
                   <span className="relative z-10">{item.label}</span>
